@@ -1,11 +1,17 @@
 name: Claude Code Review
 
-# Désactivé : trigger automatique sur PR retiré, lancement manuel uniquement.
+# Désactivé : trigger automatique sur PR retiré, lancement manuel uniquement,
+# avec le numéro de la PR à relire (gh workflow run claude-code-review.yml -f pr=123).
 # Pour réactiver, remettre :
 #   pull_request:
 #     types: [opened, synchronize, ready_for_review, reopened]
 on:
   workflow_dispatch:
+    inputs:
+      pr:
+        description: 'Numéro de la PR à relire'
+        required: true
+        type: number
 
 jobs:
   claude-review:
@@ -35,6 +41,6 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
           plugins: 'code-review@claude-code-plugins'
-          prompt: '/code-review:code-review ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'
+          prompt: '/code-review:code-review ${{ github.repository }}/pull/${{ inputs.pr || github.event.pull_request.number }}'
           # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
           # or https://code.claude.com/docs/en/cli-reference for available options
