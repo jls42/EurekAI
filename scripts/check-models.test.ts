@@ -9,7 +9,11 @@ const { lightpandaFetch } = vi.hoisted(() => ({
 }));
 vi.mock('@lightpanda/browser', () => ({ lightpanda: { fetch: lightpandaFetch } }));
 
-import { DEFAULT_CHAT_MODEL, MISTRAL_LARGE_4 } from '../helpers/chat-models.js';
+import {
+  CHAT_PREVIEW_MODELS,
+  DEFAULT_CHAT_MODEL,
+  MISTRAL_LARGE_4,
+} from '../helpers/chat-models.js';
 import { MODERATION_MODEL } from '../helpers/moderation-model.js';
 import { DEFAULT_OCR_MODEL, OCR_MODELS } from '../helpers/ocr-models.js';
 import { DEFAULT_STT_MODEL, STT_MODELS } from '../helpers/stt-models.js';
@@ -127,6 +131,14 @@ const MEDIUM = [
 ];
 const OCR_41 = ['mistral-ocr-latest', 'mistral-ocr-4', 'mistral-ocr-4-1'];
 
+// Mistral 5 (sorti le 2026-12-17, surveillé depuis qu'il est proposé dans les Réglages) : ses 4
+// entrées réelles du même jour, ajoutées aux instantanés antérieurs là où la liste livrée
+// (WATCHED_MODELS) est mise à l'épreuve.
+const MISTRAL_5 = [
+  ['mistral-5-flash', 'mistral-5-0-flash'],
+  ['mistral-5-nano', 'mistral-5-0-nano'],
+].flatMap((ids) => family(ids));
+
 // Instantané COMPLET de GET /v1/models du 2026-09-25 (53 entrées, ordre réel, champs id / aliases /
 // deprecation) : `family` reproduit EXACTEMENT chaque entrée à partir de son groupe (vérifié sur la
 // capture). À rafraîchir quand une source unique (OCR_MODELS, MODERATION_MODEL, MISTRAL_LARGE_4,
@@ -165,7 +177,9 @@ const REAL_MODELS = [
   ['voxtral-mini-transcribe-3', 'voxtral-mini-transcribe-3-0'],
   ['voxtral-small-transcribe-3', 'voxtral-small-transcribe-3-0'],
   ['voxtral-mini-tts-3-0', 'voxtral-mini-tts-3'],
-].flatMap((ids) => family(ids));
+]
+  .flatMap((ids) => family(ids))
+  .concat(MISTRAL_5);
 
 // Les 14 capacités de GET /v1/models, dans l'ordre réel de la réponse du 2026-10-21.
 const CAPABILITY_KEYS = [
@@ -911,9 +925,9 @@ describe('OCR 3 (mistral-ocr-2512) exclu des règles de retard et de famille', (
   });
 });
 
-describe('acceptance on the real /v1/models snapshot (2026-09-25, Large 4 du 2026-10-08, Voxtral 3 du 2026-10-21)', () => {
-  it('fixture: 61 entries, every watched model present', () => {
-    expect(REAL_MODELS).toHaveLength(61);
+describe('acceptance on the real /v1/models snapshot (2026-09-25, Large 4 du 2026-10-08, Voxtral 3 du 2026-10-21, Mistral 5 du 2026-12-17)', () => {
+  it('fixture: 65 entries, every watched model present', () => {
+    expect(REAL_MODELS).toHaveLength(65);
     expect(findMissing(REAL_MODELS)).toEqual([]);
   });
 
@@ -977,9 +991,12 @@ describe('acceptance on the real /v1/models snapshot of 2026-10-21 (arrivée de 
     return { ...w, tracked: V1711_TRACKED.get(w.capability ?? '') ?? w.tracked };
   });
 
-  it('fixture: 62 entries, every watched model present', () => {
+  // Instantané du jour + Mistral 5, sorti après : tout modèle surveillé aujourd'hui y figure.
+  const withMistral5 = [...REAL_MODELS_2026_10_21, ...MISTRAL_5];
+
+  it('fixture: 62 entries, every watched model present once Mistral 5 is added', () => {
     expect(REAL_MODELS_2026_10_21).toHaveLength(62);
-    expect(findMissing(REAL_MODELS_2026_10_21)).toEqual([]);
+    expect(findMissing(withMistral5)).toEqual([]);
   });
 
   it('v1.7.11 stayed silent: Voxtral aliases current, family watch on moderation only', () => {
@@ -1010,7 +1027,7 @@ describe('acceptance on the real /v1/models snapshot of 2026-10-21 (arrivée de 
   });
 
   it('shipped sources (STT_MODELS, TTS_MODELS) → no information, nothing at all, any order', () => {
-    for (const list of [REAL_MODELS_2026_10_21, [...REAL_MODELS_2026_10_21].reverse()]) {
+    for (const list of [withMistral5, [...withMistral5].reverse()]) {
       expect(findUntrackedFamilyModels(list, REAL_LEGACY)).toEqual([]);
       expect(collectFindings(list, REAL_LEGACY)).toEqual([]);
     }
@@ -1018,12 +1035,13 @@ describe('acceptance on the real /v1/models snapshot of 2026-10-21 (arrivée de 
 });
 
 describe('WATCHED_MODELS (sources uniques)', () => {
-  it('is the 2 resolved chat -latest aliases + Large 3 and 4 + OCR, moderation, STT and TTS sources', () => {
+  it('is the 2 resolved chat -latest aliases + Large 3 and 4 + Mistral 5 + OCR, moderation, STT and TTS sources', () => {
     expect(WATCHED_MODELS).toEqual([
       'mistral-medium-latest',
       'mistral-small-latest',
       DEFAULT_CHAT_MODEL,
       MISTRAL_LARGE_4,
+      ...CHAT_PREVIEW_MODELS,
       ...OCR_MODELS,
       MODERATION_MODEL,
       ...STT_MODELS,
@@ -1135,7 +1153,7 @@ describe('main (orchestration, non bloquant)', () => {
   });
 
   it('on the real snapshot of 2026-10-21 (Voxtral 3, capabilities): OK and nothing else', async () => {
-    const lines = await run({ data: REAL_MODELS_2026_10_21 });
+    const lines = await run({ data: [...REAL_MODELS_2026_10_21, ...MISTRAL_5] });
     expect(lines).toEqual([
       `check-models: ${WATCHED_MODELS.length} modèles surveillés OK (aucun absent, ambigu, déprécié, retiré ni en retard non assumé).`,
     ]);

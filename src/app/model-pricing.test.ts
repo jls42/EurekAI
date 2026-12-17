@@ -18,6 +18,12 @@ describe('modelPriceLabel', () => {
     expect(modelPriceLabel('mistral-medium-latest', t)).toBe('$1.50 / $7.50 settings.perMTokens');
   });
 
+  // 0,105 $ : `toFixed(2)` affichait 0.10.
+  it('keeps the third decimal when the price needs it (Mistral 5 Nano)', () => {
+    expect(modelPriceLabel('mistral-5-0-flash', t)).toBe('$0.21 / $0.60 settings.perMTokens');
+    expect(modelPriceLabel('mistral-5-0-nano', t)).toBe('$0.105 / $0.30 settings.perMTokens');
+  });
+
   it('formats page pricing for OCR 3 ($2/1000)', () => {
     expect(modelPriceLabel('mistral-ocr-2512', t)).toBe('$2 settings.perKPages');
   });

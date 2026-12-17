@@ -40,11 +40,11 @@
 
 ## A história — Por que EurekAI?
 
-**EurekAI** nasceu durante o [Mistral AI Worldwide Hackathon](https://luma.com/mistralhack-online) ([site oficial](https://worldwide-hackathon.mistral.ai/)) (março de 2026). Eu precisava de um tema — e a ideia veio de algo muito concreto: costumo ajudar minha filha a estudar para as provas e pensei que deveria ser possível tornar isso mais divertido e interativo com a IA.
+**EurekAI** nasceu durante o [Mistral AI Worldwide Hackathon](https://luma.com/mistralhack-online) ([site oficial](https://worldwide-hackathon.mistral.ai/)) (março de 2026). Eu precisava de um tema — e a ideia veio de algo muito concreto: costumo estudar com minha filha para as provas e pensei que deveria ser possível tornar isso mais divertido e interativo com a IA.
 
-O objetivo: pegar **qualquer entrada** — uma foto da lição, um texto copiado e colado, uma gravação de voz, uma pesquisa na web — e transformá-la em **fichas de revisão, flashcards, quizzes, podcasts, textos com lacunas, ilustrações e muito mais**. Tudo com a tecnologia dos modelos da Mistral AI, uma empresa francesa, o que torna o EurekAI uma solução naturalmente adequada aos alunos de língua francesa.
+O objetivo: pegar **qualquer entrada** — uma foto da lição, um texto copiado e colado, uma gravação de voz, uma pesquisa na web — e transformá-la em **fichas de revisão, flashcards, quizzes, podcasts, textos com lacunas, ilustrações e muito mais**. Tudo com a tecnologia dos modelos da Mistral AI, empresa francesa, o que torna o EurekAI uma solução naturalmente adequada aos alunos de língua francesa.
 
-O [protótipo inicial](https://github.com/jls42/worldwide-hackathon.mistral.ai) foi desenvolvido em 48h durante o hackathon como uma prova de conceito baseada nos serviços da Mistral — já funcional, mas limitado. Desde então, o EurekAI se tornou um projeto de verdade: textos com lacunas, navegação nos exercícios, scraping web, moderação parental configurável, revisão aprofundada de código e muito mais. Todo o código é gerado por IA — principalmente pelo [Claude Code](https://code.claude.com/), com algumas contribuições via [Codex](https://openai.com/codex/) e [Gemini CLI](https://geminicli.com/).
+O [protótipo inicial](https://github.com/jls42/worldwide-hackathon.mistral.ai) foi desenvolvido em 48h durante o hackathon como prova de conceito construída sobre os serviços da Mistral — já funcional, mas limitado. Desde então, o EurekAI se tornou um projeto de verdade: textos com lacunas, navegação nos exercícios, scraping da web, moderação parental configurável, revisão aprofundada do código e muito mais. Todo o código é gerado por IA — principalmente pelo [Claude Code](https://code.claude.com/), com algumas contribuições via [Codex](https://openai.com/codex/) e [Gemini CLI](https://geminicli.com/).
 
 ---
 
@@ -56,7 +56,7 @@ O [protótipo inicial](https://github.com/jls42/worldwide-hackathon.mistral.ai) 
 
 | | |
 |---|---|
-| ![Painel](docs/screenshots/dashboard.webp)<br>**Painel** — gerações recentes, custo estimado por cartão e total do projeto, botão “Auto — Magia!” | ![Fontes](docs/screenshots/sources.webp)<br>**Fontes** — importação de foto/PDF/texto/voz/web, geração com um clique, detecção de instruções |
+| ![Painel](docs/screenshots/dashboard.webp)<br>**Painel** — gerações recentes, custo estimado por cartão e total do projeto, botão « Auto — Magia! » | ![Fontes](docs/screenshots/sources.webp)<br>**Fontes** — importação de foto/PDF/texto/voz/web, geração com um clique, detecção de instruções |
 
 Cada fonte importada exibe sua [pontuação de confiança do OCR, moderação e custo estimado](docs/screenshots/sources-list.webp).
 
@@ -65,7 +65,7 @@ Cada fonte importada exibe sua [pontuação de confiança do OCR, moderação e 
 | | |
 |---|---|
 | ![Ficha de revisão](docs/screenshots/notes.gif)<br>**Ficha de revisão** — pontos principais, vocabulário, citações com fontes, leitura em áudio por seção | ![Quiz](docs/screenshots/quiz.gif)<br>**Quiz de múltipla escolha** — uma única resposta correta por pergunta, feedback imediato com explicação, navegação passo a passo |
-| ![Flashcards](docs/screenshots/flashcards.gif)<br>**Flashcards** — cartão para virar e depois se autoavaliar com “eu sabia / eu não sabia” | ![Textos com lacunas](docs/screenshots/fillblank.gif)<br>**Textos com lacunas** — dica sob demanda, validação tolerante |
+| ![Flashcards](docs/screenshots/flashcards.gif)<br>**Flashcards** — cartão para virar e depois fazer a autoavaliação « eu sabia / eu não sabia » | ![Textos com lacunas](docs/screenshots/fillblank.gif)<br>**Textos com lacunas** — dica sob demanda, validação tolerante |
 | ![Ditado](docs/screenshots/dictation.gif)<br>**Ditado** — palavra ditada em áudio, correção rigorosa letra por letra | ![Quiz por voz](docs/screenshots/vocal-quiz.gif)<br>**Quiz por voz** — pergunta lida em voz alta, resposta pelo microfone |
 | ![Podcast](docs/screenshots/podcast.gif)<br>**Podcast** — minipodcast com 2 vozes, roteiro em diálogo disponível para consulta | ![Ilustrações](docs/screenshots/illustrations.gif)<br>**Ilustrações** — imagens educativas geradas por Agent |
 | ![Tutor de IA](docs/screenshots/chat.gif)<br>**Tutor de IA** — chat baseado nos documentos da aula, respostas explicadas, pode gerar quizzes e flashcards | |
@@ -75,7 +75,7 @@ Cada fonte importada exibe sua [pontuação de confiança do OCR, moderação e 
 | | |
 |---|---|
 | ![Escolha do perfil](docs/screenshots/login.gif)<br>**Escolha do perfil** — cada criança tem seu espaço, avatar e idioma | ![Criação de perfil](docs/screenshots/profile-create.gif)<br>**Criação de perfil** — idade, avatar, PIN parental para menores de 15 anos |
-| ![Criação de curso](docs/screenshots/course.gif)<br>**Criação de curso** — um projeto por lição, pronto para receber fontes | ![Configurações](docs/screenshots/settings.gif)<br>**Configurações** — status da API, escolha dos modelos de IA com preços exibidos |
+| ![Criação de aula](docs/screenshots/course.gif)<br>**Criação de aula** — um projeto por lição, pronto para receber fontes | ![Configurações](docs/screenshots/settings.gif)<br>**Configurações** — status da API, escolha dos modelos de IA com preços exibidos |
 
 ---
 
@@ -85,24 +85,24 @@ Cada fonte importada exibe sua [pontuação de confiança do OCR, moderação e 
 |---|---|---|
 | 📷 | **Importação de arquivos** | Importe suas lições — foto, PDF (via Mistral OCR com pontuação média de confiança, níveis `high`/`medium`/`low`) ou arquivo de texto (TXT, MD). Sessões de upload com retry por arquivo e progresso individual |
 | 📝 | **Entrada de texto** | Digite ou cole qualquer texto diretamente |
-| 🎤 | **Entrada por voz** | Grave sua voz — o Voxtral STT faz a transcrição |
+| 🎤 | **Entrada de voz** | Grave sua voz — Voxtral STT faz a transcrição |
 | 🌐 | **Web / URL** | Cole uma URL (scraping direto via Readability + Lightpanda) ou digite uma pesquisa (Agent Mistral web_search) |
 | 📄 | **Fichas de revisão** | Notas estruturadas com pontos principais, vocabulário, citações e curiosidades |
 | 🃏 | **Flashcards** | Cartões interativos de perguntas e respostas, leitura em áudio em forma de diálogo |
-| ❓ | **Quiz de múltipla escolha** | Perguntas com 4 alternativas e uma única resposta correta, com revisão adaptativa dos erros (quantidade configurável) |
+| ❓ | **Quiz de múltipla escolha** | Perguntas com 4 opções e uma única resposta correta, com revisão adaptativa dos erros (quantidade configurável) |
 | ✏️ | **Textos com lacunas** | Exercícios para completar com dicas e validação tolerante |
-| 🔤 | **Ditado** | Palavras ditadas em áudio (Voxtral TTS) a partir de uma lista importada, digitação pelo teclado, correção rigorosa letra por letra com explicação da regra ortográfica |
-| 🎙️ | **Podcast** | Minipodcast com 2 vozes em áudio — vozes da Mistral por padrão ou vozes personalizadas (dos pais!) |
+| 🔤 | **Ditado** | Palavras ditadas em áudio (Voxtral TTS) a partir de uma lista importada, entrada pelo teclado, correção rigorosa letra por letra com explicação da regra ortográfica |
+| 🎙️ | **Podcast** | Minipodcast com 2 vozes em áudio — vozes Mistral por padrão ou vozes personalizadas (dos pais!) |
 | 🖼️ | **Ilustrações** | Imagens educativas geradas por um Agent Mistral |
 | 🗣️ | **Quiz por voz** | Perguntas lidas em voz alta (com opção de voz personalizada), resposta oral, verificação por IA |
 | 💬 | **Tutor de IA** | Chat contextual com seus documentos de aula, com chamada de ferramentas |
 | 🧠 | **Roteador automático** | Um roteador baseado em `mistral-small-latest` analisa o conteúdo e propõe uma combinação de geradores entre os 8 tipos disponíveis |
-| 🔁 | **Continuidade entre os cursos** | Importações, gerações automáticas, gravação pelo microfone, chat, pesquisa web e leitura em voz alta continuam vinculados ao respectivo curso quando outro é aberto; uma notificação informa o nome do curso quando a tarefa termina em outro curso |
+| 🔁 | **Continuidade entre as aulas** | Importações, gerações automáticas, gravação pelo microfone, chat, pesquisa na web e leitura em voz alta continuam vinculados à sua aula quando outra é aberta; uma notificação identifica a aula quando a tarefa termina em outra |
 | 🔒 | **Controle parental** | Moderação configurável por perfil (categorias personalizáveis), PIN parental, restrições do chat |
 | 🌍 | **Multilíngue** | Interface disponível em 9 idiomas; geração por IA configurável em 15 idiomas por meio dos prompts |
 | 🔊 | **Leitura em voz alta** | Ouça as fichas e os flashcards (diálogo de pergunta/resposta) via Mistral Voxtral TTS |
 | 💶 | **Acompanhamento dos custos da API** | Estimativa transparente do custo em € de cada geração e fonte (tokens / caracteres / páginas / segundos de áudio). Selo por cartão + total por projeto, visível no dashboard |
-| 🎨 | **Tema por perfil** | Cada perfil escolhe seu tema `dark` ou `light` — salvo no perfil e reaplicado a cada troca de perfil |
+| 🎨 | **Tema por perfil** | Cada perfil escolhe seu tema `dark` ou `light` — salvo com o perfil e reaplicado a cada troca de perfil |
 
 ---
 
@@ -130,16 +130,16 @@ Cada fonte importada exibe sua [pontuação de confiança do OCR, moderação e 
 
 ---
 
-## Em detalhes — Funcionalidades
+## Visão aprofundada — Funcionalidades
 
 ### Entrada multimodal
 
-O EurekAI aceita 4 tipos de fontes, moderadas de acordo com o perfil (moderação ativada por padrão para perfis de crianças e adolescentes):
+O EurekAI aceita 4 tipos de fontes, moderadas conforme o perfil (moderação ativada por padrão para perfis de crianças e adolescentes):
 
-- **Importação de arquivos** — Arquivos JPG, PNG ou PDF processados pelo OCR da Mistral — **OCR 4.1** (`mistral-ocr-4-1`) por padrão, **OCR 3** (`mistral-ocr-2512`) como opção nas Configurações (mais barato, ~½ do custo; lê melhor a escrita à mão) — para texto impresso, tabelas e escrita à mão; ou arquivos de texto (TXT, MD) importados diretamente. Os uploads de vários arquivos usam um sistema de **sessões de upload**: progresso individual por arquivo, retry do arquivo que falhou sem reenviar os demais, encerramento da sessão quando concluída. O OCR disponibiliza uma **pontuação média de confiança** (`average`, limitada ao intervalo `[0,1]`, calculada a partir dos `averagePageConfidenceScore` retornados pela Mistral), exibida na UI como um selo de nível `high` / `medium` / `low` (limiares ~0.9 / ~0.7) — avisa sem bloquear se a digitalização tiver baixa qualidade. A cópia do documento enviada à Mistral para o OCR é excluída assim que o processamento termina, mesmo em caso de falha.
+- **Importação de arquivos** — Arquivos JPG, PNG ou PDF processados pelo OCR Mistral — **OCR 4.1** (`mistral-ocr-4-1`) por padrão, **OCR 3** (`mistral-ocr-2512`) como opção nas Configurações (mais barato, ~½ do custo; lê melhor a escrita à mão) — para texto impresso, tabelas e escrita à mão; ou arquivos de texto (TXT, MD) importados diretamente. Os uploads de vários arquivos usam um sistema de **sessões de upload**: progresso individual por arquivo, retry do arquivo que falhou sem reenviar os demais, encerramento da sessão quando concluída. O OCR disponibiliza uma **pontuação média de confiança** (`average`, limitada ao intervalo `[0,1]`, calculada a partir dos `averagePageConfidenceScore` retornados pela Mistral), exibida na UI como um selo de nível `high` / `medium` / `low` (limiares ~0.9 / ~0.7) — avisa sem bloquear se a digitalização tiver baixa qualidade. A cópia do documento enviada à Mistral para o OCR é excluída assim que o processamento termina, mesmo em caso de falha.
 - **Texto livre** — Digite ou cole qualquer conteúdo. Moderado antes do armazenamento se a moderação estiver ativa.
-- **Entrada por voz** — Grave áudio no navegador. Transcrito pelo **Voxtral Mini Transcribe 2** (`voxtral-mini-2602`) por padrão; **Voxtral Mini Transcribe 3** e **Voxtral Small Transcribe 3** (prévia da Mistral) como opções nas Configurações. O idioma da interface é transmitido ao modelo (`language`) para otimizar o reconhecimento.
-- **Web / URL** — Cole uma ou mais URLs para extrair o conteúdo diretamente por scraping (Readability + Lightpanda para páginas JS), ou digite palavras-chave para uma pesquisa web via Agent Mistral. O campo único aceita ambos — URLs e palavras-chave são separadas automaticamente, e cada resultado cria uma fonte independente.
+- **Entrada de voz** — Grave áudio no navegador. Transcrito pelo **Voxtral Mini Transcribe 2** (`voxtral-mini-2602`) por padrão; **Voxtral Mini Transcribe 3** e **Voxtral Small Transcribe 3** (versão de prévia da Mistral) como opções nas Configurações. O idioma da interface é transmitido ao modelo (`language`) para otimizar o reconhecimento.
+- **Web / URL** — Cole uma ou mais URLs para extrair o conteúdo diretamente (Readability + Lightpanda para páginas JS), ou digite palavras-chave para uma pesquisa na web via Agent Mistral. O campo único aceita ambos — URLs e palavras-chave são separadas automaticamente, e cada resultado cria uma fonte independente.
 
 ### Geração de conteúdo por IA
 
@@ -149,69 +149,69 @@ Oito tipos de material de aprendizagem gerado:
 |---|---|---|
 | **Ficha de revisão** | `mistral-large-2512` | Título, resumo, pontos principais, vocabulário, citações, curiosidade |
 | **Flashcards** | `mistral-large-2512` | Cartões de perguntas e respostas com referências às fontes (quantidade configurável) |
-| **Quiz de múltipla escolha** | `mistral-large-2512` | Perguntas com 4 alternativas e uma única resposta correta, explicações, revisão adaptativa (quantidade configurável) |
+| **Quiz de múltipla escolha** | `mistral-large-2512` | Perguntas com 4 opções e uma única resposta correta, explicações, revisão adaptativa (quantidade configurável) |
 | **Textos com lacunas** | `mistral-large-2512` | Frases para completar com dicas, validação tolerante (Levenshtein) |
-| **Ditado** | `mistral-large-2512` + Voxtral TTS | Palavras-chave ditadas em áudio (1 MP3/palavra) → digitação pelo teclado → correção rigorosa (um acento esquecido conta como erro) com explicação da regra |
+| **Ditado** | `mistral-large-2512` + Voxtral TTS | Palavras-chave ditadas em áudio (1 MP3/palavra) → entrada pelo teclado → correção rigorosa (um acento esquecido conta como erro) com explicação da regra |
 | **Podcast** | `mistral-large-2512` + Voxtral TTS | Roteiro com 2 vozes → áudio MP3 |
-| **Ilustração** | Agent `mistral-large-2512` | Imagem educativa via ferramenta `image_generation` |
+| **Ilustração** | Agent `mistral-large-2512` | Imagem educativa por meio da ferramenta `image_generation` |
 | **Quiz por voz** | `mistral-large-2512` + Voxtral TTS + STT | Perguntas TTS → resposta STT → verificação por IA |
 
 ### Tutor de IA por chat
 
-Um tutor conversacional com acesso completo aos documentos de aula:
+Um tutor conversacional com acesso completo aos documentos da aula:
 
 - Usa `mistral-large-2512`
 - **Chamada de ferramentas**: pode gerar fichas, flashcards, quizzes ou textos com lacunas durante a conversa
-- Histórico de 50 mensagens por curso
-- Moderação quando ativada para o perfil: a mensagem é verificada, e as fontes sinalizadas, aquelas cuja verificação falhou e as que ainda não foram verificadas são excluídas do contexto e das ferramentas (a verificação das fontes com falha ou ainda não verificadas é primeiro reiniciada, por no máximo 5 s)
+- Histórico de 50 mensagens por aula
+- Moderação, se ativada para o perfil: a mensagem é verificada, e as fontes sinalizadas, aquelas cuja verificação falhou e as que ainda não foram verificadas são excluídas do contexto e das ferramentas (primeiro, a verificação das fontes que falharam ou ainda não foram verificadas é reiniciada, por no máximo 5 s)
 
 ### Roteador automático
 
-O roteador usa `mistral-small-latest` para analisar o conteúdo das fontes e sugerir os geradores mais relevantes entre os 8 disponíveis. A interface exibe o progresso em tempo real: primeiro uma fase de análise, depois as gerações individuais com possibilidade de cancelamento.
+O roteador usa `mistral-small-latest` para analisar o conteúdo das fontes e propor os geradores mais relevantes entre os 8 disponíveis. A interface exibe o progresso em tempo real: primeiro uma fase de análise, depois as gerações individuais, com possibilidade de cancelamento.
 
-O Auto é executado no servidor: continua se a página for recarregada, se outro curso for aberto ou se o perfil for alterado, e apenas um Auto é executado por vez em cada curso (uma segunda aba se conecta ao que já está em andamento). O servidor inicia no máximo 3 gerações ao mesmo tempo por chave Mistral. Cada geração concluída tem sua mensagem, e depois um balanço final é exibido uma única vez; se terminar enquanto outro curso estiver sendo exibido, a mensagem informa o nome do curso correspondente. Uma geração cancelada individualmente não conta como falha no balanço. “Cancelar tudo” interrompe todo o lote do curso, com uma única mensagem. Se o servidor reiniciar durante um Auto, ele será indicado como interrompido, com um botão “Retomar” que reinicia apenas as gerações que não haviam terminado, sem refazer a análise.
+O Auto é executado no servidor: continua se a página for recarregada, se outra aula for aberta ou se o perfil for alterado, e apenas um Auto é executado por vez em cada aula (uma segunda aba se conecta ao que já está em andamento). O servidor inicia no máximo 3 gerações ao mesmo tempo por chave Mistral. Cada geração concluída tem sua mensagem, e depois um balanço final é exibido uma única vez; se terminar enquanto outra aula estiver sendo exibida, a mensagem identifica a aula correspondente. Uma geração cancelada individualmente não conta como falha no balanço. « Cancelar tudo » interrompe todo o lote da aula, com uma única mensagem. Se o servidor reiniciar durante um Auto, ele será indicado como interrompido, com um botão « Retomar » que reinicia apenas as gerações que não haviam terminado, sem refazer a análise.
 
-No máximo 3 gerações longas iniciadas pela aba são executadas ao mesmo tempo (gerações iniciadas uma a uma, fichas de lembrete): as seguintes aguardam sua vez, e um curso é aberto sem esperar o término das gerações em andamento.
+No máximo 3 gerações longas iniciadas pela aba são executadas ao mesmo tempo (gerações iniciadas uma a uma, fichas de lembrete): as seguintes aguardam sua vez, e uma aula é aberta sem esperar o término das gerações em andamento.
 
 ### Aprendizagem adaptativa
 
-- **Estatísticas do quiz**: acompanhamento das tentativas e da precisão por pergunta
-- **Revisão do quiz**: gera 5-10 novas perguntas focadas nos conceitos com maior dificuldade, a partir das fontes do quiz original (a verificação de moderação se aplica a essas mesmas fontes)
-- **Detecção de instruções**: detecta as instruções de revisão ("Sei a lição se souber...") e as prioriza nos geradores de texto compatíveis (ficha, flashcards, quiz, textos com lacunas). Com a moderação ativa, a detecção aguarda a verificação das fontes e lê apenas as consideradas seguras; a instrução mantém a lista de suas fontes originais: se uma delas for sinalizada, a instrução não será exibida nem aplicada, e se uma delas for excluída, a instrução será apagada. Seu custo é contabilizado
+- **Estatísticas de quiz**: acompanhamento das tentativas e da precisão por pergunta
+- **Revisão de quiz**: gera 5-10 novas perguntas voltadas aos conceitos com mais dificuldades, a partir das fontes do quiz original (a proteção de moderação se aplica a essas mesmas fontes)
+- **Detecção de instruções**: detecta instruções de revisão ("Sei a lição se souber...") e as prioriza nos geradores de texto compatíveis (ficha, flashcards, quiz, textos com lacunas). Com a moderação ativa, a detecção aguarda a verificação das fontes e lê apenas as consideradas seguras; a instrução mantém a lista de suas fontes originais: se uma delas for sinalizada, a instrução não será exibida nem aplicada, e se uma delas for excluída, a instrução será apagada. Seu custo é contabilizado
 ### Segurança & controlo parental
 
 - **4 grupos etários**: criança (≤10 anos), adolescente (11-15), estudante (16-25), adulto (26+)
-- **Moderação de conteúdo**: `mistral-moderation-2603` (Mistral Moderation 2) com 11 categorias disponíveis, 6 bloqueadas por predefinição para novos perfis de criança/adolescente (`sexual`, `hate_and_discrimination`, `violence_and_threats`, `criminal`, `selfharm`, `jailbreaking`; `criminal` adicionada após uma avaliação de 50 lições, incluindo história, sem qualquer falso positivo). Categorias personalizáveis por perfil nas definições; Moderation 2 dividiu a antiga categoria «conteúdo perigoso» em `dangerous` + `criminal` (os perfis existentes são migrados automaticamente, e as categorias bloqueadas também se aplicam às fontes já importadas). Segurança por predefinição: se a resposta do modelo não permitir verificar uma categoria bloqueada, o conteúdo é recusado («Moderação indisponível»); com a moderação ativa, tanto a geração como o chat excluem as fontes sinalizadas, aquelas cuja verificação falhou e as que estão em verificação. Uma fonte nunca verificada (importada quando a moderação estava desativada, ou de um projeto antigo associado a um perfil) é verificada antes de ser utilizada. Uma moderação interrompida por um reinício é retomada no arranque se a chave do servidor o permitir; caso contrário, tal como uma moderação que tenha falhado, é retomada ao abrir o projeto ou na geração seguinte. Um botão «Verificar novamente» reinicia a verificação a pedido. Com a moderação ativa, enquanto uma fonte não for considerada segura, o seu conteúdo fica oculto para a criança (pré-visualização, texto, documento original); um responsável pode visualizá-lo com o seu PIN, para uma única consulta. A resposta oral do quiz de voz é moderada antes de ser verificada. ID datado fixado em `helpers/moderation-model.ts`: o alias `-latest`, obsoleto, já não é listado pela API.
-- **PIN parental**: hash SHA-256, obrigatório para perfis de menores de 15 anos; no máximo 10 códigos incorretos por quarto de hora e por endereço IP (429 `rate_limited`). Para uma implementação em produção, prever um hash lento com salt (Argon2id, bcrypt).
-- **Dados do servidor**: `/output` publica apenas os ficheiros multimédia dos projetos (áudio, imagens, ficheiros importados); `profiles.json`, `config.json`, `projects.json` e os `project.json` nunca são disponibilizados
-- **Restrições do chat**: chat de IA desativado por predefinição para menores de 16 anos, podendo ser ativado pelos responsáveis
+- **Moderação de conteúdo**: `mistral-moderation-2603` (Mistral Moderation 2) com 11 categorias disponíveis, 6 bloqueadas por predefinição para novos perfis de crianças/adolescentes (`sexual`, `hate_and_discrimination`, `violence_and_threats`, `criminal`, `selfharm`, `jailbreaking`; `criminal` adicionada após uma avaliação de 50 lições, incluindo história, sem qualquer falso positivo). Categorias personalizáveis por perfil nas definições; o Moderation 2 dividiu a antiga categoria «conteúdo perigoso» em `dangerous` + `criminal` (os perfis existentes são migrados automaticamente e as categorias bloqueadas também se aplicam às fontes já importadas). Segurança por predefinição: se a resposta do modelo não permitir verificar uma categoria bloqueada, o conteúdo é recusado («Moderação indisponível»); com a moderação ativa, tanto a geração como o chat excluem as fontes sinalizadas, aquelas cuja verificação falhou e aquelas em verificação. Uma fonte nunca verificada (importada quando a moderação estava desativada, ou um projeto antigo associado a um perfil) é verificada antes da utilização. Uma moderação interrompida por um reinício é retomada no arranque se a chave do servidor o permitir; caso contrário, tal como uma moderação que terminou com erro, é retomada ao abrir o projeto ou na geração seguinte. Um botão «Verificar novamente» reinicia a verificação a pedido. Com a moderação ativa, enquanto uma fonte não for considerada segura, o seu conteúdo é ocultado à criança (pré-visualização, texto, documento original); um dos pais pode visualizá-lo com o seu PIN, para uma única consulta. A resposta oral do quiz de voz é moderada antes de ser verificada. ID com data fixado em `helpers/moderation-model.ts`: o alias `-latest`, descontinuado, já não é listado pela API.
+- **PIN parental**: hash SHA-256, obrigatório para perfis de menores de 15 anos; no máximo 10 códigos incorretos por quarto de hora e por endereço IP (429 `rate_limited`). Para uma implantação em produção, prever um hash lento com salt (Argon2id, bcrypt).
+- **Dados do servidor**: `/output` publica apenas os ficheiros multimédia dos projetos (áudio, imagens, ficheiros importados); `profiles.json`, `config.json`, `projects.json` e os `project.json` nunca são servidos
+- **Restrições do chat**: chat de IA desativado por predefinição para menores de 16 anos, podendo ser ativado pelos pais
 
 ### Sistema de múltiplos perfis
 
 - Múltiplos perfis com nome, idade, avatar e preferências de idioma
-- **Voz por perfil** (`Profile.mistralVoices?: { host?, guest? }` — cada papel é opcional) — cada criança pode ter o seu par de vozes para podcast/quiz de voz
+- **Vozes por perfil** (`Profile.mistralVoices?: { host?, guest? }` — cada papel é opcional) — cada criança pode ter o seu par de vozes para podcast/quiz de voz
 - **Tema por perfil** (`Profile.theme: 'dark' | 'light'`) — mudança automática ao trocar de perfil, persistida no backend
-- Projetos associados aos perfis através de `profileId`; um projeto antigo sem perfil é associado ao primeiro perfil que o abre e, em seguida, moderado segundo esse perfil
+- Projetos associados aos perfis através de `profileId`; um projeto antigo sem perfil é associado ao primeiro perfil que o abrir e depois moderado de acordo com esse perfil
 - Eliminação em cascata: eliminar um perfil elimina todos os seus projetos
 
 ### Acompanhamento dos custos da API
 
-Cada chamada Mistral faturável (chat, OCR, STT, TTS, agentes), incluindo a deteção de instruções e as respostas orais do quiz de voz, é instrumentada para fornecer ao utilizador uma estimativa em € **transparente**. A moderação, gratuita, não é contabilizada. Os custos das ferramentas dos agentes estão incluídos: 0,03 $ por pesquisa web e 0,10 $ por imagem gerada (preços Mistral), mais os tokens produzidos por estas ferramentas, que a estimativa contabiliza à tarifa de entrada do modelo do agente.
+Cada chamada Mistral faturável (chat, OCR, STT, TTS, agentes), incluindo a deteção de instruções e as respostas orais do quiz de voz, é instrumentada para fornecer uma estimativa em € **transparente** ao utilizador. A moderação, gratuita, não é contabilizada. Os custos das ferramentas dos agentes estão incluídos: 0,03 $ por pesquisa web e 0,10 $ por imagem gerada (tarifas Mistral), mais os tokens produzidos por essas ferramentas, que a estimativa contabiliza à tarifa de entrada do modelo do agente.
 
 - **Fonte de verdade**: `helpers/pricing.ts` — `MODEL_PRICING` por prefixo de modelo (ex.: `mistral-large` → input 0.5 €/M tokens, output 1.5 €/M tokens), `PRICING_SOURCES` com URLs da documentação Mistral para re-scraping periódico
 - **Unidades suportadas**: `tokens`, `characters` (TTS), `pages` (OCR), `audio-seconds` (STT) — conversão controlada por `helpers/cost-calc.ts`
 - **Cadeia de instrumentação**: `helpers/tracked-client.ts` (encapsula o cliente Mistral) → `helpers/usage-context.ts` (AsyncLocalStorage) → `helpers/cost-calc.ts` → `helpers/cost-persist.ts` → `helpers/cost-middleware.ts` (injeção na resposta HTTP)
 - **UI**: indicador de custo por geração (`src/partials/cost-badge-gen.html`), por fonte (`cost-badge-src.html`), total acumulado no dashboard (`Project.totalCost`)
-- **Endpoints**: as respostas `/generate/*` e `/sources/*` acrescentam ao objeto devolvido (`Generation` / `Source`) os campos `estimatedCost`, `usage` e `costBreakdown`. `POST /generate/route` adiciona um campo `costDelta: number` apenas para o custo do encaminhamento; `POST /detect-consigne` (`{consigne, costDelta}`) e a verificação de uma resposta oral também devolvem o respetivo `costDelta`. `GET /projects/:pid` devolve o projeto enriquecido com `totalCost` (soma calculada a partir de `costLog[]`) + o histórico completo
+- **Endpoints**: as respostas `/generate/*` e `/sources/*` acrescentam ao objeto devolvido (`Generation` / `Source`) os campos `estimatedCost`, `usage` e `costBreakdown`. `POST /generate/route` adiciona um campo `costDelta: number` para o custo apenas do encaminhamento; `POST /detect-consigne` (`{consigne, costDelta}`) e a verificação de uma resposta oral também devolvem o respetivo `costDelta`. `GET /projects/:pid` devolve o projeto enriquecido com `totalCost` (soma calculada a partir de `costLog[]`) + o histórico completo
 
 ### TTS (Mistral Voxtral) & vozes personalizadas
 
-- **Mistral Voxtral TTS**: **Voxtral TTS** (`voxtral-mini-tts-2603`) por predefinição, **Voxtral TTS 3** (`voxtral-mini-tts-3-0`, versão de pré-visualização Mistral, vozes nativas em mais idiomas) como opção nas Definições; síntese de voz 100% Mistral, sem necessidade de chave adicional. Apenas são disponibilizadas as vozes aceites pelo modelo escolhido: Voxtral TTS recusa as vozes adicionadas com Voxtral 3
-- **Vozes personalizadas**: os responsáveis podem criar as suas próprias vozes através da API Mistral Voices (a partir de uma amostra de áudio) e atribuí-las aos papéis de anfitrião/convidado — os podcasts e quizzes de voz passam a ser lidos com a voz de um responsável, tornando a experiência ainda mais imersiva para a criança
-- Dois papéis vocais configuráveis: **anfitrião** (narrador principal) e **convidado** (segunda voz do podcast)
+- **Mistral Voxtral TTS**: **Voxtral TTS** (`voxtral-mini-tts-2603`) por predefinição, **Voxtral TTS 3** (`voxtral-mini-tts-3-0`, versão preliminar Mistral, vozes nativas em mais idiomas) como opção nas Definições; síntese de voz 100% Mistral, sem necessidade de uma chave adicional. Só são propostas as vozes aceites pelo modelo escolhido: o Voxtral TTS recusa as vozes adicionadas com o Voxtral 3
+- **Vozes personalizadas**: os pais podem criar as suas próprias vozes através da API Mistral Voices (a partir de uma amostra de áudio) e atribuí-las aos papéis de anfitrião/convidado — os podcasts e quizzes de voz são então lidos com a voz de um dos pais, tornando a experiência ainda mais imersiva para a criança
+- Dois papéis de voz configuráveis: **anfitrião** (narrador principal) e **convidado** (segunda voz do podcast)
 - Catálogo completo das vozes Mistral disponível nas definições, filtrável por idioma
-- Uma reprodução (ficha, podcast, palavra de ditado) é colocada em pausa ao sair da respetiva vista e retoma no ponto em que foi interrompida
-- O áudio da leitura em voz alta dos flashcards é criado na primeira audição e depois guardado na respetiva geração: não é recriado nem faturado novamente a cada regresso
+- Uma reprodução (ficha, podcast, palavra de ditado) é pausada ao sair da respetiva vista e retoma do ponto em que parou
+- O áudio da leitura em voz alta dos flashcards é criado na primeira reprodução e depois guardado na respetiva geração: não é recriado nem faturado novamente a cada regresso
 - Os marcadores de fontes (`[Source N]`) não são lidos em voz alta
 
 ### Internacionalização
@@ -230,9 +230,9 @@ Cada chamada Mistral faturável (chat, OCR, STT, TTS, agentes), incluindo a dete
 | **Backend** | Express 5.x | API REST |
 | **Servidor de desenvolvimento** | Vite 8.x (Rolldown) + tsx | HMR, partials Handlebars, proxy |
 | **Frontend** | HTML + TailwindCSS 4.x + Alpine.js 3.x | Interface reativa, TypeScript compilado pelo Vite |
-| **Templating** | vite-plugin-handlebars | Composição HTML por partials |
+| **Templating** | vite-plugin-handlebars | Composição HTML através de partials |
 | **IA** | Mistral AI SDK | Chat, OCR, STT, TTS, Agents, Moderação |
-| **TTS** | Mistral Voxtral TTS | `voxtral-mini-tts-2603` (Voxtral TTS 3 opcional), síntese de voz integrada |
+| **TTS** | Mistral Voxtral TTS | `voxtral-mini-tts-2603` (Voxtral TTS 3 como opção), síntese de voz integrada |
 | **Ícones** | Lucide 1.x | Biblioteca de ícones SVG |
 | **Scraping web** | Readability + linkedom | Extração do conteúdo principal das páginas web (tecnologia Firefox Reader View) |
 | **Headless browser** | Lightpanda | Navegador headless ultraleve (Zig + V8) para páginas JS/SPA — fallback de scraping |
@@ -248,17 +248,18 @@ Cada chamada Mistral faturável (chat, OCR, STT, TTS, agentes), incluindo a dete
 
 | Modelo | Utilização | Motivo |
 |---|---|---|
-| `mistral-large-2512` (Large 3, predefinido fixado) | Ficha, Flashcards, Podcast, Quiz, Textos com lacunas, Chat, Verificação do quiz de voz, Agente de Imagem, Agente Web Search, Deteção de instruções | Melhor desempenho multilingue + seguimento de instruções; fixado porque o alias `mistral-large-latest` disponibiliza Large 4 desde novembro de 2026, demasiado lento para as nossas gerações (retirada de Large 3 anunciada para 30/04/2027) |
-| `mistral-ocr-4-1` (OCR 4.1, predefinido) | OCR de documentos | Texto impresso, tabelas, escrita manual ($4 / 1000 páginas) |
-| `mistral-ocr-2512` (OCR 3, opcional) | OCR de documentos | Selecionável nas Definições, mais barato ($2 / 1000 páginas), lê melhor a escrita manual |
+| `mistral-large-2512` (Large 3, predefinido e fixado) | Ficha, Flashcards, Podcast, Quiz, Textos com lacunas, Chat, Verificação do quiz de voz, Agent Image, Agent Web Search, Deteção de instruções | Melhor capacidade multilingue + seguimento de instruções; fixado porque o alias `mistral-large-latest` disponibiliza o Large 4 desde novembro de 2026, demasiado lento para as nossas gerações (retirada do Large 3 anunciada para 30/04/2027) |
+| `mistral-5-0-flash` / `mistral-5-0-nano` (Mistral 5 Flash e Nano, opcionais, versão preliminar) | Todas as gerações e o chat, à escolha nas Definições | Mais baratos ($0.21 / $0.60 e $0.105 / $0.30 por M tokens); raciocínio sempre ativo, faturado na saída; versão preliminar Mistral, sem possibilidade de recusar a recolha de dados |
+| `mistral-ocr-4-1` (OCR 4.1, predefinido) | OCR de documentos | Texto impresso, tabelas, escrita à mão ($4 / 1000 páginas) |
+| `mistral-ocr-2512` (OCR 3, opcional) | OCR de documentos | Selecionável nas Definições, mais barato ($2 / 1000 páginas), lê melhor a escrita à mão |
 | `voxtral-mini-2602` (Voxtral Mini Transcribe 2, predefinido) | Reconhecimento de voz (STT) | Entrada de voz e respostas orais do quiz de voz ($0.003 / min) |
-| `voxtral-mini-transcribe-3-0` / `voxtral-small-transcribe-3-0` (Transcribe 3, opcionais, versão de pré-visualização) | Reconhecimento de voz (STT) | Selecionáveis nas Definições ($0.0035 / min e $0.004 / min) |
+| `voxtral-mini-transcribe-3-0` / `voxtral-small-transcribe-3-0` (Transcribe 3, opcionais, versão preliminar) | Reconhecimento de voz (STT) | Selecionáveis nas Definições ($0.0035 / min e $0.004 / min) |
 | `voxtral-mini-tts-2603` (Voxtral TTS, predefinido) | Síntese de voz (TTS) | Podcasts, quiz de voz, ditado, leitura em voz alta ($16 / M caracteres) |
-| `voxtral-mini-tts-3-0` (Voxtral TTS 3, opcional, versão de pré-visualização) | Síntese de voz (TTS) | Selecionável nas Definições, vozes nativas em mais idiomas ($13 / M caracteres) |
-| `mistral-moderation-2603` | Moderação de conteúdo | 6 categorias bloqueadas para criança/adolescente (incluindo `jailbreaking`) |
+| `voxtral-mini-tts-3-0` (Voxtral TTS 3, opcional, versão preliminar) | Síntese de voz (TTS) | Selecionável nas Definições, vozes nativas em mais idiomas ($13 / M caracteres) |
+| `mistral-moderation-2603` | Moderação de conteúdo | 6 categorias bloqueadas para crianças/adolescentes (incluindo `jailbreaking`) |
 | `mistral-small-latest` | Encaminhador automático | Análise rápida do conteúdo para decisões de encaminhamento |
 
-No telemóvel, as Definições apresentam, sob cada seletor, a designação completa do modelo escolhido (preço, «Recomendado» ou «Versão de pré-visualização»), que o menu fechado cortava.
+No telemóvel, as Definições apresentam por baixo de cada seletor o rótulo completo do modelo escolhido (preço, «Recomendado» ou «Versão preliminar»), que o menu fechado cortava.
 
 ---
 
@@ -284,11 +285,11 @@ npm run dev
 # → Frontend : http://localhost:5173 (serveur Vite avec HMR)
 ```
 
-> **Nota**: Mistral Voxtral TTS é o único provider TTS — não é necessária qualquer chave adicional além de `MISTRAL_API_KEY`.
+> **Nota**: o Mistral Voxtral TTS é o único provider de TTS — não é necessária nenhuma chave adicional além de `MISTRAL_API_KEY`.
 
-> **Chave API introduzida pelo utilizador**: `MISTRAL_API_KEY` é agora **opcional**. Se estiver ausente, a aplicação inicia na mesma e convida cada utilizador a introduzir **a sua própria chave Mistral** na interface. A chave é **armazenada no navegador** (cifrada através de Web Crypto + IndexedDB num contexto seguro) e enviada por pedido — **nunca é persistida no servidor**. Precedência: chave do perfil > chave global do navegador > `MISTRAL_API_KEY` (env). Definir `EUREKAI_REQUIRE_USER_KEY=true` obriga cada utilizador a fornecer a sua chave (a chave de env passa a servir apenas para pré-carregamentos).
+> **Chave API introduzida pelo utilizador**: `MISTRAL_API_KEY` é agora **opcional**. Se estiver ausente, a aplicação arranca na mesma e convida cada utilizador a introduzir **a sua própria chave Mistral** na interface. A chave é **armazenada no navegador** (cifrada através de Web Crypto + IndexedDB num contexto seguro) e enviada em cada pedido — **nunca persistida no servidor**. Precedência: chave do perfil > chave global do navegador > `MISTRAL_API_KEY` (env). Definir `EUREKAI_REQUIRE_USER_KEY=true` obriga cada utilizador a fornecer a sua chave (a chave de env passa a servir apenas para os pré-carregamentos).
 
-> **HTTPS local (tablet/LAN)**: `localhost` já é um contexto seguro. Para acesso por LAN (tablet), gera um certificado local e ativa HTTPS: o navegador pode então cifrar a chave que armazena, e a chave é cifrada durante a transmissão:
+> **HTTPS local (tablet/LAN)**: `localhost` já é um contexto seguro. Para acesso pela LAN (tablet), gera um certificado local e ativa o HTTPS: o navegador pode então cifrar a chave que armazena, e a chave é cifrada durante a transmissão:
 > ```bash
 > ./scripts/gen-cert.sh 192.168.1.42   # mkcert si dispo, sinon openssl self-signed
 > export HTTPS_KEY=certs/key.pem HTTPS_CERT=certs/cert.pem
@@ -301,9 +302,9 @@ npm run dev
 |---|---|---|---|
 | `MISTRAL_API_KEY` | opcional | — | Chave API Mistral (chat, OCR, STT, TTS Voxtral, agentes, moderação). Se estiver ausente, o utilizador introduz a sua chave na aplicação (armazenada no navegador, nunca no servidor) |
 | `EUREKAI_REQUIRE_USER_KEY` | opcional | `false` | `true` → desativa o fallback para `MISTRAL_API_KEY` nos pedidos de IA (cada utilizador DEVE fornecer a sua chave). Útil numa instância exposta |
-| `HTTPS_KEY` / `HTTPS_CERT` | opcional | — | Caminhos da chave/certificado TLS (ver `scripts/gen-cert.sh`) → Express e Vite disponibilizam o conteúdo por HTTPS (secure context LAN/tablet) |
+| `HTTPS_KEY` / `HTTPS_CERT` | opcional | — | Caminhos da chave/certificado TLS (ver `scripts/gen-cert.sh`) → Express e Vite servem em HTTPS (contexto seguro LAN/tablet) |
 | `PORT` | opcional | `3000` | Porta HTTP do backend Express |
-| `NODE_ENV` | opcional | `development` | Se `production` → Express disponibiliza o frontend a partir de `dist/` (caso contrário, `public/`) |
+| `NODE_ENV` | opcional | `development` | Se `production` → o Express serve o frontend a partir de `dist/` (caso contrário, `public/`) |
 | `SONAR_TOKEN` | opcional CI | — | Utilizada apenas pelo workflow GitHub Actions SonarCloud |
 
 ### Testes, qualidade do código e contribuição
@@ -333,7 +334,7 @@ Sem estas ferramentas, `npm test` falha em `pretest` (lizard ausente) e `npm run
 
 ---
 
-## Implementação com contentor
+## Implantação com contentor
 
 A imagem é publicada no **GitHub Container Registry**:
 
@@ -351,7 +352,7 @@ podman run -d --name eurekai \
 # → http://localhost:3000
 ```
 
-> **`:U`**: flag Podman rootless que ajusta automaticamente as permissões do volume.
+> **`:U`**: flag do Podman rootless que ajusta automaticamente as permissões do volume.
 
 ```bash
 # Build local
@@ -513,7 +514,7 @@ scripts/                  — Tooling : check-deps, check-models, check-security
 output/                   — Données d'exécution (projets, config, fichiers audio) ; en mode prod (`NODE_ENV=production`), Express sert le frontend depuis `dist/` au lieu de `public/`
 ```
 
-> **Para os agentes de IA que contribuem para o código**: consultar [`CLAUDE.md`](CLAUDE.md) (regras transversais, índice) e as regras detalhadas de [`.claude/rules/`](.claude/rules/), carregadas a pedido consoante os ficheiros lidos ou modificados, para obter o contexto detalhado da arquitetura, as regras obrigatórias (códigos de erro, cost tracking e prompts sem palavras meta, ou seja, sem qualificativos do documento como o seu tipo, pois o modelo copiaria essas palavras para as suas respostas) e as armadilhas conhecidas (Lizard CCN, Opengrep, migração Codacy/Semgrep).
+> **Para os agentes de IA que contribuem para o código**: consultar [`CLAUDE.md`](CLAUDE.md) (regras transversais, índice) e as regras detalhadas de [`.claude/rules/`](.claude/rules/), carregadas a pedido de acordo com os ficheiros lidos ou modificados, para obter o contexto detalhado da arquitetura, as regras obrigatórias (códigos de erro, cost tracking e prompts sem palavras meta, ou seja, sem qualificativos do documento como o seu tipo, pois o modelo copiaria essas palavras para as suas saídas) e as armadilhas conhecidas (Lizard CCN, Opengrep, migração Codacy/Semgrep).
 
 ---
 
@@ -523,8 +524,8 @@ output/                   — Données d'exécution (projets, config, fichiers a
 | Método | Endpoint | Descrição |
 |---|---|---|
 | `GET` | `/api/config` | Configuração atual |
-| `PUT` | `/api/config` | Alterar a configuração (modelos, vozes, modelo TTS) |
-| `GET` | `/api/config/status` | Estado das APIs: `mistral` (chave Mistral definida), `ttsAvailable` (alias de `mistral`, Mistral Voxtral é o único provider TTS) |
+| `PUT` | `/api/config` | Modificar a configuração (modelos, vozes, modelo TTS) |
+| `GET` | `/api/config/status` | Estado das APIs: `mistral` (chave Mistral definida), `ttsAvailable` (alias de `mistral`, o Mistral Voxtral é o único provider de TTS) |
 | `POST` | `/api/config/reset` | Repor a configuração predefinida |
 | `GET` | `/api/config/voices` | Listar as vozes Mistral TTS (`?lang=fr` opcional) |
 | `GET` | `/api/moderation-categories` | Categorias de moderação disponíveis + predefinições por idade |
@@ -535,8 +536,8 @@ output/                   — Données d'exécution (projets, config, fichiers a
 |---|---|---|
 | `GET` | `/api/profiles` | Listar todos os perfis |
 | `POST` | `/api/profiles` | Criar um perfil |
-| `PUT` | `/api/profiles/:id` | Alterar um perfil (PIN obrigatório para < 15 anos; 10 PIN incorretos / 15 min → 429 `rate_limited`) |
-| `DELETE` | `/api/profiles/:id` | Eliminar um perfil + eliminação em cascata dos projetos `{pin?}` → `{ok, deletedProjects}` |
+| `PUT` | `/api/profiles/:id` | Modificar um perfil (PIN obrigatório para < 15 anos; 10 PIN incorretos / 15 min → 429 `rate_limited`) |
+| `DELETE` | `/api/profiles/:id` | Eliminar um perfil + projetos em cascata `{pin?}` → `{ok, deletedProjects}` |
 
 ### Projetos
 | Método | Endpoint | Descrição |
@@ -547,77 +548,77 @@ output/                   — Données d'exécution (projets, config, fichiers a
 | `PUT` | `/api/projects/:pid` | Renomear `{name}` |
 | `DELETE` | `/api/projects/:pid` | Eliminar o projeto |
 | `GET` | `/api/projects/:pid/events` | Fluxo SSE em tempo real (`event: generation`) das transições de geração (`completed`/`failed`/`cancelled`) + heartbeat keep-alive |
-
 ### Fontes
 | Método | Endpoint | Descrição |
 |---|---|---|
-| `POST` | `/api/projects/:pid/sources/upload` | Importação de ficheiros multipart (OCR para JPG/PNG/PDF, leitura direta para TXT/MD) |
+| `POST` | `/api/projects/:pid/sources/upload` | Importação de arquivos multipart (OCR para JPG/PNG/PDF, leitura direta para TXT/MD) |
 | `POST` | `/api/projects/:pid/sources/text` | Texto livre `{text}` |
 | `POST` | `/api/projects/:pid/sources/voice` | Voz STT (áudio multipart) |
-| `POST` | `/api/projects/:pid/sources/websearch` | Scraping de URL ou pesquisa web `{query}` — devolve um array de fontes; 422 `url_blocked` se todos os endereços forem recusados (rede interna), 502 `all_sources_failed` se não tiver sido possível criar nenhuma fonte |
+| `POST` | `/api/projects/:pid/sources/websearch` | Scraping de URL ou pesquisa web `{query}` — retorna um array de fontes; 422 `url_blocked` se todos os endereços forem recusados (rede interna), 502 `all_sources_failed` se nenhuma fonte puder ser criada |
 | `POST` | `/api/projects/:pid/sources/moderate` | Retomar as moderações pendentes ou com erro `{sourceIds?}` (no máximo 10 por chamada, espera ≤ 10 s) → `{sources: [{id, moderation}]}` |
-| `DELETE` | `/api/projects/:pid/sources/:sid` | Eliminar uma fonte, o respetivo ficheiro importado e a instrução que dela depende → `{ok, consigne}` |
+| `DELETE` | `/api/projects/:pid/sources/:sid` | Excluir uma fonte, seu arquivo importado e a instrução que depende dela → `{ok, consigne}` |
 | `POST` | `/api/projects/:pid/moderate` | Moderar `{text}` |
-| `POST` | `/api/projects/:pid/detect-consigne` | Detetar as instruções de revisão (apenas fontes verificadas) → `{consigne, costDelta}` |
+| `POST` | `/api/projects/:pid/detect-consigne` | Detectar as instruções de revisão (somente fontes verificadas) → `{consigne, costDelta}` |
+
 ### Geração
 | Método | Endpoint | Descrição |
 |---|---|---|
 | `POST` | `/api/projects/:pid/generate/summary` | Ficha de revisão |
 | `POST` | `/api/projects/:pid/generate/flashcards` | Flashcards |
-| `POST` | `/api/projects/:pid/generate/quiz` | Quiz de escolha múltipla (4 opções, apenas uma resposta correta) |
+| `POST` | `/api/projects/:pid/generate/quiz` | Quiz de múltipla escolha (4 opções, apenas uma resposta correta) |
 | `POST` | `/api/projects/:pid/generate/fill-blank` | Textos com lacunas |
-| `POST` | `/api/projects/:pid/generate/dictation` | Ditado (palavras + frases de exemplo + regras, 1 áudio TTS por palavra; também proposto pelo auto-router) |
+| `POST` | `/api/projects/:pid/generate/dictation` | Ditado (palavras + frases de exemplo + regras, 1 áudio TTS por palavra; também oferecido pelo auto-router) |
 | `POST` | `/api/projects/:pid/generate/podcast` | Podcast |
 | `POST` | `/api/projects/:pid/generate/image` | Ilustração |
 | `POST` | `/api/projects/:pid/generate/quiz-vocal` | Quiz de voz |
 | `POST` | `/api/projects/:pid/generate/quiz-review` | Revisão adaptativa `{generationId, weakQuestions}` |
-| `POST` | `/api/projects/:pid/generate/remediation-summary` | Ficha de recapitulação focada nas perguntas respondidas incorretamente num quiz `{generationId, weakQuestions}` — chamada em paralelo com `quiz-review` pelo botão de recuperação da vista do quiz |
-| `POST` | `/api/projects/:pid/generate/route` | Análise de encaminhamento (plano dos geradores a executar) — devolve `{plan, costDelta}` (custo apenas do encaminhamento) |
-| `POST` | `/api/projects/:pid/generate/auto/start` | Iniciar um lote Auto no servidor `{runId, …}`: resposta 202 imediata, seguida de análise e etapas em segundo plano, no máximo 3 etapas em simultâneo por chave Mistral; o lote continua se a página for recarregada. 409 `auto_busy` se já estiver um lote em execução neste curso |
-| `POST` | `/api/projects/:pid/generate/auto/resume` | Retomar um lote Auto interrompido por um reinício do servidor `{runId}`: as etapas interrompidas são reiniciadas com a chave deste pedido, sem repetir a análise (resposta 202) |
+| `POST` | `/api/projects/:pid/generate/remediation-summary` | Ficha de recapitulação focada nas questões erradas de um quiz `{generationId, weakQuestions}` — chamada em paralelo com `quiz-review` pelo botão de reforço da visualização do quiz |
+| `POST` | `/api/projects/:pid/generate/route` | Análise de roteamento (plano dos geradores a executar) — retorna `{plan, costDelta}` (custo apenas do roteamento) |
+| `POST` | `/api/projects/:pid/generate/auto/start` | Iniciar um lote Auto no servidor `{runId, …}`: resposta 202 imediata, seguida de análise e etapas em segundo plano, no máximo 3 etapas simultâneas por chave Mistral; o lote continua se a página for recarregada. 409 `auto_busy` se já houver um lote em execução neste curso |
+| `POST` | `/api/projects/:pid/generate/auto/resume` | Retomar um lote Auto interrompido por uma reinicialização do servidor `{runId}`: suas etapas interrompidas são reiniciadas com a chave desta requisição, sem refazer a análise (resposta 202) |
 | `GET` | `/api/projects/:pid/auto-runs/:runId` | Estado de um lote Auto: análise, etapas e resultado de cada uma |
-| `POST` | `/api/projects/:pid/auto-runs/:runId/cancel` | Cancelar um lote Auto inteiro (uma etapa individual é cancelada como uma geração) |
+| `POST` | `/api/projects/:pid/auto-runs/:runId/cancel` | Cancelar um lote Auto inteiro (uma etapa isolada é cancelada como uma geração) |
 
-Todas as rotas de geração aceitam `{sourceIds?, lang?, ageGroup?, count?, useConsigne?}`; um `ageGroup` desconhecido ou um `lang` que não seja um código de idioma válido (esperado: `fr`, `pt-BR`…) → 400 `invalid_input`, antes de qualquer chamada à IA. `quiz-review` e `remediation-summary` exigem também `{generationId, weakQuestions}` e incidem sobre as fontes do quiz original.
+Todas as rotas de geração aceitam `{sourceIds?, lang?, ageGroup?, count?, useConsigne?}`; um `ageGroup` desconhecido ou um `lang` que não seja um código de idioma válido (esperado: `fr`, `pt-BR`…) → 400 `invalid_input`, antes de qualquer chamada de IA. `quiz-review` e `remediation-summary` exigem também `{generationId, weakQuestions}` e se referem às fontes do quiz original.
 
 ### CRUD de Gerações
 | Método | Endpoint | Descrição |
 |---|---|---|
-| `POST` | `/api/projects/:pid/generations/:gid/quiz-attempt` | Submeter as respostas do quiz `{answers}` |
-| `POST` | `/api/projects/:pid/generations/:gid/fill-blank-attempt` | Submeter as respostas dos textos com lacunas `{answers}` |
-| `POST` | `/api/projects/:pid/generations/:gid/dictation-attempt` | Submeter as respostas do ditado `{answers}` (pontuação rigorosa no servidor) |
-| `POST` | `/api/projects/:pid/generations/:gid/vocal-answer` | Verificar uma resposta oral (áudio + questionIndex); a resposta oral é moderada antes de ser verificada (recusa: 400 `quiz.answerBlocked`), custo devolvido em `costDelta` |
+| `POST` | `/api/projects/:pid/generations/:gid/quiz-attempt` | Enviar as respostas do quiz `{answers}` |
+| `POST` | `/api/projects/:pid/generations/:gid/fill-blank-attempt` | Enviar as respostas dos textos com lacunas `{answers}` |
+| `POST` | `/api/projects/:pid/generations/:gid/dictation-attempt` | Enviar as respostas do ditado `{answers}` (pontuação estrita no servidor) |
+| `POST` | `/api/projects/:pid/generations/:gid/vocal-answer` | Verificar uma resposta oral (áudio + questionIndex); a resposta oral é moderada antes de ser verificada (recusa: 400 `quiz.answerBlocked`), custo retornado em `costDelta` |
 | `POST` | `/api/projects/:pid/generations/:gid/read-aloud` | Leitura TTS em voz alta (fichas/flashcards) |
-| `POST` | `/api/projects/:pid/generations/:gid/cancel` | Cancelar uma geração em curso (única forma de cancelar um pending) |
+| `POST` | `/api/projects/:pid/generations/:gid/cancel` | Cancelar uma geração em andamento (única forma de cancelar um pending) |
 | `PUT` | `/api/projects/:pid/generations/:gid` | Renomear `{title}` |
-| `DELETE` | `/api/projects/:pid/generations/:gid` | Eliminar a geração e os seus ficheiros multimédia (áudio, imagem) |
+| `DELETE` | `/api/projects/:pid/generations/:gid` | Excluir a geração e suas mídias (áudio, imagem) |
 
 ### Chat
 | Método | Endpoint | Descrição |
 |---|---|---|
 | `GET` | `/api/projects/:pid/chat` | Obter o histórico do chat |
 | `POST` | `/api/projects/:pid/chat` | Enviar uma mensagem `{message, lang, ageGroup, useConsigne?}` |
-| `DELETE` | `/api/projects/:pid/chat` | Limpar o histórico do chat |
+| `DELETE` | `/api/projects/:pid/chat` | Apagar o histórico do chat |
 
 ---
 
 ## Decisões de arquitetura
 
-| Decisão | Justificação |
+| Decisão | Justificativa |
 |---|---|
-| **Alpine.js em vez de React/Vue** | Pegada mínima, reatividade leve com TypeScript compilado pelo Vite. Perfeito para um hackathon em que a velocidade conta. |
-| **Persistência em ficheiros JSON** | Zero dependências, arranque instantâneo. Nenhuma base de dados para configurar — basta iniciar e está pronto. |
-| **Vite + Handlebars** | O melhor dos dois mundos: HMR rápido para desenvolvimento, partials HTML para organizar o código, Tailwind JIT. |
+| **Alpine.js em vez de React/Vue** | Uso mínimo de recursos, reatividade leve com TypeScript compilado pelo Vite. Perfeito para um hackathon em que a velocidade conta. |
+| **Persistência em arquivos JSON** | Zero dependências, inicialização instantânea. Nenhum banco de dados para configurar — basta iniciar e pronto. |
+| **Vite + Handlebars** | O melhor dos dois mundos: HMR rápido para o desenvolvimento, partials HTML para a organização do código, Tailwind JIT. |
 | **Prompts centralizados** | Todos os prompts de IA em `prompts.ts` — fácil de iterar, testar e adaptar por idioma/faixa etária. |
-| **Sistema de múltiplas gerações** | Cada geração é um objeto independente com o seu próprio ID — permite várias fichas, quizzes, etc. por curso. |
-| **Prompts adaptados à idade** | 4 faixas etárias com vocabulário, complexidade e tom diferentes — o mesmo conteúdo ensina de forma diferente consoante o aluno. |
-| **Funcionalidades baseadas em Agents** | A geração de imagens e a pesquisa web utilizam Agents Mistral temporários — ciclo de vida bem definido com limpeza automática. |
-| **Scraping inteligente de URLs** | Um único campo aceita URLs e palavras-chave misturados — o conteúdo dos URLs é extraído através do Readability (páginas estáticas), com fallback para o Lightpanda (páginas JS/SPA); as palavras-chave acionam um Agent Mistral web_search. Cada resultado cria uma fonte independente. |
-| **TTS 100% Mistral** | Mistral Voxtral TTS (sem chave adicional além de `MISTRAL_API_KEY`) — síntese de voz integrada na cadeia de custos e na seleção de voz por idioma. |
+| **Sistema de múltiplas gerações** | Cada geração é um objeto independente com seu próprio ID — permite várias fichas, quizzes etc. por curso. |
+| **Prompts adaptados por idade** | 4 faixas etárias com vocabulário, complexidade e tom diferentes — o mesmo conteúdo ensina de forma diferente conforme o aluno. |
+| **Funcionalidades baseadas em Agents** | A geração de imagens e a pesquisa web usam Agents Mistral temporários — ciclo de vida bem definido com limpeza automática. |
+| **Scraping inteligente de URL** | Um único campo aceita URLs e palavras-chave misturadas — as URLs passam por scraping via Readability (páginas estáticas) com fallback Lightpanda (páginas JS/SPA), e as palavras-chave acionam um Agent Mistral web_search. Cada resultado cria uma fonte independente. |
+| **TTS 100% Mistral** | Mistral Voxtral TTS (sem chave adicional além de `MISTRAL_API_KEY`) — síntese de voz integrada à cadeia de custos e à seleção de voz por idioma. |
 
 ---
 
-## Créditos & agradecimentos
+## Créditos e agradecimentos
 
 - **[Mistral AI](https://mistral.ai)** — Modelos de IA (Large, OCR, Voxtral STT, Voxtral TTS, Moderation, Small) + Worldwide Hackathon
 - **[Alpine.js](https://alpinejs.dev)** — Framework reativo leve
@@ -627,7 +628,7 @@ Todas as rotas de geração aceitam `{sourceIds?, lang?, ageGroup?, count?, useC
 - **[Marked](https://marked.js.org)** — Parser Markdown
 - **[Readability](https://github.com/mozilla/readability)** — Extração de conteúdo web (tecnologia Firefox Reader View)
 - **[Lightpanda](https://lightpanda.io)** — Navegador headless ultraleve para scraping de páginas JS/SPA
-- **[Luciole](https://luciole-vision.com)** — Tipo de letra concebido para leitores com deficiência visual, © Laurent Bourcellier & Jonathan Perez, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (opção « Conforto de leitura » dos perfis)
+- **[Luciole](https://luciole-vision.com)** — Fonte concebida para leitores com baixa visão, © Laurent Bourcellier & Jonathan Perez, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (opção « Conforto de leitura » dos perfis)
 
 Iniciado durante o Mistral AI Worldwide Hackathon (março de 2026), desenvolvido integralmente por IA com [Claude Code](https://code.claude.com/), [Codex](https://openai.com/codex/) e [Gemini CLI](https://geminicli.com/).
 
@@ -641,4 +642,4 @@ Iniciado durante o Mistral AI Worldwide Hackathon (março de 2026), desenvolvido
 
 [AGPL-3.0](LICENSE) — Copyright (C) 2026 Julien LS
 
-**Artigo traduzido do francês para o português com gpt-6.1-sol.**
+**Artigo traduzido do fr para o pt com gpt-6.1-sol.**

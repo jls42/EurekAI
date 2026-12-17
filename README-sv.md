@@ -5,7 +5,7 @@
 <h1 align="center">EurekAI</h1>
 
 <p align="center">
-  <strong>Förvandla vilket innehåll som helst till en interaktiv lärupplevelse — med kraft från <a href="https://mistral.ai">Mistral AI</a>.</strong>
+  <strong>Förvandla vilket innehåll som helst till en interaktiv lärandeupplevelse — med kraft från <a href="https://mistral.ai">Mistral AI</a>.</strong>
 </p>
 
 <p align="center">
@@ -40,11 +40,11 @@
 
 ## Historien — Varför EurekAI?
 
-**EurekAI** föddes under [Mistral AI Worldwide Hackathon](https://luma.com/mistralhack-online) ([officiell webbplats](https://worldwide-hackathon.mistral.ai/)) (mars 2026). Jag behövde ett ämne — och idén kom från något mycket konkret: jag förbereder regelbundet min dotter inför prov, och jag tänkte att det borde gå att göra det roligare och mer interaktivt med hjälp av AI.
+**EurekAI** föddes under [Mistral AI Worldwide Hackathon](https://luma.com/mistralhack-online) ([officiell webbplats](https://worldwide-hackathon.mistral.ai/)) (mars 2026). Jag behövde ett projektämne — och idén kom från något mycket konkret: jag förbereder regelbundet min dotter inför prov, och jag tänkte att det borde gå att göra det roligare och mer interaktivt med AI.
 
-Målet: ta **vilken indata som helst** — ett foto av läxan, en inklistrad text, en röstinspelning, en webbsökning — och förvandla den till **repetitionsblad, flashcards, quiz, poddar, lucktexter, illustrationer och mycket mer**. Allt drivs av modeller från det franska företaget Mistral AI, vilket gör EurekAI till en lösning som är naturligt anpassad för franskspråkiga elever.
+Målet: ta **vilket underlag som helst** — ett foto av lektionen, inklistrad text, en röstinspelning, en webbsökning — och förvandla det till **repetitionsblad, flashcards, quiz, poddar, lucktexter, illustrationer och mycket mer**. Allt drivs av modeller från det franska företaget Mistral AI, vilket gör EurekAI till en lösning som är naturligt anpassad för franskspråkiga elever.
 
-Den [första prototypen](https://github.com/jls42/worldwide-hackathon.mistral.ai) utvecklades på 48h under hackathonet som ett proof of concept byggt på Mistrals tjänster — redan fungerande, men begränsat. Sedan dess har EurekAI blivit ett riktigt projekt: lucktexter, navigering i övningar, webbskrapning, konfigurerbar föräldramoderering, djupgående kodgranskning och mycket mer. All kod genereras med AI — främst [Claude Code](https://code.claude.com/), med vissa bidrag via [Codex](https://openai.com/codex/) och [Gemini CLI](https://geminicli.com/).
+Den [första prototypen](https://github.com/jls42/worldwide-hackathon.mistral.ai) skapades på 48h under hackathonet som ett konceptbevis byggt på Mistrals tjänster — redan fungerande, men begränsat. Sedan dess har EurekAI blivit ett fullvärdigt projekt: lucktexter, navigering i övningarna, webbskrapning, konfigurerbar föräldramoderering, grundlig kodgranskning och mycket mer. All kod är AI-genererad — främst med [Claude Code](https://code.claude.com/), med några bidrag via [Codex](https://openai.com/codex/) och [Gemini CLI](https://geminicli.com/).
 
 ---
 
@@ -56,25 +56,25 @@ Den [första prototypen](https://github.com/jls42/worldwide-hackathon.mistral.ai
 
 | | |
 |---|---|
-| ![Kontrollpanel](docs/screenshots/dashboard.webp)<br>**Kontrollpanel** — senaste genereringar, uppskattad kostnad per kort och totalt för projektet, knappen ”Auto — Magi!” | ![Källor](docs/screenshots/sources.webp)<br>**Källor** — import av foto/PDF/text/röst/webb, generering med ett klick, identifiering av instruktioner |
+| ![Översiktspanel](docs/screenshots/dashboard.webp)<br>**Översiktspanel** — senaste genereringarna, uppskattad kostnad per kort och totalt för projektet, knappen ”Auto — Magi!” | ![Källor](docs/screenshots/sources.webp)<br>**Källor** — import av foto/PDF/text/röst/webb, generering med ett klick, upptäckt av instruktioner |
 
-Varje importerad källa visar sitt [OCR-konfidensvärde, sin modereringsstatus och sin uppskattade kostnad](docs/screenshots/sources-list.webp).
+Varje importerad källa visar sitt [OCR-konfidensvärde, sin moderering och sin uppskattade kostnad](docs/screenshots/sources-list.webp).
 
 ### Komponenterna i praktiken
 
 | | |
 |---|---|
-| ![Repetitionsblad](docs/screenshots/notes.gif)<br>**Repetitionsblad** — huvudpunkter, ordlista, källbelagda citat, uppläsning per avsnitt | ![Quiz](docs/screenshots/quiz.gif)<br>**Flervalsquiz** — ett enda rätt svar per fråga, omedelbar återkoppling med förklaring, stegvis navigering |
-| ![Flashcards](docs/screenshots/flashcards.gif)<br>**Flashcards** — vänd kortet och bedöm sedan själv: ”jag kunde / jag kunde inte” | ![Lucktexter](docs/screenshots/fillblank.gif)<br>**Lucktexter** — ledtråd på begäran, tolerant svarskontroll |
-| ![Diktamen](docs/screenshots/dictation.gif)<br>**Diktamen** — ord läses upp, strikt rättning bokstav för bokstav | ![Röstquiz](docs/screenshots/vocal-quiz.gif)<br>**Röstquiz** — frågan läses upp, svar via mikrofon |
+| ![Repetitionsblad](docs/screenshots/notes.gif)<br>**Repetitionsblad** — huvudpunkter, ordlista, källbelagda citat, uppläsning per avsnitt | ![Quiz](docs/screenshots/quiz.gif)<br>**Flervalsquiz** — endast ett rätt svar per fråga, omedelbar återkoppling med förklaring, stegvis navigering |
+| ![Flashcards](docs/screenshots/flashcards.gif)<br>**Flashcards** — vänd kortet och självbedöm sedan med ”jag kunde / jag kunde inte” | ![Lucktexter](docs/screenshots/fillblank.gif)<br>**Lucktexter** — ledtråd på begäran, tolerant validering |
+| ![Diktamen](docs/screenshots/dictation.gif)<br>**Diktamen** — ett ord läses upp, strikt rättning bokstav för bokstav | ![Röstquiz](docs/screenshots/vocal-quiz.gif)<br>**Röstquiz** — frågan läses upp, svar via mikrofonen |
 | ![Podd](docs/screenshots/podcast.gif)<br>**Podd** — minipodd med 2 röster, dialogmanus som går att läsa | ![Illustrationer](docs/screenshots/illustrations.gif)<br>**Illustrationer** — pedagogiska bilder genererade av en Agent |
 | ![AI-handledare](docs/screenshots/chat.gif)<br>**AI-handledare** — chatt förankrad i kursdokumenten, förklarande svar, kan generera quiz och flashcards | |
 
-### Komma igång
+### Kom igång
 
 | | |
 |---|---|
-| ![Profilval](docs/screenshots/login.gif)<br>**Profilval** — varje barn har sitt eget utrymme, sin avatar och sitt språk | ![Skapa profil](docs/screenshots/profile-create.gif)<br>**Skapa profil** — ålder, avatar, föräldra-PIN för barn under 15 år |
+| ![Profilval](docs/screenshots/login.gif)<br>**Profilval** — varje barn har en egen plats, avatar och ett eget språk | ![Skapa profil](docs/screenshots/profile-create.gif)<br>**Skapa profil** — ålder, avatar, föräldra-PIN för barn under 15 år |
 | ![Skapa kurs](docs/screenshots/course.gif)<br>**Skapa kurs** — ett projekt per lektion, redo att ta emot källor | ![Inställningar](docs/screenshots/settings.gif)<br>**Inställningar** — API-status, val av AI-modeller med synliga priser |
 
 ---
@@ -83,26 +83,26 @@ Varje importerad källa visar sitt [OCR-konfidensvärde, sin modereringsstatus o
 
 | | Funktion | Beskrivning |
 |---|---|---|
-| 📷 | **Filimport** | Importera dina läxor — foto, PDF (via Mistral OCR med genomsnittligt konfidensvärde, nivåer `high`/`medium`/`low`) eller textfil (TXT, MD). Uppladdningssessioner med nytt försök per fil och individuell förloppsvisning |
+| 📷 | **Filimport** | Importera dina lektioner — foto, PDF (via Mistral OCR med genomsnittligt konfidensvärde, nivåer `high`/`medium`/`low`) eller textfil (TXT, MD). Uppladdningssessioner med nytt försök per fil och individuell förloppsvisning |
 | 📝 | **Textinmatning** | Skriv eller klistra in valfri text direkt |
 | 🎤 | **Röstinmatning** | Spela in dig själv — Voxtral STT transkriberar din röst |
 | 🌐 | **Webb / URL** | Klistra in en URL (direkt skrapning via Readability + Lightpanda) eller skriv en sökning (Mistral Agent web_search) |
 | 📄 | **Repetitionsblad** | Strukturerade anteckningar med huvudpunkter, ordlista, citat och anekdoter |
 | 🃏 | **Flashcards** | Interaktiva fråge- och svarskort, uppläsning som dialog |
-| ❓ | **Flervalsquiz** | Frågor med 4 alternativ och ett enda rätt svar, med adaptiv repetition av fel (konfigurerbart antal) |
-| ✏️ | **Lucktexter** | Ifyllnadsövningar med ledtrådar och tolerant svarskontroll |
-| 🔤 | **Diktamen** | Ord från en importerad lista läses upp (Voxtral TTS), svar skrivs med tangentbordet, strikt rättning bokstav för bokstav med förklarad stavningsregel |
-| 🎙️ | **Podd** | Minipodd med 2 röster — Mistrals standardröster eller anpassade röster (föräldrar!) |
+| ❓ | **Flervalsquiz** | Frågor med 4 svarsalternativ och endast ett rätt svar, med adaptiv repetition av felaktiga svar (konfigurerbart antal) |
+| ✏️ | **Lucktexter** | Fyll i-övningar med ledtrådar och tolerant validering |
+| 🔤 | **Diktamen** | Ord från en importerad lista läses upp (Voxtral TTS), svar via tangentbordet, strikt rättning bokstav för bokstav med förklarad stavningsregel |
+| 🎙️ | **Podd** | Minipodd med 2 röster — Mistral-röster som standard eller egna röster (föräldrar!) |
 | 🖼️ | **Illustrationer** | Pedagogiska bilder genererade av en Mistral Agent |
-| 🗣️ | **Röstquiz** | Frågor läses upp (anpassad röst kan användas), muntliga svar, AI-kontroll |
-| 💬 | **AI-handledare** | Kontextuell chatt med dina kursdokument, med verktygsanrop |
+| 🗣️ | **Röstquiz** | Frågor läses upp (egen röst är möjlig), muntliga svar, AI-kontroll |
+| 💬 | **AI-handledare** | Kontextbaserad chatt med dina kursdokument och verktygsanrop |
 | 🧠 | **Automatisk router** | En router baserad på `mistral-small-latest` analyserar innehållet och föreslår en kombination av generatorer bland de 8 tillgängliga typerna |
-| 🔁 | **Kontinuitet mellan kurser** | Importer, automatiska genereringar, mikrofoninspelning, chatt, webbsökning och uppläsning fortsätter för sin kurs när en annan öppnas; en avisering anger kursens namn när något slutförs på annat håll |
+| 🔁 | **Kontinuitet mellan kurser** | Importer, automatiska genereringar, mikrofoninspelning, chatt, webbsökning och uppläsning fortsätter i sin kurs när en annan öppnas; en avisering anger kursens namn när något slutförs i en annan kurs |
 | 🔒 | **Föräldrakontroll** | Konfigurerbar moderering per profil (anpassningsbara kategorier), föräldra-PIN, chattbegränsningar |
-| 🌍 | **Flerspråkighet** | Gränssnittet finns på 9 språk; AI-genereringen kan styras på 15 språk via prompts |
+| 🌍 | **Flerspråkighet** | Gränssnitt tillgängligt på 9 språk; AI-generering kan styras på 15 språk via promptar |
 | 🔊 | **Uppläsning** | Lyssna på repetitionsblad och flashcards (fråge- och svarsdialog) via Mistral Voxtral TTS |
-| 💶 | **Uppföljning av API-kostnader** | Transparent uppskattning av kostnaden i € för varje generering och källa (tokens / tecken / sidor / ljudsekunder). Märke per kort + totalsumma per projekt, synligt i kontrollpanelen |
-| 🎨 | **Tema per profil** | Varje profil väljer sitt tema `dark` eller `light` — sparas med profilen och tillämpas på nytt vid varje profilbyte |
+| 💶 | **Uppföljning av API-kostnader** | Transparent uppskattning av kostnaden i € för varje generering och källa (tokens / tecken / sidor / ljudsekunder). Märke per kort + totalsumma per projekt, synligt i översiktspanelen |
+| 🎨 | **Tema per profil** | Varje profil väljer temat `dark` eller `light` — sparas med profilen och tillämpas vid varje profilbyte |
 
 ---
 
@@ -114,7 +114,7 @@ Varje importerad källa visar sitt [OCR-konfidensvärde, sin modereringsstatus o
 
 ---
 
-## Karta över modellanvändningen
+## Översikt över modellanvändningen
 
 <p align="center">
   <img src="public/assets/model-map.webp" alt="Koppling mellan AI-modeller och uppgifter" width="800" />
@@ -134,12 +134,12 @@ Varje importerad källa visar sitt [OCR-konfidensvärde, sin modereringsstatus o
 
 ### Multimodal inmatning
 
-EurekAI accepterar 4 typer av källor som modereras enligt profilen (moderering är aktiverad som standard för barn- och tonårsprofiler):
+EurekAI accepterar 4 typer av källor, som modereras utifrån profilen (moderering är aktiverad som standard för barn- och tonårsprofiler):
 
-- **Filimport** — JPG-, PNG- eller PDF-filer som behandlas med Mistral OCR — **OCR 4.1** (`mistral-ocr-4-1`) som standard, **OCR 3** (`mistral-ocr-2512`) som alternativ i Inställningar (billigare, ~½ av kostnaden; läser handskrift bättre) — för tryckt text, tabeller och handskrift; eller textfiler (TXT, MD) som importeras direkt. Uppladdning av flera filer använder ett system med **uppladdningssessioner**: individuell förloppsvisning per fil, nytt försök för den misslyckade filen utan att de andra skickas igen, stängning av sessionen när den är klar. OCR visar ett genomsnittligt **konfidensvärde** (`average`, begränsat till `[0,1]`, beräknat från `averagePageConfidenceScore` som returneras av Mistral), som visas i gränssnittet som ett nivåmärke `high` / `medium` / `low` (trösklar ~0.9 / ~0.7) — varnar utan att blockera om skanningen håller låg kvalitet. Dokumentkopian som skickas till Mistral för OCR raderas så snart behandlingen är klar, även vid fel.
-- **Fri text** — Skriv eller klistra in valfritt innehåll. Modereras före lagring om moderering är aktiv.
-- **Röstinmatning** — Spela in ljud i webbläsaren. Transkriberas med **Voxtral Mini Transcribe 2** (`voxtral-mini-2602`) som standard; **Voxtral Mini Transcribe 3** och **Voxtral Small Transcribe 3** (Mistral-förhandsversion) kan väljas i Inställningar. Gränssnittets språk skickas till modellen (`language`) för att optimera igenkänningen.
-- **Webb / URL** — Klistra in en eller flera URL:er för att skrapa innehållet direkt (Readability + Lightpanda för JS-sidor), eller skriv nyckelord för en webbsökning via Mistral Agent. Samma fält accepterar båda — URL:er och nyckelord separeras automatiskt, och varje resultat skapar en egen källa.
+- **Filimport** — JPG-, PNG- eller PDF-filer behandlas med Mistral OCR — **OCR 4.1** (`mistral-ocr-4-1`) som standard, **OCR 3** (`mistral-ocr-2512`) som alternativ i Inställningar (billigare, ~½ av kostnaden; läser handskrift bättre) — för tryckt text, tabeller och handskrift; eller textfiler (TXT, MD) som importeras direkt. Uppladdning av flera filer använder ett system med **uppladdningssessioner**: individuell förloppsvisning per fil, nytt försök för en misslyckad fil utan att de andra skickas igen, möjlighet att stänga sessionen när den är klar. OCR visar ett genomsnittligt **konfidensvärde** (`average`, begränsat till `[0,1]`, beräknat från `averagePageConfidenceScore` som returneras av Mistral), som visas i gränssnittet som ett nivåmärke `high` / `medium` / `low` (trösklar ~0.9 / ~0.7) — varnar utan att blockera om skanningen har låg kvalitet. Dokumentkopian som skickas till Mistral för OCR raderas så snart behandlingen är klar, även om den misslyckas.
+- **Fri text** — Skriv eller klistra in valfritt innehåll. Modereras före lagring om moderering är aktiverad.
+- **Röstinmatning** — Spela in ljud i webbläsaren. Transkriberas med **Voxtral Mini Transcribe 2** (`voxtral-mini-2602`) som standard; **Voxtral Mini Transcribe 3** och **Voxtral Small Transcribe 3** (förhandsversion från Mistral) finns som alternativ i Inställningar. Gränssnittets språk skickas till modellen (`language`) för att optimera igenkänningen.
+- **Webb / URL** — Klistra in en eller flera URL:er för att skrapa innehållet direkt (Readability + Lightpanda för JS-sidor), eller skriv sökord för en webbsökning via Mistral Agent. Samma fält accepterar båda — URL:er och sökord separeras automatiskt, och varje resultat skapar en separat källa.
 
 ### AI-generering av innehåll
 
@@ -149,9 +149,9 @@ EurekAI accepterar 4 typer av källor som modereras enligt profilen (moderering 
 |---|---|---|
 | **Repetitionsblad** | `mistral-large-2512` | Titel, sammanfattning, huvudpunkter, ordlista, citat, anekdot |
 | **Flashcards** | `mistral-large-2512` | Fråge- och svarskort med källhänvisningar (konfigurerbart antal) |
-| **Flervalsquiz** | `mistral-large-2512` | Frågor med 4 alternativ och ett enda rätt svar, förklaringar, adaptiv repetition (konfigurerbart antal) |
-| **Lucktexter** | `mistral-large-2512` | Meningar att fylla i med ledtrådar, tolerant svarskontroll (Levenshtein) |
-| **Diktamen** | `mistral-large-2512` + Voxtral TTS | Nyckelord läses upp (1 MP3/ord) → tangentbordsinmatning → strikt rättning (en saknad accent räknas som ett fel) med förklarad regel |
+| **Flervalsquiz** | `mistral-large-2512` | Frågor med 4 svarsalternativ och endast ett rätt svar, förklaringar, adaptiv repetition (konfigurerbart antal) |
+| **Lucktexter** | `mistral-large-2512` | Meningar att fylla i med ledtrådar, tolerant validering (Levenshtein) |
+| **Diktamen** | `mistral-large-2512` + Voxtral TTS | Nyckelord läses upp (1 MP3/ord) → svar via tangentbordet → strikt rättning (en glömd accent räknas som ett fel) med förklarad regel |
 | **Podd** | `mistral-large-2512` + Voxtral TTS | Manus med 2 röster → MP3-ljud |
 | **Illustration** | Agent `mistral-large-2512` | Pedagogisk bild via verktyget `image_generation` |
 | **Röstquiz** | `mistral-large-2512` + Voxtral TTS + STT | TTS-frågor → STT-svar → AI-kontroll |
@@ -163,28 +163,28 @@ En samtalsbaserad handledare med full tillgång till kursdokumenten:
 - Använder `mistral-large-2512`
 - **Verktygsanrop**: kan generera repetitionsblad, flashcards, quiz eller lucktexter under samtalet
 - Historik med 50 meddelanden per kurs
-- Moderering om den är aktiverad för profilen: meddelandet kontrolleras, och flaggade källor, källor vars kontroll misslyckats och källor som ännu inte kontrollerats utesluts från kontexten och verktygen (kontrollen av källor som misslyckats eller ännu inte kontrollerats startas först om, i högst 5 s)
+- Moderering om den är aktiverad för profilen: meddelandet kontrolleras, och flaggade källor, källor vars kontroll har misslyckats samt källor som ännu inte har kontrollerats utesluts från kontexten och verktygen (kontrollen av källor vars kontroll har misslyckats eller ännu inte har gjorts startas först om, i högst 5 s)
 
 ### Automatisk router
 
 Routern använder `mistral-small-latest` för att analysera källornas innehåll och föreslå de mest relevanta generatorerna bland de 8 tillgängliga. Gränssnittet visar förloppet i realtid: först en analysfas, sedan de enskilda genereringarna med möjlighet att avbryta.
 
-Auto körs på servern: det fortsätter om sidan laddas om, om en annan kurs öppnas eller om profilen byts, och endast en Auto körs åt gången per kurs (en andra flik ansluter till den pågående körningen). Servern startar högst 3 genereringar samtidigt per Mistral-nyckel. Varje slutförd generering får ett eget meddelande, och sedan visas en slutrapport en enda gång; om körningen slutförs medan en annan kurs visas anger meddelandet kursens namn. En enskild avbruten generering räknas inte som ett misslyckande i rapporten. ”Avbryt allt” stoppar hela kursens omgång, med ett enda meddelande. Om servern startas om under en Auto markeras den som avbruten, med en knapp ”Återuppta” som endast startar om de genereringar som inte hade slutförts, utan att göra om analysen.
+Auto körs på servern: det fortsätter om sidan laddas om, om en annan kurs öppnas eller om profilen byts, och endast en Auto körs åt gången per kurs (en andra flik ansluter till den pågående körningen). Servern startar högst 3 genereringar samtidigt per Mistral-nyckel. Varje slutförd generering får ett eget meddelande, och sedan visas en slutrapport en enda gång; om körningen slutförs medan en annan kurs visas anger meddelandet kursens namn. En enskild avbruten generering räknas inte som ett misslyckande i rapporten. ”Avbryt allt” stoppar hela kursens batch, med ett enda meddelande. Om servern startas om under en Auto-körning markeras den som avbruten, med en knapp ”Återuppta” som endast startar om de genereringar som inte var klara, utan att göra om analysen.
 
-Högst 3 långvariga genereringar som startats från fliken körs samtidigt (genereringar som startats en i taget, repetitionskort): de följande väntar på sin tur, och en kurs öppnas utan att invänta att pågående genereringar slutförs.
+Högst 3 långvariga genereringar som startats från fliken körs samtidigt (genereringar som startats en i taget, repetitionskort): de följande väntar på sin tur, och en kurs öppnas utan att invänta att pågående genereringar blir klara.
 
 ### Adaptivt lärande
 
 - **Quizstatistik**: uppföljning av försök och träffsäkerhet per fråga
-- **Quizrepetition**: genererar 5-10 nya frågor inriktade på begrepp som behöver stärkas, utifrån källorna i det ursprungliga quizet (modereringskontrollen gäller samma källor)
-- **Identifiering av instruktioner**: identifierar repetitionsinstruktioner ("Jag kan min läxa om jag kan...") och prioriterar dem i kompatibla textgeneratorer (repetitionsblad, flashcards, quiz, lucktexter). När moderering är aktiv väntar identifieringen på att källorna kontrolleras och läser endast dem som bedömts som säkra; instruktionen behåller listan över sina ursprungliga källor: om någon av dem flaggas visas eller tillämpas instruktionen inte, och om någon av dem raderas tas instruktionen bort. Kostnaden räknas med
+- **Quizrepetition**: genererar 5-10 nya frågor inriktade på begrepp som eleven har svårt med, utifrån källorna till det ursprungliga quizet (modereringskontrollen gäller samma källor)
+- **Upptäckt av instruktioner**: upptäcker repetitionsinstruktioner (”Jag kan min läxa om jag kan ...”) och prioriterar dem i kompatibla textgeneratorer (repetitionsblad, flashcards, quiz, lucktexter). När moderering är aktiverad väntar upptäckten på att källorna kontrolleras och läser endast dem som bedöms som säkra; instruktionen behåller listan över sina ursprungskällor: om någon av dem flaggas visas eller tillämpas instruktionen inte, och om någon av dem raderas tas instruktionen bort. Kostnaden räknas med
 ### Säkerhet & föräldrakontroll
 
 - **4 åldersgrupper**: barn (≤10 år), tonåring (11-15), student (16-25), vuxen (26+)
-- **Innehållsmoderering**: `mistral-moderation-2603` (Mistral Moderation 2) med 11 tillgängliga kategorier, varav 6 blockeras som standard för nya barn-/tonårsprofiler (`sexual`, `hate_and_discrimination`, `violence_and_threats`, `criminal`, `selfharm`, `jailbreaking`; `criminal` lades till efter en utvärdering av 50 lektioner, inklusive historia, utan några falska positiva resultat). Kategorierna kan anpassas per profil i inställningarna; Moderation 2 har delat upp den tidigare kategorin ”farligt innehåll” i `dangerous` + `criminal` (befintliga profiler migreras automatiskt, och blockerade kategorier gäller även redan importerade källor). Säkerhet som standard: om modellens svar inte gör det möjligt att kontrollera en blockerad kategori nekas innehållet (”Moderering är inte tillgänglig”); när moderering är aktiv utesluter både generering och chatt flaggade källor, källor vars kontroll misslyckats och källor som håller på att kontrolleras. En källa som aldrig kontrollerats (importerad när moderering var avstängd, eller ett äldre projekt som kopplats till en profil) kontrolleras före användning. En moderering som avbrutits av en omstart återupptas vid start om serverns nyckel tillåter det; annars återupptas den, liksom en moderering som misslyckats, när projektet öppnas eller vid nästa generering. Knappen ”Kontrollera igen” startar om kontrollen på begäran. När moderering är aktiv döljs källans innehåll för barnet tills källan bedömts som säker (förhandsvisning, text, originaldokument); en förälder kan visa det med sin PIN-kod för ett enda visningstillfälle. Det muntliga svaret i röstquizet modereras innan det kontrolleras. Datumangivet ID är låst i `helpers/moderation-model.ts`: det utfasade aliaset `-latest` listas inte längre av API:et.
-- **Föräldra-PIN**: SHA-256-hash, krävs för profiler under 15 år; högst 10 felaktiga koder per kvart och IP-adress (429 `rate_limited`). För driftsättning i produktion bör en långsam hash med salt användas (Argon2id, bcrypt).
-- **Serverdata**: `/output` publicerar endast projektens medier (ljud, bilder, importerade filer); `profiles.json`, `config.json`, `projects.json` och `project.json` serveras aldrig
-- **Chattbegränsningar**: AI-chatt är avstängd som standard för personer under 16 år och kan aktiveras av föräldrar
+- **Innehållsmoderering**: `mistral-moderation-2603` (Mistral Moderation 2) med 11 tillgängliga kategorier, varav 6 är blockerade som standard för nya barn-/tonårsprofiler (`sexual`, `hate_and_discrimination`, `violence_and_threats`, `criminal`, `selfharm`, `jailbreaking`; `criminal` lades till efter en utvärdering av 50 lektioner, inklusive historia, utan några falska positiva resultat). Kategorierna kan anpassas per profil i inställningarna; Moderation 2 har delat upp den tidigare kategorin ”farligt innehåll” i `dangerous` + `criminal` (befintliga profiler migreras automatiskt, och blockerade kategorier gäller även redan importerade källor). Säkerhet som standard: om modellens svar inte gör det möjligt att kontrollera en blockerad kategori nekas innehållet (”Moderering är inte tillgänglig”); när modereringen är aktiv utesluter både genereringen och chatten flaggade källor, källor vars kontroll har misslyckats och källor som håller på att kontrolleras. En källa som aldrig har kontrollerats (importerad när modereringen var avstängd, eller ett äldre projekt som kopplats till en profil) kontrolleras före användning. En moderering som avbrutits av en omstart återupptas vid start om serverns nyckel tillåter det; annars återupptas den, liksom en moderering som misslyckats, när projektet öppnas eller vid nästa generering. Knappen ”Kontrollera igen” startar om kontrollen på begäran. När modereringen är aktiv döljs källans innehåll för barnet tills den har bedömts som säker (förhandsvisning, text, originaldokument); en förälder kan visa det med sin PIN för en enda visning. Det muntliga svaret i röstquizet modereras innan det rättas. Datumangivet ID låst i `helpers/moderation-model.ts`: det föråldrade aliaset `-latest` listas inte längre av API:et.
+- **Föräldra-PIN**: SHA-256-hash, krävs för profiler under 15 år; högst 10 felaktiga koder per kvart och IP-adress (429 `rate_limited`). Använd en långsam hash med salt (Argon2id, bcrypt) vid driftsättning i produktion.
+- **Serverdata**: `/output` publicerar endast projektens mediefiler (ljud, bilder, importerade filer); `profiles.json`, `config.json`, `projects.json` och `project.json` tillhandahålls aldrig
+- **Chattbegränsningar**: AI-chatten är avstängd som standard för personer under 16 år och kan aktiveras av föräldrar
 
 ### System med flera profiler
 
@@ -196,47 +196,47 @@ Högst 3 långvariga genereringar som startats från fliken körs samtidigt (gen
 
 ### Uppföljning av API-kostnader
 
-Varje debiterbart Mistral-anrop (chatt, OCR, STT, TTS, agenter), inklusive identifiering av instruktioner och muntliga svar i röstquizet, instrumenteras för att ge användaren en **transparent** kostnadsuppskattning i €. Den kostnadsfria modereringen räknas inte med. Agenternas verktygsavgifter ingår: 0,03 $ per webbsökning och 0,10 $ per genererad bild (Mistrals priser), plus de tokens som verktygen producerar, vilka uppskattningen räknar enligt indatapriset för agentens modell.
+Varje debiterbart Mistral-anrop (chat, OCR, STT, TTS, agenter), inklusive identifiering av uppgiftsinstruktioner och muntliga svar i röstquizet, instrumenteras för att ge användaren en **transparent** kostnadsuppskattning i €. Modereringen är kostnadsfri och räknas inte med. Agenternas verktygsavgifter ingår: 0,03 $ per webbsökning och 0,10 $ per genererad bild (Mistrals priser), plus de tokens som dessa verktyg producerar, vilka uppskattningen räknar till indatapriset för agentens modell.
 
-- **Auktoritativ källa**: `helpers/pricing.ts` — `MODEL_PRICING` per modellprefix (t.ex. `mistral-large` → input 0.5 €/M tokens, output 1.5 €/M tokens), `PRICING_SOURCES` med URL:er till Mistrals dokumentation för periodisk scraping
+- **Auktoritativ källa**: `helpers/pricing.ts` — `MODEL_PRICING` per modellprefix (t.ex. `mistral-large` → input 0.5 €/M tokens, output 1.5 €/M tokens), `PRICING_SOURCES` med URL:er till Mistrals dokumentation för regelbunden omskrapning
 - **Enheter som stöds**: `tokens`, `characters` (TTS), `pages` (OCR), `audio-seconds` (STT) — konverteringen styrs av `helpers/cost-calc.ts`
-- **Instrumenteringskedja**: `helpers/tracked-client.ts` (omsluter Mistral-klienten) → `helpers/usage-context.ts` (AsyncLocalStorage) → `helpers/cost-calc.ts` → `helpers/cost-persist.ts` → `helpers/cost-middleware.ts` (injicering i HTTP-svaret)
+- **Instrumenteringskedja**: `helpers/tracked-client.ts` (omsluter Mistral-klienten) → `helpers/usage-context.ts` (AsyncLocalStorage) → `helpers/cost-calc.ts` → `helpers/cost-persist.ts` → `helpers/cost-middleware.ts` (infogas i HTTP-svaret)
 - **UI**: kostnadsmärke per generering (`src/partials/cost-badge-gen.html`), per källa (`cost-badge-src.html`), ackumulerad totalsumma i dashboard (`Project.totalCost`)
-- **Endpoints**: svaren från `/generate/*` och `/sources/*` kompletterar det returnerade objektet (`Generation` / `Source`) med `estimatedCost`, `usage` och `costBreakdown`. `POST /generate/route` lägger till fältet `costDelta: number` för enbart routningskostnaden; `POST /detect-consigne` (`{consigne, costDelta}`) och kontrollen av ett muntligt svar returnerar också sin `costDelta`. `GET /projects/:pid` returnerar projektet kompletterat med `totalCost` (summan beräknad från `costLog[]`) + hela historiken
+- **Endpoints**: svaren från `/generate/*` och `/sources/*` utökar det returnerade objektet (`Generation` / `Source`) med `estimatedCost`, `usage` och `costBreakdown`. `POST /generate/route` lägger till fältet `costDelta: number` för enbart routningskostnaden; `POST /detect-consigne` (`{consigne, costDelta}`) och kontrollen av ett muntligt svar returnerar också sin `costDelta`. `GET /projects/:pid` returnerar projektet utökat med `totalCost` (summa beräknad från `costLog[]`) + hela historiken
 
 ### TTS (Mistral Voxtral) & anpassade röster
 
-- **Mistral Voxtral TTS**: **Voxtral TTS** (`voxtral-mini-tts-2603`) som standard, **Voxtral TTS 3** (`voxtral-mini-tts-3-0`, förhandsversion från Mistral, inbyggda röster på fler språk) som alternativ i Inställningar; talsyntes till 100% från Mistral, ingen extra nyckel behövs. Endast röster som den valda modellen accepterar visas: Voxtral TTS avvisar röster som lagts till med Voxtral 3
-- **Anpassade röster**: föräldrar kan skapa egna röster via Mistral Voices API (från ett ljudprov) och tilldela dem rollerna värd/gäst — podcaster och röstquiz läses då upp med en förälders röst, vilket gör upplevelsen ännu mer engagerande för barnet
+- **Mistral Voxtral TTS**: **Voxtral TTS** (`voxtral-mini-tts-2603`) som standard, **Voxtral TTS 3** (`voxtral-mini-tts-3-0`, förhandsversion från Mistral, inbyggda röster på fler språk) som tillval i Inställningar; talsyntes till 100% från Mistral, ingen ytterligare nyckel behövs. Endast röster som den valda modellen stöder visas: Voxtral TTS avvisar röster som lagts till med Voxtral 3
+- **Anpassade röster**: föräldrar kan skapa egna röster via Mistral Voices API (från ett ljudprov) och tilldela dem rollerna värd/gäst — podcaster och röstquiz läses då upp med en förälders röst, vilket gör upplevelsen ännu mer fängslande för barnet
 - Två konfigurerbara röstroller: **värd** (huvudberättare) och **gäst** (podcastens andra röst)
-- En fullständig katalog över Mistrals röster finns i inställningarna och kan filtreras efter språk
-- Uppspelning (studieblad, podcast, diktamensord) pausas när man lämnar vyn och fortsätter där den avbröts
-- Ljudet för uppläsning av flashcards skapas vid första lyssningen och sparas sedan i deras generering: det skapas inte på nytt och debiteras inte igen vid varje återbesök
+- Hela katalogen med Mistral-röster finns i inställningarna och kan filtreras efter språk
+- Uppspelning (studieblad, podcast, diktamensord) pausas när man lämnar dess vy och återupptas där den avbröts
+- Ljudet för högläsning av flashcards skapas vid första lyssningen och sparas sedan i deras generering: det skapas eller debiteras inte på nytt vid varje återbesök
 - Källmarkörer (`[Source N]`) läses inte upp
 
 ### Internationalisering
 
 - Gränssnittet finns på 9 språk: fr, en, es, pt, it, nl, de, hi, ar
 - AI-prompts stöder 15 språk (fr, en, es, de, it, pt, nl, ja, zh, ko, ar, hi, pl, ro, sv)
-- Språk kan ställas in per profil
+- Språket kan ställas in per profil
 
 ---
 
-## Teknikstack
+## Teknisk stack
 
 | Lager | Teknik | Roll |
 |---|---|---|
 | **Runtime** | Node.js + TypeScript 6.x | Server och typsäkerhet |
-| **Backend** | Express 5.x | REST API |
+| **Backend** | Express 5.x | REST-API |
 | **Utvecklingsserver** | Vite 8.x (Rolldown) + tsx | HMR, Handlebars-partials, proxy |
 | **Frontend** | HTML + TailwindCSS 4.x + Alpine.js 3.x | Reaktivt gränssnitt, TypeScript kompilerat av Vite |
-| **Templating** | vite-plugin-handlebars | HTML-komposition med partials |
-| **AI** | Mistral AI SDK | Chatt, OCR, STT, TTS, agenter, moderering |
-| **TTS** | Mistral Voxtral TTS | `voxtral-mini-tts-2603` (Voxtral TTS 3 som alternativ), integrerad talsyntes |
+| **Templating** | vite-plugin-handlebars | HTML-sammansättning med partials |
+| **AI** | Mistral AI SDK | Chat, OCR, STT, TTS, agenter, moderering |
+| **TTS** | Mistral Voxtral TTS | `voxtral-mini-tts-2603` (Voxtral TTS 3 som tillval), inbyggd talsyntes |
 | **Ikoner** | Lucide 1.x | Bibliotek med SVG-ikoner |
 | **Web scraping** | Readability + linkedom | Extrahering av webbsidors huvudinnehåll (tekniken bakom Firefox Reader View) |
 | **Headless browser** | Lightpanda | Ultralätt headless-webbläsare (Zig + V8) för JS/SPA-sidor — fallback för scraping |
-| **Markdown** | Marked | Rendering av markdown i chatten |
+| **Markdown** | Marked | Markdown-rendering i chatten |
 | **Filuppladdning** | Multer 2.x | Hantering av multipart-formulär |
 | **Ljud** | ffmpeg-static | Sammanfogning av ljudsegment |
 | **Tester** | Vitest | Enhetstester — täckning mäts av SonarCloud |
@@ -248,17 +248,18 @@ Varje debiterbart Mistral-anrop (chatt, OCR, STT, TTS, agenter), inklusive ident
 
 | Modell | Användning | Varför |
 |---|---|---|
-| `mistral-large-2512` (Large 3, låst standardmodell) | Studieblad, Flashcards, Podcast, Quiz, lucktexter, chatt, kontroll av röstquiz, bildagent, Web Search-agent, identifiering av instruktioner | Bäst flerspråkighet + instruktionsföljning; låst eftersom aliaset `mistral-large-latest` använder Large 4 sedan november 2026, vilket är för långsamt för våra genereringar (avveckling av Large 3 aviserad till 30/04/2027) |
+| `mistral-large-2512` (Large 3, låst standardmodell) | Studieblad, flashcards, podcast, quiz, lucktexter, chat, rättning av röstquiz, bildagent, webbsökningsagent, identifiering av uppgiftsinstruktioner | Bäst flerspråkighet + instruktionsföljning; låst eftersom aliaset `mistral-large-latest` använder Large 4 sedan november 2026, vilket är för långsamt för våra genereringar (Large 3 har aviserats för avveckling den 30/04/2027) |
+| `mistral-5-0-flash` / `mistral-5-0-nano` (Mistral 5 Flash och Nano, tillval, förhandsversion) | Alla genereringar och chatten, kan väljas i Inställningar | Billigare ($0.21 / $0.60 och $0.105 / $0.30 per M tokens); resonemang är alltid aktivt och debiteras som utdata; förhandsversion från Mistral, utan möjlighet att avböja datainsamling |
 | `mistral-ocr-4-1` (OCR 4.1, standard) | OCR av dokument | Tryckt text, tabeller, handskrift ($4 / 1000 sidor) |
-| `mistral-ocr-2512` (OCR 3, alternativ) | OCR av dokument | Kan väljas i Inställningar, billigare ($2 / 1000 sidor), läser handskrift bättre |
+| `mistral-ocr-2512` (OCR 3, tillval) | OCR av dokument | Kan väljas i Inställningar, billigare ($2 / 1000 sidor), läser handskrift bättre |
 | `voxtral-mini-2602` (Voxtral Mini Transcribe 2, standard) | Taligenkänning (STT) | Röstinmatning och muntliga svar i röstquizet ($0.003 / min) |
-| `voxtral-mini-transcribe-3-0` / `voxtral-small-transcribe-3-0` (Transcribe 3, alternativ, förhandsversion) | Taligenkänning (STT) | Kan väljas i Inställningar ($0.0035 / min och $0.004 / min) |
-| `voxtral-mini-tts-2603` (Voxtral TTS, standard) | Talsyntes (TTS) | Podcaster, röstquiz, diktamen, uppläsning ($16 / M tecken) |
-| `voxtral-mini-tts-3-0` (Voxtral TTS 3, alternativ, förhandsversion) | Talsyntes (TTS) | Kan väljas i Inställningar, inbyggda röster på fler språk ($13 / M tecken) |
+| `voxtral-mini-transcribe-3-0` / `voxtral-small-transcribe-3-0` (Transcribe 3, tillval, förhandsversion) | Taligenkänning (STT) | Kan väljas i Inställningar ($0.0035 / min och $0.004 / min) |
+| `voxtral-mini-tts-2603` (Voxtral TTS, standard) | Talsyntes (TTS) | Podcaster, röstquiz, diktamen, högläsning ($16 / M tecken) |
+| `voxtral-mini-tts-3-0` (Voxtral TTS 3, tillval, förhandsversion) | Talsyntes (TTS) | Kan väljas i Inställningar, inbyggda röster på fler språk ($13 / M tecken) |
 | `mistral-moderation-2603` | Innehållsmoderering | 6 blockerade kategorier för barn/tonåringar (inklusive `jailbreaking`) |
 | `mistral-small-latest` | Automatisk router | Snabb innehållsanalys för routningsbeslut |
 
-På telefoner visar Inställningar den valda modellens fullständiga etikett under varje väljare (pris, ”Rekommenderad” eller ”Förhandsversion”), som tidigare klipptes av när menyn var stängd.
+På telefoner visar Inställningar den valda modellens fullständiga etikett under varje väljare (pris, ”Rekommenderad” eller ”Förhandsversion”), eftersom den stängda menyn klippte av den.
 
 ---
 
@@ -284,9 +285,9 @@ npm run dev
 # → Frontend : http://localhost:5173 (serveur Vite avec HMR)
 ```
 
-> **Obs**: Mistral Voxtral TTS är den enda TTS-providern — ingen extra nyckel behövs utöver `MISTRAL_API_KEY`.
+> **Obs**: Mistral Voxtral TTS är den enda TTS-leverantören — ingen ytterligare nyckel behövs utöver `MISTRAL_API_KEY`.
 
-> **API-nyckel som användaren anger**: `MISTRAL_API_KEY` är numera **valfri**. Om den saknas startar appen ändå och uppmanar varje användare att ange **sin egen Mistral-nyckel** i gränssnittet. Nyckeln **lagras i webbläsaren** (krypterad via Web Crypto + IndexedDB i en säker kontext) och skickas med varje begäran — **sparas aldrig på servern**. Prioritetsordning: profilens nyckel > webbläsarens globala nyckel > `MISTRAL_API_KEY` (env). Om `EUREKAI_REQUIRE_USER_KEY=true` anges måste varje användare tillhandahålla sin nyckel (miljövariabelns nyckel används då endast för förladdning).
+> **API-nyckel som användaren anger**: `MISTRAL_API_KEY` är numera **valfri**. Om den saknas startar appen ändå och ber varje användare att ange **sin egen Mistral-nyckel** i gränssnittet. Nyckeln **lagras i webbläsaren** (krypterad via Web Crypto + IndexedDB i en säker kontext) och skickas med varje begäran — **sparas aldrig på servern**. Prioritetsordning: profilnyckel > global webbläsarnyckel > `MISTRAL_API_KEY` (env). Om `EUREKAI_REQUIRE_USER_KEY=true` anges måste varje användare ange sin nyckel (miljönyckeln används då endast för förladdningar).
 
 > **Lokal HTTPS (surfplatta/LAN)**: `localhost` är redan en säker kontext. För LAN-åtkomst (surfplatta), generera ett lokalt certifikat och aktivera HTTPS: webbläsaren kan då kryptera nyckeln som den lagrar, och nyckeln krypteras under överföringen:
 > ```bash
@@ -299,12 +300,12 @@ npm run dev
 
 | Variabel | Krävs | Standard | Roll |
 |---|---|---|---|
-| `MISTRAL_API_KEY` | valfri | — | Mistral API-nyckel (chatt, OCR, STT, Voxtral TTS, agenter, moderering). Om den saknas anger användaren sin nyckel i appen (lagras i webbläsaren, aldrig på servern) |
-| `EUREKAI_REQUIRE_USER_KEY` | valfri | `false` | `true` → inaktiverar fallback till `MISTRAL_API_KEY` för AI-begäranden (varje användare MÅSTE tillhandahålla sin nyckel). Användbart på en exponerad instans |
-| `HTTPS_KEY` / `HTTPS_CERT` | valfria | — | Sökvägar till TLS-nyckel/certifikat (se `scripts/gen-cert.sh`) → Express och Vite serverar via HTTPS (säker kontext för LAN/surfplatta) |
+| `MISTRAL_API_KEY` | valfri | — | Mistral API-nyckel (chat, OCR, STT, Voxtral TTS, agenter, moderering). Om den saknas anger användaren sin nyckel i appen (lagras i webbläsaren, aldrig på servern) |
+| `EUREKAI_REQUIRE_USER_KEY` | valfri | `false` | `true` → inaktiverar fallback till `MISTRAL_API_KEY` för AI-begäranden (varje användare MÅSTE ange sin nyckel). Användbart på en exponerad instans |
+| `HTTPS_KEY` / `HTTPS_CERT` | valfri | — | Sökvägar till TLS-nyckel/certifikat (se `scripts/gen-cert.sh`) → Express och Vite använder HTTPS (säker kontext för LAN/surfplatta) |
 | `PORT` | valfri | `3000` | HTTP-port för Express-backend |
-| `NODE_ENV` | valfri | `development` | Om `production` → Express serverar frontend från `dist/` (annars `public/`) |
-| `SONAR_TOKEN` | valfri i CI | — | Används endast av SonarCloud-workflow i GitHub Actions |
+| `NODE_ENV` | valfri | `development` | Om `production` → Express levererar frontend från `dist/` (annars `public/`) |
+| `SONAR_TOKEN` | valfri för CI | — | Används endast av GitHub Actions-workflow för SonarCloud |
 
 ### Tester, kodkvalitet och bidrag
 
@@ -317,7 +318,7 @@ npm run format          # prettier
 npm run security        # Opengrep (SAST local) — bloque sur finding ERROR
 ```
 
-**Git-hooks (Husky)**: `pre-commit` kör `scripts/pre-commit-fast.sh` (konflikter, stora filer, shellcheck), därefter `lint-staged` och sedan `npm test`; `pre-push` kör först en blockerande kontroll med `npm audit` (blockerar så snart ett beroende, även transitivt, har en sårbarhet på nivån `critical`, se `scripts/audit-verdict.mjs`) och sedan `npm run security`. Varje hook blockerar commit/push så snart ett av stegen misslyckas.
+**Git-hooks (Husky)**: `pre-commit` kör i tur och ordning `scripts/pre-commit-fast.sh` (konflikter, stora filer, shellcheck), `lint-staged` och sedan `npm test`; `pre-push` kör först en blockerande kontroll `npm audit` (blockerar så snart ett beroende, även transitivt, har en sårbarhet på nivån `critical`, se `scripts/audit-verdict.mjs`) och sedan `npm run security`. Varje hook blockerar commit/push så snart något av dess steg misslyckas.
 
 **Externa verktyg (valfria för att starta applikationen, nödvändiga för `pretest` och `npm run security`)**:
 
@@ -335,7 +336,7 @@ Utan dessa verktyg misslyckas `npm test` vid `pretest` (lizard saknas) och `npm 
 
 ## Driftsättning med container
 
-Imagen publiceras på **GitHub Container Registry**:
+Avbildningen publiceras på **GitHub Container Registry**:
 
 ```bash
 # Télécharger l'image
@@ -513,7 +514,7 @@ scripts/                  — Tooling : check-deps, check-models, check-security
 output/                   — Données d'exécution (projets, config, fichiers audio) ; en mode prod (`NODE_ENV=production`), Express sert le frontend depuis `dist/` au lieu de `public/`
 ```
 
-> **För AI-agenter som bidrar till koden**: läs [`CLAUDE.md`](CLAUDE.md) (övergripande regler, index) och de detaljerade reglerna i [`.claude/rules/`](.claude/rules/), som läses in vid behov beroende på vilka filer som läses eller ändras, för detaljerad arkitekturkontext, obligatoriska regler (felkoder, cost tracking och prompts utan metaord, det vill säga utan beskrivningar av dokumentet såsom dess typ, eftersom modellen skulle kopiera dessa ord till sina utdata) och kända fallgropar (Lizard CCN, Opengrep, Codacy/Semgrep-migrering).
+> **För AI-agenter som bidrar till koden**: läs [`CLAUDE.md`](CLAUDE.md) (övergripande regler, index) och de detaljerade reglerna i [`.claude/rules/`](.claude/rules/), som laddas vid behov beroende på vilka filer som läses eller ändras, för detaljerad arkitekturkontext, obligatoriska regler (felkoder, cost tracking och prompts utan metaord, det vill säga utan beskrivningar av dokumentet såsom dess typ, eftersom modellen annars skulle kopiera dessa ord till sina utdata) och kända fallgropar (Lizard CCN, Opengrep, Codacy/Semgrep-migrering).
 
 ---
 
@@ -524,11 +525,11 @@ output/                   — Données d'exécution (projets, config, fichiers a
 |---|---|---|
 | `GET` | `/api/config` | Aktuell konfiguration |
 | `PUT` | `/api/config` | Ändra konfigurationen (modeller, röster, TTS-modell) |
-| `GET` | `/api/config/status` | API-status: `mistral` (Mistral-nyckel angiven), `ttsAvailable` (alias för `mistral`, Mistral Voxtral är den enda TTS-providern) |
+| `GET` | `/api/config/status` | API-status: `mistral` (Mistral-nyckel angiven), `ttsAvailable` (alias för `mistral`, Mistral Voxtral är den enda TTS-leverantören) |
 | `POST` | `/api/config/reset` | Återställ standardkonfigurationen |
 | `GET` | `/api/config/voices` | Lista Mistral TTS-röster (valfri `?lang=fr`) |
 | `GET` | `/api/moderation-categories` | Tillgängliga modereringskategorier + standardvärden per ålder |
-| `POST` | `/api/providers/mistral/validate` | Validera en Mistral-nyckel som användaren angett — alltid 200 `{status}` (`ok`/`invalid`/`quota`/`network`/`missing`), ingen fallback till env |
+| `POST` | `/api/providers/mistral/validate` | Validera en Mistral-nyckel som användaren har angett — alltid 200 `{status}` (`ok`/`invalid`/`quota`/`network`/`missing`), ingen fallback till env |
 
 ### Profiler
 | Metod | Endpoint | Beskrivning |
@@ -536,29 +537,29 @@ output/                   — Données d'exécution (projets, config, fichiers a
 | `GET` | `/api/profiles` | Lista alla profiler |
 | `POST` | `/api/profiles` | Skapa en profil |
 | `PUT` | `/api/profiles/:id` | Ändra en profil (PIN krävs för < 15 år; 10 felaktiga PIN / 15 min → 429 `rate_limited`) |
-| `DELETE` | `/api/profiles/:id` | Ta bort en profil + kaskadradera projekt `{pin?}` → `{ok, deletedProjects}` |
+| `DELETE` | `/api/profiles/:id` | Ta bort en profil + kaskadradering av projekt `{pin?}` → `{ok, deletedProjects}` |
 
 ### Projekt
 | Metod | Endpoint | Beskrivning |
 |---|---|---|
-| `GET` | `/api/projects` | Lista projekt (`?profileId=` valfri) |
+| `GET` | `/api/projects` | Lista projekten (`?profileId=` valfri) |
 | `POST` | `/api/projects` | Skapa ett projekt `{name, profileId}` |
-| `GET` | `/api/projects/:pid` | Projektdetaljer; `?profileId=` kopplar ett projekt utan profil till profilen som öppnar det |
+| `GET` | `/api/projects/:pid` | Projektinformation; `?profileId=` kopplar ett projekt utan profil till den profil som öppnar det |
 | `PUT` | `/api/projects/:pid` | Byt namn `{name}` |
 | `DELETE` | `/api/projects/:pid` | Ta bort projektet |
-| `GET` | `/api/projects/:pid/events` | SSE-ström i realtid (`event: generation`) för genereringsövergångar (`completed`/`failed`/`cancelled`) + heartbeat keep-alive |
-
+| `GET` | `/api/projects/:pid/events` | SSE-ström i realtid (`event: generation`) med övergångar i genereringen (`completed`/`failed`/`cancelled`) + heartbeat keep-alive |
 ### Källor
 | Metod | Endpoint | Beskrivning |
 |---|---|---|
-| `POST` | `/api/projects/:pid/sources/upload` | Import av multipart-filer (OCR för JPG/PNG/PDF, direktläsning för TXT/MD) |
+| `POST` | `/api/projects/:pid/sources/upload` | Filimport med multipart (OCR för JPG/PNG/PDF, direktläsning för TXT/MD) |
 | `POST` | `/api/projects/:pid/sources/text` | Fritext `{text}` |
-| `POST` | `/api/projects/:pid/sources/voice` | Röst STT (multipart-ljud) |
-| `POST` | `/api/projects/:pid/sources/websearch` | URL-scraping eller webbsökning `{query}` — returnerar en array med källor; 422 `url_blocked` om alla adresser nekas (internt nätverk), 502 `all_sources_failed` om ingen källa kunde skapas |
-| `POST` | `/api/projects/:pid/sources/moderate` | Återuppta väntande eller misslyckade modereringar `{sourceIds?}` (högst 10 per anrop, väntetid ≤ 10 s) → `{sources: [{id, moderation}]}` |
-| `DELETE` | `/api/projects/:pid/sources/:sid` | Ta bort en källa, dess importerade fil och instruktionen som är beroende av den → `{ok, consigne}` |
+| `POST` | `/api/projects/:pid/sources/voice` | Tal STT (ljud med multipart) |
+| `POST` | `/api/projects/:pid/sources/websearch` | URL-scraping eller webbsökning `{query}` — returnerar en array med källor; 422 `url_blocked` om alla adresser avvisas (internt nätverk), 502 `all_sources_failed` om ingen källa kunde skapas |
+| `POST` | `/api/projects/:pid/sources/moderate` | Återuppta modereringar som väntar eller har misslyckats `{sourceIds?}` (högst 10 per anrop, väntetid ≤ 10 s) → `{sources: [{id, moderation}]}` |
+| `DELETE` | `/api/projects/:pid/sources/:sid` | Ta bort en källa, dess importerade fil och den instruktion som är beroende av den → `{ok, consigne}` |
 | `POST` | `/api/projects/:pid/moderate` | Moderera `{text}` |
-| `POST` | `/api/projects/:pid/detect-consigne` | Identifiera repetitionsinstruktioner (endast kontrollerade källor) → `{consigne, costDelta}` |
+| `POST` | `/api/projects/:pid/detect-consigne` | Identifiera repetitionsinstruktioner (endast verifierade källor) → `{consigne, costDelta}` |
+
 ### Generering
 | Metod | Endpoint | Beskrivning |
 |---|---|---|
@@ -566,19 +567,19 @@ output/                   — Données d'exécution (projets, config, fichiers a
 | `POST` | `/api/projects/:pid/generate/flashcards` | Flashcards |
 | `POST` | `/api/projects/:pid/generate/quiz` | Flervalsquiz (4 alternativ, endast ett rätt svar) |
 | `POST` | `/api/projects/:pid/generate/fill-blank` | Lucktexter |
-| `POST` | `/api/projects/:pid/generate/dictation` | Diktamen (ord + exempelmeningar + regler, 1 TTS-ljud per ord; erbjuds även av auto-router) |
+| `POST` | `/api/projects/:pid/generate/dictation` | Diktamen (ord + exempelmeningar + regler, 1 TTS-ljud per ord; föreslås även av auto-router) |
 | `POST` | `/api/projects/:pid/generate/podcast` | Podcast |
 | `POST` | `/api/projects/:pid/generate/image` | Illustration |
 | `POST` | `/api/projects/:pid/generate/quiz-vocal` | Muntligt quiz |
 | `POST` | `/api/projects/:pid/generate/quiz-review` | Adaptiv repetition `{generationId, weakQuestions}` |
-| `POST` | `/api/projects/:pid/generate/remediation-summary` | Repetitionsblad inriktat på felbesvarade frågor i ett quiz `{generationId, weakQuestions}` — anropas parallellt med `quiz-review` via knappen för stödövningar i quizvyn |
-| `POST` | `/api/projects/:pid/generate/route` | Routningsanalys (plan över generatorer som ska startas) — returnerar `{plan, costDelta}` (kostnad enbart för routningen) |
-| `POST` | `/api/projects/:pid/generate/auto/start` | Starta en Auto-batch på servern `{runId, …}`: omedelbart svar 202, därefter analys och steg i bakgrunden, högst 3 samtidiga steg per Mistral-nyckel; batchen fortsätter om sidan laddas om. 409 `auto_busy` om en batch redan körs för den här kursen |
+| `POST` | `/api/projects/:pid/generate/remediation-summary` | Repetitionsblad inriktat på felbesvarade frågor i ett quiz `{generationId, weakQuestions}` — anropas parallellt med `quiz-review` av knappen för extra övning i quizvyn |
+| `POST` | `/api/projects/:pid/generate/route` | Routinganalys (plan över generatorer som ska startas) — returnerar `{plan, costDelta}` (kostnad för enbart routing) |
+| `POST` | `/api/projects/:pid/generate/auto/start` | Starta en Auto-batch på serversidan `{runId, …}`: omedelbart svar 202, därefter analys och steg i bakgrunden, högst 3 steg samtidigt per Mistral-nyckel; batchen fortsätter om sidan laddas om. 409 `auto_busy` om en batch redan körs för denna kurs |
 | `POST` | `/api/projects/:pid/generate/auto/resume` | Återuppta en Auto-batch som avbrutits av en serveromstart `{runId}`: dess avbrutna steg startas om med nyckeln från denna begäran, utan att analysen görs om (svar 202) |
-| `GET` | `/api/projects/:pid/auto-runs/:runId` | Status för en Auto-batch: analys, steg och utfall för varje steg |
-| `POST` | `/api/projects/:pid/auto-runs/:runId/cancel` | Avbryt en hel Auto-batch (ett enskilt steg avbryts som en generering) |
+| `GET` | `/api/projects/:pid/auto-runs/:runId` | Status för en Auto-batch: analys, steg och resultat för varje steg |
+| `POST` | `/api/projects/:pid/auto-runs/:runId/cancel` | Avbryt en hel Auto-batch (ett enskilt steg avbryts på samma sätt som en generering) |
 
-Alla genereringsrutter accepterar `{sourceIds?, lang?, ageGroup?, count?, useConsigne?}`; ett okänt `ageGroup` eller ett `lang` som inte är en giltig språkkod (förväntat: `fr`, `pt-BR`…) → 400 `invalid_input`, före varje AI-anrop. `quiz-review` och `remediation-summary` kräver dessutom `{generationId, weakQuestions}` och använder källorna från det ursprungliga quizet.
+Alla genereringsrutter accepterar `{sourceIds?, lang?, ageGroup?, count?, useConsigne?}`; ett okänt `ageGroup` eller ett `lang` som inte är en giltig språkkod (förväntat: `fr`, `pt-BR`…) → 400 `invalid_input`, före alla AI-anrop. `quiz-review` och `remediation-summary` kräver dessutom `{generationId, weakQuestions}` och gäller källorna för det ursprungliga quizet.
 
 ### CRUD för genereringar
 | Metod | Endpoint | Beskrivning |
@@ -586,13 +587,13 @@ Alla genereringsrutter accepterar `{sourceIds?, lang?, ageGroup?, count?, useCon
 | `POST` | `/api/projects/:pid/generations/:gid/quiz-attempt` | Skicka in quizsvar `{answers}` |
 | `POST` | `/api/projects/:pid/generations/:gid/fill-blank-attempt` | Skicka in svar på lucktexter `{answers}` |
 | `POST` | `/api/projects/:pid/generations/:gid/dictation-attempt` | Skicka in diktamenssvar `{answers}` (strikt poängsättning på servern) |
-| `POST` | `/api/projects/:pid/generations/:gid/vocal-answer` | Kontrollera ett muntligt svar (audio + questionIndex); det muntliga svaret modereras innan det kontrolleras (avslag: 400 `quiz.answerBlocked`), kostnaden returneras i `costDelta` |
+| `POST` | `/api/projects/:pid/generations/:gid/vocal-answer` | Kontrollera ett muntligt svar (ljud + questionIndex); det muntliga svaret modereras innan det kontrolleras (avvisat: 400 `quiz.answerBlocked`), kostnaden returneras i `costDelta` |
 | `POST` | `/api/projects/:pid/generations/:gid/read-aloud` | Högläsning med TTS (repetitionsblad/flashcards) |
 | `POST` | `/api/projects/:pid/generations/:gid/cancel` | Avbryt en pågående generering (enda sättet att avbryta en pending) |
 | `PUT` | `/api/projects/:pid/generations/:gid` | Byt namn `{title}` |
-| `DELETE` | `/api/projects/:pid/generations/:gid` | Radera genereringen och dess medier (ljud, bild) |
+| `DELETE` | `/api/projects/:pid/generations/:gid` | Ta bort genereringen och dess medier (ljud, bild) |
 
-### Chat
+### Chatt
 | Metod | Endpoint | Beskrivning |
 |---|---|---|
 | `GET` | `/api/projects/:pid/chat` | Hämta chatthistoriken |
@@ -605,15 +606,15 @@ Alla genereringsrutter accepterar `{sourceIds?, lang?, ageGroup?, count?, useCon
 
 | Beslut | Motivering |
 |---|---|
-| **Alpine.js framför React/Vue** | Minimalt resursbehov, lättviktig reaktivitet med TypeScript kompilerat av Vite. Perfekt för ett hackathon där snabbhet räknas. |
-| **Lagring i JSON-filer** | Inga beroenden, omedelbar start. Ingen databas att konfigurera — starta och kör. |
+| **Alpine.js framför React/Vue** | Minimalt resursbehov, lättviktig reaktivitet med TypeScript som kompileras av Vite. Perfekt för ett hackathon där snabbhet räknas. |
+| **Datalagring i JSON-filer** | Inga beroenden, omedelbar start. Ingen databas att konfigurera — bara att starta och köra. |
 | **Vite + Handlebars** | Det bästa av två världar: snabb HMR för utveckling, HTML-partials för kodorganisation, Tailwind JIT. |
 | **Centraliserade prompts** | Alla AI-prompts i `prompts.ts` — enkelt att iterera, testa och anpassa efter språk/åldersgrupp. |
-| **System med flera genereringar** | Varje generering är ett oberoende objekt med eget ID — möjliggör flera repetitionsblad, quiz osv. per kurs. |
-| **Åldersanpassade prompts** | 4 åldersgrupper med olika ordförråd, komplexitet och ton — samma innehåll förmedlas på olika sätt beroende på eleven. |
-| **Funktioner baserade på Agents** | Bildgenerering och webbsökning använder tillfälliga Mistral Agents — ordnad livscykel med automatisk rensning. |
-| **Intelligent URL-scraping** | Ett enda fält accepterar en blandning av URL:er och sökord — URL:erna skrapas via Readability (statiska sidor) med Lightpanda som fallback (JS/SPA-sidor), sökorden aktiverar en Mistral Agent med web_search. Varje resultat skapar en oberoende källa. |
-| **TTS 100% Mistral** | Mistral Voxtral TTS (ingen ytterligare nyckel utöver `MISTRAL_API_KEY`) — talsyntes integrerad i kostnadsberäkningen och språkbaserat röstval. |
+| **System med flera genereringar** | Varje generering är ett självständigt objekt med eget ID — möjliggör flera repetitionsblad, quiz osv. per kurs. |
+| **Åldersanpassade prompts** | 4 åldersgrupper med olika ordförråd, komplexitet och ton — samma innehåll lärs ut på olika sätt beroende på eleven. |
+| **Agentbaserade funktioner** | Bildgenerering och webbsökning använder tillfälliga Mistral Agents — ordnad livscykel med automatisk städning. |
+| **Intelligent URL-scraping** | Ett enda fält accepterar en blandning av URL:er och sökord — URL:erna skrapas via Readability (statiska sidor) med Lightpanda som fallback (JS/SPA-sidor), sökorden aktiverar en Mistral Agent med web_search. Varje resultat skapar en självständig källa. |
+| **TTS 100% Mistral** | Mistral Voxtral TTS (ingen extra nyckel utöver `MISTRAL_API_KEY`) — talsyntes integrerad i kostnadskedjan och valet av röst per språk. |
 
 ---
 
@@ -622,7 +623,7 @@ Alla genereringsrutter accepterar `{sourceIds?, lang?, ageGroup?, count?, useCon
 - **[Mistral AI](https://mistral.ai)** — AI-modeller (Large, OCR, Voxtral STT, Voxtral TTS, Moderation, Small) + Worldwide Hackathon
 - **[Alpine.js](https://alpinejs.dev)** — Lättviktigt reaktivt framework
 - **[TailwindCSS](https://tailwindcss.com)** — CSS-framework med utility-klasser
-- **[Vite](https://vitejs.dev)** — Buildverktyg för frontend
+- **[Vite](https://vitejs.dev)** — Byggverktyg för frontend
 - **[Lucide](https://lucide.dev)** — Ikonbibliotek
 - **[Marked](https://marked.js.org)** — Markdown-parser
 - **[Readability](https://github.com/mozilla/readability)** — Extrahering av webbinnehåll (tekniken bakom Firefox Reader View)
@@ -633,7 +634,7 @@ Påbörjat under Mistral AI Worldwide Hackathon (mars 2026), helt utvecklat med 
 
 ---
 
-## Författare
+## Upphovsperson
 
 **Julien LS** — [contact@jls42.org](mailto:contact@jls42.org)
 

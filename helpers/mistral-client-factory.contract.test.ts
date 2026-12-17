@@ -6,12 +6,13 @@
 // renommé, réponse rejetée) échoue ici, alors que tracked-client.test.ts tourne sur un faux client.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildTrackedClient } from './mistral-client-factory.js';
-import { DEFAULT_CHAT_MODEL, MISTRAL_LARGE_4 } from './chat-models.js';
+import { CHAT_PREVIEW_MODELS, DEFAULT_CHAT_MODEL, MISTRAL_LARGE_4 } from './chat-models.js';
 import { runWithUsageTracking } from './usage-context.js';
 import { calculateTotalCost } from './cost-calc.js';
 import { SDK_RETRIED_STATUSES } from './mistral-retry.js';
 import { extractErrorCode, httpStatusOf } from './error-code-resolution.js';
 import { listVoices } from '../generators/tts-provider.js';
+import { diversityParams } from './diversity.js';
 import { logger } from './logger.js';
 import { PODCAST_RESPONSE_FORMAT } from '../generators/podcast.js';
 
@@ -239,6 +240,24 @@ describe('client suivi — contrat du SDK installé', () => {
     await client.chat.complete({ model: DEFAULT_CHAT_MODEL, messages });
     const efforts = sent.map((r) => (r.body as { reasoning_effort?: string }).reasoning_effort);
     expect(efforts).toEqual(['low', 'high', undefined]);
+  });
+
+  // Corps réellement envoyé avec les paramètres de diversité d'un quiz : Mistral 5 refuse en 400
+  // `temperature` et `presence_penalty` (mesuré le 2026-12-17), Large 3 les garde.
+  it('chat.complete : Mistral 5 part sans échantillonnage, en reasoning_effort low', async () => {
+    const sent = stubFetch({ '/v1/chat/completions': CHAT_RESPONSE });
+    const client = newClient();
+    const messages = [{ role: 'user' as const, content: 'ok' }];
+    const params = { messages, ...diversityParams('quiz'), randomSeed: 7 };
+    for (const model of CHAT_PREVIEW_MODELS) await client.chat.complete({ model, ...params });
+    await client.chat.complete({ model: DEFAULT_CHAT_MODEL, ...params });
+    const [flash, nano, large] = sent.map((r) => r.body as Record<string, unknown>);
+    for (const body of [flash, nano]) {
+      expect(body).toMatchObject({ reasoning_effort: 'low', random_seed: 7 });
+      expect(body).not.toHaveProperty('temperature');
+      expect(body).not.toHaveProperty('presence_penalty');
+    }
+    expect(large).toMatchObject({ temperature: 0.9, presence_penalty: 0.3, random_seed: 7 });
   });
 
   it('audio.transcriptions (STT) : secondes audio captées, segment à bornes nulles accepté', async () => {

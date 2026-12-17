@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="public/assets/logo.webp" alt="EurekAI ロゴ" width="120" />
+  <img src="public/assets/logo.webp" alt="EurekAIのロゴ" width="120" />
 </p>
 
 <h1 align="center">EurekAI</h1>
 
 <p align="center">
-  <strong>どんなコンテンツも、対話的な学習体験に変える — <a href="https://mistral.ai">Mistral AI</a> が支えます。</strong>
+  <strong>あらゆるコンテンツを対話型の学習体験に変える — <a href="https://mistral.ai">Mistral AI</a>が支えます。</strong>
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=_b1TQz2leoI"><img src="https://img.shields.io/badge/▶️_Voir_la_démo-YouTube-red?style=for-the-badge&logo=youtube" alt="YouTube デモ"></a>
+  <a href="https://www.youtube.com/watch?v=_b1TQz2leoI"><img src="https://img.shields.io/badge/▶️_Voir_la_démo-YouTube-red?style=for-the-badge&logo=youtube" alt="YouTubeのデモ"></a>
 </p>
 
 <h4 align="center">📊 コード品質</h4>
@@ -28,54 +28,54 @@
 <p align="center">
   <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=coverage" alt="カバレッジ"></a>
   <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=vulnerabilities" alt="脆弱性"></a>
-  <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=code_smells" alt="コードの不吉な臭い"></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=code_smells" alt="コードの臭い"></a>
   <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=ncloc" alt="コード行数"></a>
 </p>
 <p align="center">
-  <a href="https://app.codacy.com/gh/jls42/EurekAI/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade"><img src="https://app.codacy.com/project/badge/Grade/e4e3a71712194157a90c2335f84ba7e4" alt="Codacy バッジ"></a>
+  <a href="https://app.codacy.com/gh/jls42/EurekAI/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade"><img src="https://app.codacy.com/project/badge/Grade/e4e3a71712194157a90c2335f84ba7e4" alt="Codacyバッジ"></a>
   <a href="https://www.codefactor.io/repository/github/jls42/eurekai"><img src="https://www.codefactor.io/repository/github/jls42/eurekai/badge" alt="CodeFactor"></a>
 </p>
 
 ---
 
-## 誕生の背景 — なぜ EurekAI なのか？
+## 誕生の経緯 — なぜEurekAIなのか？
 
-**EurekAI** は、[Mistral AI Worldwide Hackathon](https://luma.com/mistralhack-online)（[公式サイト](https://worldwide-hackathon.mistral.ai/)）（2026年3月）で誕生しました。テーマを探していた私にアイデアを与えたのは、とても身近な経験でした。普段から娘と一緒にテスト勉強をしていて、AI を使えば、もっと楽しく対話的にできるはずだと考えたのです。
+**EurekAI**は、[Mistral AI Worldwide Hackathon](https://luma.com/mistralhack-online)（[公式サイト](https://worldwide-hackathon.mistral.ai/)）（2026年3月）で生まれました。テーマを探していた私にアイデアをくれたのは、とても身近な経験でした。普段から娘と一緒にテスト勉強をしていて、人工知能を使えば、もっと楽しく対話的にできるのではないかと思ったのです。
 
-目標は、授業の写真、コピー＆ペーストした文章、音声録音、ウェブ検索など、**どんな入力でも**、**復習シート、フラッシュカード、クイズ、ポッドキャスト、穴埋め問題、イラストなど**に変えることです。すべてをフランス企業 Mistral AI のモデルで実現しているため、EurekAI はフランス語圏の生徒に自然に適したソリューションとなっています。
+目標は、**どんな入力でも** — 授業ノートの写真、コピーして貼り付けた文章、音声録音、ウェブ検索 — **復習シート、フラッシュカード、クイズ、ポッドキャスト、穴埋め問題、イラストなど**に変えることです。すべてをフランス企業Mistral AIのモデルで実現しており、EurekAIはフランス語で学ぶ児童・生徒に自然に適したソリューションになっています。
 
-[初期プロトタイプ](https://github.com/jls42/worldwide-hackathon.mistral.ai)は、ハッカソンの48時間で Mistral のサービスを使った概念実証として開発しました。すでに動作していましたが、機能は限られていました。それ以来、EurekAI は本格的なプロジェクトへと成長しました。穴埋め問題、演習内の移動、ウェブスクレイピング、設定可能な保護者向けモデレーション、詳細なコードレビューなど、多くの機能を備えています。コードはすべて AI が生成しており、主に [Claude Code](https://code.claude.com/) を使用し、一部では [Codex](https://openai.com/codex/) と [Gemini CLI](https://geminicli.com/) も活用しています。
+[最初のプロトタイプ](https://github.com/jls42/worldwide-hackathon.mistral.ai)は、ハッカソン中の48時間で、Mistralのサービスを基盤とした概念実証として開発しました。すでに動作していましたが、機能は限られていました。それ以来、EurekAIは本格的なプロジェクトへと成長しました。穴埋め問題、問題間の移動、ウェブスクレイピング、設定可能な保護者向けモデレーション、詳細なコードレビューなど、多くの機能が加わっています。コードはすべて人工知能で生成しており、主に[Claude Code](https://code.claude.com/)を使用し、一部は[Codex](https://openai.com/codex/)と[Gemini CLI](https://geminicli.com/)でも作成しています。
 
 ---
 
 ## 概要
 
 <p align="center">
-  <img src="docs/screenshots/eurekai-tour.gif" alt="EurekAI のガイドツアー：資料、復習シート、クイズ、フラッシュカード、イラスト" width="820" />
+  <img src="docs/screenshots/eurekai-tour.gif" alt="EurekAIのガイドツアー：資料、復習シート、クイズ、フラッシュカード、イラスト" width="820" />
 </p>
 
 | | |
 |---|---|
-| ![ダッシュボード](docs/screenshots/dashboard.webp)<br>**ダッシュボード** — 最近の生成結果、カードごとの推定費用とプロジェクトの合計費用、「自動 — 魔法！」ボタン | ![資料](docs/screenshots/sources.webp)<br>**資料** — 写真/PDF/テキスト/音声/ウェブの取り込み、ワンクリック生成、学習指示の検出 |
+| ![ダッシュボード](docs/screenshots/dashboard.webp)<br>**ダッシュボード** — 最近の生成結果、カードごとの推定費用とプロジェクトの合計費用、「自動 — 魔法！」ボタン | ![資料](docs/screenshots/sources.webp)<br>**資料** — 写真・PDF・テキスト・音声・ウェブの取り込み、ワンクリック生成、学習指示の検出 |
 
-取り込んだ各資料には、[OCR 信頼度スコア、モデレーション結果、推定費用](docs/screenshots/sources-list.webp)が表示されます。
+取り込んだ各資料には、[OCR信頼度スコア、モデレーション結果、推定費用](docs/screenshots/sources-list.webp)が表示されます。
 
-### 各機能の動作例
+### 各コンポーネントの動作
 
 | | |
 |---|---|
-| ![復習シート](docs/screenshots/notes.gif)<br>**復習シート** — 要点、語彙、出典付きの引用、セクションごとの音声読み上げ | ![クイズ](docs/screenshots/quiz.gif)<br>**多肢選択クイズ** — 各問題の正解は1つ、解説付きの即時フィードバック、段階的な操作 |
-| ![フラッシュカード](docs/screenshots/flashcards.gif)<br>**フラッシュカード** — カードを裏返して「知っていた / 知らなかった」で自己評価 | ![穴埋め問題](docs/screenshots/fillblank.gif)<br>**穴埋め問題** — 必要に応じてヒントを表示、多少の違いを許容する判定 |
-| ![書き取り](docs/screenshots/dictation.gif)<br>**書き取り** — 音声で読み上げられた単語を入力し、文字ごとに厳密に採点 | ![音声クイズ](docs/screenshots/vocal-quiz.gif)<br>**音声クイズ** — 問題を音声で読み上げ、マイクで回答 |
-| ![ポッドキャスト](docs/screenshots/podcast.gif)<br>**ポッドキャスト** — 2人の声による短いポッドキャスト、会話形式の台本も閲覧可能 | ![イラスト](docs/screenshots/illustrations.gif)<br>**イラスト** — エージェントが生成する学習用画像 |
-| ![AI チューター](docs/screenshots/chat.gif)<br>**AI チューター** — 授業資料に基づくチャット、解説付きの回答、クイズやフラッシュカードの生成も可能 | |
+| ![復習シート](docs/screenshots/notes.gif)<br>**復習シート** — 要点、語彙、出典付きの引用、セクションごとの音声読み上げ | ![クイズ](docs/screenshots/quiz.gif)<br>**選択式クイズ** — 各問題の正解は1つ、解説付きの即時フィードバック、段階的な問題移動 |
+| ![フラッシュカード](docs/screenshots/flashcards.gif)<br>**フラッシュカード** — カードを裏返してから「知っていた／知らなかった」で自己評価 | ![穴埋め問題](docs/screenshots/fillblank.gif)<br>**穴埋め問題** — 必要に応じたヒント、表記の揺れを許容する正誤判定 |
+| ![書き取り](docs/screenshots/dictation.gif)<br>**書き取り** — 単語の音声読み上げ、文字ごとの厳密な添削 | ![音声クイズ](docs/screenshots/vocal-quiz.gif)<br>**音声クイズ** — 問題を音声で読み上げ、マイクで回答 |
+| ![ポッドキャスト](docs/screenshots/podcast.gif)<br>**ポッドキャスト** — 2人の声によるミニポッドキャスト、対話形式の台本を閲覧可能 | ![イラスト](docs/screenshots/illustrations.gif)<br>**イラスト** — エージェントが生成する学習用画像 |
+| ![人工知能チューター](docs/screenshots/chat.gif)<br>**人工知能チューター** — 授業資料に基づくチャット、解説付きの回答、クイズやフラッシュカードも生成可能 | |
 
 ### はじめに
 
 | | |
 |---|---|
-| ![プロフィールの選択](docs/screenshots/login.gif)<br>**プロフィールの選択** — 子どもごとに専用のスペース、アバター、言語を設定 | ![プロフィールの作成](docs/screenshots/profile-create.gif)<br>**プロフィールの作成** — 年齢、アバター、15歳未満向けの保護者用 PIN |
-| ![コースの作成](docs/screenshots/course.gif)<br>**コースの作成** — 授業ごとにプロジェクトを作成し、資料を追加 | ![設定](docs/screenshots/settings.gif)<br>**設定** — API の状態、料金表示付きの AI モデル選択 |
+| ![プロフィールの選択](docs/screenshots/login.gif)<br>**プロフィールの選択** — 子どもごとに専用スペース、アバター、言語を設定 | ![プロフィールの作成](docs/screenshots/profile-create.gif)<br>**プロフィールの作成** — 年齢、アバター、15歳未満の場合は保護者用PIN |
+| ![コースの作成](docs/screenshots/course.gif)<br>**コースの作成** — 授業ごとにプロジェクトを作成し、資料を取り込む準備が完了 | ![設定](docs/screenshots/settings.gif)<br>**設定** — APIの状態、料金表示付きの人工知能モデル選択 |
 
 ---
 
@@ -83,33 +83,33 @@
 
 | | 機能 | 説明 |
 |---|---|---|
-| 📷 | **ファイルの取り込み** | 授業資料を取り込み — 写真、PDF（Mistral OCR を使用し、平均信頼度スコアと `high`/`medium`/`low` の段階評価を表示）、またはテキストファイル（TXT、MD）。アップロードセッションでは、ファイルごとの再試行と個別の進捗表示に対応 |
+| 📷 | **ファイルの取り込み** | 授業資料を取り込み — 写真、PDF（平均信頼度スコアと`high`/`medium`/`low`の段階を備えたMistral OCR経由）、またはテキストファイル（TXT、MD）。アップロードセッションではファイルごとに再試行でき、個別の進捗を表示 |
 | 📝 | **テキスト入力** | 任意のテキストを直接入力または貼り付け |
-| 🎤 | **音声入力** | 音声を録音 — Voxtral STT が文字起こし |
-| 🌐 | **ウェブ / URL** | URL を貼り付け（Readability + Lightpanda による直接スクレイピング）、または検索語を入力（Mistral エージェントの web_search） |
-| 📄 | **復習シート** | 要点、語彙、引用、豆知識を含む構造化されたノート |
-| 🃏 | **フラッシュカード** | 対話式の質問・回答カード、会話形式の音声読み上げ |
-| ❓ | **多肢選択クイズ** | 正解が1つの4択問題、間違いに応じた適応型復習付き（問題数を設定可能） |
-| ✏️ | **穴埋め問題** | ヒント付きの穴埋め演習、多少の違いを許容する判定 |
-| 🔤 | **書き取り** | 取り込んだ単語リストを音声で読み上げ（Voxtral TTS）、キーボードで入力、綴りの規則を解説しながら文字ごとに厳密に採点 |
-| 🎙️ | **ポッドキャスト** | 2人の声による短い音声ポッドキャスト — 標準の Mistral 音声、またはカスタム音声（保護者の声も！） |
-| 🖼️ | **イラスト** | Mistral エージェントが生成する学習用画像 |
-| 🗣️ | **音声クイズ** | 問題の音声読み上げ（カスタム音声も使用可能）、口頭での回答、AI による確認 |
-| 💬 | **AI チューター** | 授業資料を踏まえたチャット、ツール呼び出しに対応 |
-| 🧠 | **自動ルーター** | `mistral-small-latest` に基づくルーターが内容を分析し、利用可能な8種類から生成機能の組み合わせを提案 |
-| 🔁 | **コース間での処理継続** | 別のコースを開いても、取り込み、自動生成、マイク録音、チャット、ウェブ検索、読み上げは元のコースで継続。別のコースを表示中に完了した場合は、通知にコース名を表示 |
-| 🔒 | **保護者による管理** | プロフィールごとに設定可能なモデレーション（カテゴリをカスタマイズ可能）、保護者用 PIN、チャットの制限 |
-| 🌍 | **多言語対応** | インターフェースは9言語に対応。プロンプトで AI 生成の言語を15言語から指定可能 |
-| 🔊 | **音声読み上げ** | Mistral Voxtral TTS で復習シートとフラッシュカード（質問・回答の会話）を読み上げ |
-| 💶 | **API 費用の追跡** | 各生成と資料の費用を € で明確に推定（トークン / 文字 / ページ / 音声の秒数）。カードごとのバッジとプロジェクトごとの合計をダッシュボードに表示 |
-| 🎨 | **プロフィールごとのテーマ** | 各プロフィールで `dark` または `light` のテーマを選択 — プロフィールに保存され、プロフィールを切り替えるたびに再適用 |
+| 🎤 | **音声入力** | 音声を録音 — Voxtral STTが文字起こし |
+| 🌐 | **ウェブ／URL** | URLを貼り付け（Readability + Lightpandaで直接スクレイピング）、または検索語を入力（Mistralエージェントのweb_search） |
+| 📄 | **復習シート** | 要点、語彙、引用、豆知識をまとめた構造化ノート |
+| 🃏 | **フラッシュカード** | 対話型の質問・回答カード、対話形式の音声読み上げ |
+| ❓ | **選択式クイズ** | 正解が1つの4択問題、間違いに応じた復習機能付き（問題数は設定可能） |
+| ✏️ | **穴埋め問題** | ヒントと表記の揺れを許容する正誤判定を備えた穴埋め練習 |
+| 🔤 | **書き取り** | 取り込んだリストの単語を音声で読み上げ（Voxtral TTS）、キーボードで入力し、綴りの規則を解説しながら文字ごとに厳密に添削 |
+| 🎙️ | **ポッドキャスト** | 2人の声による音声ミニポッドキャスト — 標準のMistralの声、またはカスタム音声（保護者の声も！） |
+| 🖼️ | **イラスト** | Mistralエージェントが生成する学習用画像 |
+| 🗣️ | **音声クイズ** | 問題を音声で読み上げ（カスタム音声も利用可能）、口頭で回答し、人工知能が確認 |
+| 💬 | **人工知能チューター** | 授業資料の内容を踏まえたチャット、ツール呼び出し対応 |
+| 🧠 | **自動ルーター** | `mistral-small-latest`に基づくルーターが内容を分析し、利用可能な8種類から生成機能の組み合わせを提案 |
+| 🔁 | **コース間での処理の継続** | 別のコースを開いても、取り込み、自動生成、マイク録音、チャット、ウェブ検索、読み上げは元のコースで継続。別のコースを表示中に完了した場合は、通知にコース名を表示 |
+| 🔒 | **保護者による管理** | プロフィールごとに設定可能なモデレーション（カテゴリをカスタマイズ可能）、保護者用PIN、チャット制限 |
+| 🌍 | **多言語対応** | インターフェースは9言語に対応。プロンプトを通じて15言語での人工知能による生成を指定可能 |
+| 🔊 | **音声読み上げ** | Mistral Voxtral TTSで復習シートやフラッシュカード（質問・回答の対話）を読み上げ |
+| 💶 | **API費用の追跡** | 生成処理と資料ごとの費用を€でわかりやすく推定（トークン数／文字数／ページ数／音声の秒数）。カードごとのバッジとプロジェクト合計をダッシュボードに表示 |
+| 🎨 | **プロフィールごとのテーマ** | 各プロフィールで`dark`または`light`のテーマを選択 — プロフィールに保存し、切り替えるたびに再適用 |
 
 ---
 
-## アーキテクチャの概要
+## アーキテクチャの全体像
 
 <p align="center">
-  <img src="public/assets/architecture-overview.webp" alt="アーキテクチャの概要" width="800" />
+  <img src="public/assets/architecture-overview.webp" alt="アーキテクチャの全体像" width="800" />
 </p>
 
 ---
@@ -117,7 +117,7 @@
 ## モデルの用途マップ
 
 <p align="center">
-  <img src="public/assets/model-map.webp" alt="AI モデルとタスクの対応" width="800" />
+  <img src="public/assets/model-map.webp" alt="人工知能モデルとタスクの対応関係" width="800" />
 </p>
 
 ---
@@ -125,104 +125,104 @@
 ## ユーザーの利用の流れ
 
 <p align="center">
-  <img src="public/assets/user-journey.webp" alt="生徒の学習の流れ" width="800" />
+  <img src="public/assets/user-journey.webp" alt="児童・生徒の学習の流れ" width="800" />
 </p>
 
 ---
 
-## 詳しく見る — 機能
+## 機能の詳細
 
 ### マルチモーダル入力
 
-EurekAI は4種類の資料に対応し、プロフィールに応じてモデレーションを行います（子どもと10代のプロフィールでは、標準でモデレーションが有効です）。
+EurekAIは4種類の資料に対応し、プロフィールに応じてモデレーションを行います（子ども用・十代向けプロフィールでは標準で有効）：
 
-- **ファイルの取り込み** — JPG、PNG、PDF ファイルを Mistral OCR で処理します。標準では **OCR 4.1**（`mistral-ocr-4-1`）を使用し、設定で **OCR 3**（`mistral-ocr-2512`）も選択できます（料金は約½で、手書き文字の読み取りに優れています）。印刷文字、表、手書き文字に対応し、テキストファイル（TXT、MD）は直接取り込めます。複数ファイルのアップロードには**アップロードセッション**を使用し、ファイルごとの進捗表示、ほかのファイルを再送せずに失敗したファイルだけを再試行する機能、完了したセッションを閉じる機能を備えています。OCR は平均**信頼度スコア**（`average`、`[0,1]` の範囲に制限、Mistral が返す `averagePageConfidenceScore` から算出）を提供し、画面に `high` / `medium` / `low` の段階別バッジで表示します（しきい値は約0.9 / 約0.7）。スキャン品質が低い場合も処理を止めずに警告します。OCR のために Mistral に送信した文書のコピーは、処理が失敗した場合も含め、処理終了時に削除されます。
-- **自由入力テキスト** — 任意の内容を入力または貼り付けできます。モデレーションが有効な場合は、保存前にチェックします。
-- **音声入力** — ブラウザーで音声を録音します。標準では **Voxtral Mini Transcribe 2**（`voxtral-mini-2602`）で文字起こしし、設定で **Voxtral Mini Transcribe 3** と **Voxtral Small Transcribe 3**（Mistral プレビュー版）も選択できます。認識精度を高めるため、インターフェースの言語をモデルに渡します（`language`）。
-- **ウェブ / URL** — 1つ以上の URL を貼り付けて内容を直接スクレイピングするか（Readability + JavaScript ページ向けの Lightpanda）、キーワードを入力して Mistral エージェントでウェブ検索します。1つの入力欄が両方に対応し、URL とキーワードを自動的に分離して、結果ごとに独立した資料を作成します。
+- **ファイルの取り込み** — JPG、PNG、PDFファイルをMistral OCRで処理します。標準は**OCR 4.1**（`mistral-ocr-4-1`）で、設定から**OCR 3**（`mistral-ocr-2512`）も選択できます（より安価で、費用は約½。手書き文字の読み取りが得意）。印刷された文章、表、手書き文字に対応し、テキストファイル（TXT、MD）は直接取り込めます。複数ファイルのアップロードには**アップロードセッション**を使用し、ファイルごとの進捗表示、他のファイルを再送せずに失敗したファイルだけを再試行、完了したセッションを閉じる操作に対応します。OCRでは、平均化した**信頼度スコア**（`average`、`[0,1]`の範囲に制限、Mistralが返す`averagePageConfidenceScore`から算出）を提供し、画面上では`high` / `medium` / `low`の段階別バッジで表示します（しきい値は約0.9 / 約0.7）。スキャンの品質が低い場合は警告しますが、処理は続行できます。OCR用にMistralへ送信した文書のコピーは、失敗した場合も含め、処理終了後すぐに削除されます。
+- **自由入力テキスト** — 任意の内容を入力または貼り付けます。モデレーションが有効な場合は、保存前に確認します。
+- **音声入力** — ブラウザで音声を録音します。標準では**Voxtral Mini Transcribe 2**（`voxtral-mini-2602`）が文字起こしを行い、設定から**Voxtral Mini Transcribe 3**と**Voxtral Small Transcribe 3**（Mistralのプレビュー版）も選択できます。認識精度を高めるため、インターフェースの言語をモデルに渡します（`language`）。
+- **ウェブ／URL** — 1つ以上のURLを貼り付けて内容を直接スクレイピングするか（Readability + LightpandaでJSを使うページにも対応）、キーワードを入力してMistralエージェント経由でウェブ検索します。1つの入力欄で両方を受け付け、URLとキーワードを自動的に分離し、各結果から個別の資料を作成します。
 
-### AI によるコンテンツ生成
+### 人工知能によるコンテンツ生成
 
-8種類の学習教材を生成します。
+8種類の学習教材を生成します：
 
 | 生成機能 | モデル | 出力 |
 |---|---|---|
 | **復習シート** | `mistral-large-2512` | タイトル、要約、要点、語彙、引用、豆知識 |
-| **フラッシュカード** | `mistral-large-2512` | 出典への参照付きの質問・回答カード（枚数を設定可能） |
-| **多肢選択クイズ** | `mistral-large-2512` | 正解が1つの4択問題、解説、適応型復習（問題数を設定可能） |
-| **穴埋め問題** | `mistral-large-2512` | ヒント付きの穴埋め文、多少の違いを許容する判定（レーベンシュタイン距離） |
-| **書き取り** | `mistral-large-2512` + Voxtral TTS | 重要単語を音声で読み上げ（1 MP3/単語）→ キーボードで入力 → 規則の解説付きで厳密に採点（アクセント記号の付け忘れも誤りとして扱う） |
-| **ポッドキャスト** | `mistral-large-2512` + Voxtral TTS | 2人の声による台本 → MP3 音声 |
-| **イラスト** | エージェント `mistral-large-2512` | `image_generation` ツールによる学習用画像 |
-| **音声クイズ** | `mistral-large-2512` + Voxtral TTS + STT | TTS による問題読み上げ → STT による回答認識 → AI による確認 |
+| **フラッシュカード** | `mistral-large-2512` | 出典参照付きの質問・回答カード（枚数は設定可能） |
+| **選択式クイズ** | `mistral-large-2512` | 正解が1つの4択問題、解説、理解度に応じた復習（問題数は設定可能） |
+| **穴埋め問題** | `mistral-large-2512` | ヒント付きの穴埋め文、表記の揺れを許容する正誤判定（Levenshtein） |
+| **書き取り** | `mistral-large-2512` + Voxtral TTS | 重要語句を音声で読み上げ（1 MP3/単語）→ キーボード入力 → 規則の解説付きの厳密な添削（アクセント記号の抜けも誤りとして扱う） |
+| **ポッドキャスト** | `mistral-large-2512` + Voxtral TTS | 2人の声による台本 → MP3音声 |
+| **イラスト** | エージェント `mistral-large-2512` | `image_generation`ツールによる学習用画像 |
+| **音声クイズ** | `mistral-large-2512` + Voxtral TTS + STT | TTSによる出題 → STTによる回答 → 人工知能による確認 |
 
-### チャット型 AI チューター
+### チャット型の人工知能チューター
 
-授業資料全体にアクセスできる対話型チューターです。
+授業資料に完全にアクセスできる対話型チューターです：
 
-- `mistral-large-2512` を使用
+- `mistral-large-2512`を使用
 - **ツール呼び出し**：会話中に復習シート、フラッシュカード、クイズ、穴埋め問題を生成可能
-- コースごとに50件のメッセージ履歴を保持
-- プロフィールでモデレーションが有効な場合：メッセージをチェックし、問題が報告された資料、チェックに失敗した資料、未チェックの資料をコンテキストとツールの対象から除外します（チェックに失敗した資料と未チェックの資料は、まず最大5 s の再チェックを行います）
+- コースごとに50件のメッセージ履歴
+- プロフィールでモデレーションが有効な場合：メッセージを確認し、問題が指摘された資料、確認に失敗した資料、未確認の資料をコンテキストとツールの対象から除外します（失敗または未確認の資料については、まず確認を再実行し、最大5秒待ちます）
 
 ### 自動ルーター
 
-ルーターは `mistral-small-latest` を使って資料の内容を分析し、利用可能な8種類から最適な生成機能を提案します。画面には進捗がリアルタイムで表示され、まず分析段階、その後に個々の生成処理が続き、途中でキャンセルもできます。
+ルーターは`mistral-small-latest`で資料の内容を分析し、利用可能な8種類の中から最も適切な生成機能を提案します。画面には進捗がリアルタイムで表示され、最初に分析段階、その後に個別の生成処理が表示されます。キャンセルも可能です。
 
-自動生成はサーバー上で動作します。ページを再読み込みした場合、別のコースを開いた場合、プロフィールを切り替えた場合も継続し、各コースで同時に実行される自動生成は1つだけです（2つ目のタブは実行中の処理に接続します）。サーバーは Mistral キーごとに最大3件の生成を同時に実行します。生成が1件完了するたびにメッセージを表示し、最後に結果のまとめを1回だけ表示します。別のコースを表示中に完了した場合は、メッセージにコース名が表示されます。個別にキャンセルした生成は、結果のまとめで失敗として数えません。「すべてキャンセル」はそのコースの処理全体を停止し、メッセージを1件だけ表示します。自動生成中にサーバーが再起動した場合は、中断されたことを示し、「再開」ボタンを表示します。このボタンは分析をやり直さず、未完了の生成だけを再実行します。
+自動処理はサーバー上で実行されます。ページを再読み込みしたり、別のコースを開いたり、プロフィールを切り替えたりしても継続し、コースごとに同時に実行される自動処理は1つだけです（2つ目のタブは実行中の処理に接続します）。サーバーはMistralキーごとに最大3件の生成処理を同時に実行します。生成が完了するたびにメッセージが表示され、最後に全体の結果が1度だけ表示されます。別のコースを表示中に完了した場合は、メッセージに元のコース名が表示されます。個別にキャンセルした生成は、結果の集計で失敗として扱いません。「すべてキャンセル」は、そのコースの処理一式を停止し、メッセージを1つだけ表示します。自動処理中にサーバーが再起動した場合は、中断されたことを表示し、「再開」ボタンで未完了の生成だけを再実行できます。分析はやり直しません。
 
-タブから開始した時間のかかる生成処理（個別に開始した生成、復習シート）は、最大3件まで同時に実行します。それ以降の処理は順番を待ち、コースは実行中の生成の完了を待たずに開きます。
+タブから開始する長時間の生成処理（個別に開始した生成、復習用シート）は、最大3件まで同時に実行されます。それ以降は順番を待ち、実行中の生成が終わるのを待たずにコースを開けます。
 
-### 適応型学習
+### 理解度に応じた学習
 
-- **クイズの統計**：問題ごとの回答履歴と正答率を追跡
-- **クイズの復習**：元のクイズの資料に基づき、苦手な概念に焦点を当てた新しい問題を5-10問生成します（モデレーションのチェックも同じ資料を対象にします）
-- **学習指示の検出**：復習の指示（「次のことができれば、この授業を理解できている……」など）を検出し、対応するテキスト生成機能（復習シート、フラッシュカード、クイズ、穴埋め問題）で優先します。モデレーションが有効な場合、検出は資料のチェック完了を待ち、安全と判断された資料だけを読み取ります。指示には元の資料の一覧を保持します。そのうち1つでも問題が報告されると、指示は表示も適用もされなくなり、1つでも削除されると指示も削除されます。この処理の費用も計上されます
-### 安全性とペアレンタルコントロール
+- **クイズの統計**：問題ごとの解答履歴と正答率を記録
+- **クイズの復習**：元のクイズの資料に基づいて、苦手な概念に焦点を当てた新しい問題を5-10問生成（モデレーションの確認対象も同じ資料）
+- **学習指示の検出**：復習の指示（「〜ができれば、この授業の内容を理解できている」）を検出し、対応するテキスト生成機能（復習シート、フラッシュカード、クイズ、穴埋め問題）で優先します。モデレーションが有効な場合、検出処理は資料の確認を待ち、安全と判断されたものだけを読み取ります。学習指示には元の資料の一覧を保持し、そのいずれかに問題が指摘された場合は指示を表示も適用もせず、いずれかが削除された場合は指示を消去します。この処理の費用も計上します
+### 安全性と保護者による管理
 
-- **4つの年齢層**：子ども（≤10歳）、青少年（11-15）、学生（16-25）、成人（26+）
-- **コンテンツのモデレーション**：`mistral-moderation-2603`（Mistral Moderation 2）では11のカテゴリーを利用でき、新しい子ども／青少年のプロフィールでは6つを既定でブロック（`sexual`、`hate_and_discrimination`、`violence_and_threats`、`criminal`、`selfharm`、`jailbreaking`。`criminal`は、歴史を含む50レッスンでの測定で誤検知が一度もなかったことを確認して追加）。カテゴリーは設定でプロフィールごとにカスタマイズ可能。Moderation 2では従来の「危険なコンテンツ」カテゴリーが`dangerous` + `criminal`に分割された（既存のプロフィールは自動移行され、ブロック対象のカテゴリーはインポート済みのソースにも適用される）。既定の安全措置：モデルの応答からブロック対象のカテゴリーを確認できない場合、コンテンツは拒否される（「モデレーションを利用できません」）。モデレーションが有効な場合、生成とチャットの両方で、問題が報告されたソース、確認に失敗したソース、確認中のソースを除外する。一度も確認されていないソース（モデレーション無効時にインポートされたもの、またはプロフィールに紐づけられた旧プロジェクトのもの）は使用前に確認される。再起動で中断されたモデレーションは、サーバーのキーで実行可能なら起動時に再開される。それ以外の場合は、エラーになったモデレーションと同様に、プロジェクトを開いたとき、または次回の生成時に再開される。「再確認」ボタンで必要に応じて確認を再実行できる。モデレーションが有効な場合、ソースが安全と判断されるまで、その内容（プレビュー、テキスト、元の文書）は子どもに表示されない。保護者はPINを入力すると、1回限り閲覧できる。音声クイズの口頭回答は、正誤判定の前にモデレーションされる。日付付きIDを`helpers/moderation-model.ts`に固定：非推奨のエイリアス`-latest`は、APIの一覧に表示されなくなった。
-- **保護者用PIN**：SHA-256ハッシュ。15歳未満のプロフィールでは必須。誤ったコードの入力は、IPアドレスごとに15分間で最大10回（429 `rate_limited`）。本番環境へのデプロイでは、ソルト付きの低速ハッシュ（Argon2id、bcrypt）を用意する。
-- **サーバーデータ**：`/output`で公開するのはプロジェクトのメディア（音声、画像、インポートしたファイル）のみ。`profiles.json`、`config.json`、`projects.json`、`project.json`は一切配信しない
-- **チャットの制限**：16歳未満ではAIチャットが既定で無効。保護者が有効にできる
+- **4つの年齢区分**：子ども（≤10歳）、青少年（11-15歳）、学生（16-25歳）、成人（26歳以上）
+- **コンテンツモデレーション**：`mistral-moderation-2603`（Mistral Moderation 2）では11カテゴリを利用でき、新しい子ども・青少年のプロフィールでは既定で6カテゴリがブロックされます（`sexual`、`hate_and_discrimination`、`violence_and_threats`、`criminal`、`selfharm`、`jailbreaking`。`criminal`は、歴史を含む50件のレッスンで測定し、誤検出が一切なかったことを確認して追加）。設定でプロフィールごとにカテゴリを変更できます。Moderation 2では、従来の「危険なコンテンツ」カテゴリが`dangerous`と`criminal`に分割されました（既存のプロフィールは自動的に移行され、ブロック対象カテゴリはインポート済みのソースにも適用されます）。既定で安全性を確保するため、モデルの応答からブロック対象カテゴリを確認できない場合、コンテンツは拒否されます（「モデレーションを利用できません」）。モデレーションが有効な場合、生成とチャットの両方で、問題が報告されたソース、確認に失敗したソース、確認中のソースを除外します。一度も確認されていないソース（モデレーション無効時にインポートされたもの、またはプロフィールに関連付けられた旧プロジェクト）は、使用前に確認されます。再起動で中断されたモデレーションは、サーバーのキーで実行可能であれば起動時に再開されます。そうでなければ、エラーになったモデレーションと同様に、プロジェクトを開いたとき、または次回の生成時に再開されます。「再確認」ボタンで、必要に応じて確認をやり直せます。モデレーションが有効な場合、ソースが安全と判断されるまでは、その内容（プレビュー、テキスト、元の文書）は子どもに表示されません。保護者はPINを使って、1回の閲覧に限り表示できます。音声クイズの口頭回答は、正誤を確認する前にモデレーションされます。日付付きの識別子を`helpers/moderation-model.ts`に固定しています。非推奨のエイリアス`-latest`は、APIの一覧に表示されなくなりました。
+- **保護者用PIN**：SHA-256ハッシュを使用し、15歳未満のプロフィールでは必須です。IPアドレスごとに15分間で誤入力を最大10回に制限します（429 `rate_limited`）。本番環境へのデプロイでは、ソルト付きの低速ハッシュ（Argon2id、bcrypt）を用意してください。
+- **サーバーデータ**：`/output`が公開するのはプロジェクトのメディア（音声、画像、インポートしたファイル）のみです。`profiles.json`、`config.json`、`projects.json`、`project.json`は一切配信されません
+- **チャットの制限**：16歳未満ではAIチャットが既定で無効になり、保護者が有効にできます
 
-### マルチプロフィールシステム
+### 複数プロフィールの仕組み
 
 - 名前、年齢、アバター、言語設定を持つ複数のプロフィール
-- **プロフィールごとの音声**（`Profile.mistralVoices?: { host?, guest? }` — 各役割は任意）— 子どもごとにポッドキャスト／音声クイズ用の音声の組み合わせを設定できる
-- **プロフィールごとのテーマ**（`Profile.theme: 'dark' | 'light'`）— プロフィールの変更時に自動で切り替わり、バックエンドに保存される
-- `profileId`でプロジェクトをプロフィールに紐づける。プロフィールのない旧プロジェクトは、最初に開いたプロフィールに紐づけられ、そのプロフィールに従ってモデレーションされる
-- 連鎖削除：プロフィールを削除すると、そのプロフィールのプロジェクトがすべて削除される
+- **プロフィールごとの音声**（`Profile.mistralVoices?: { host?, guest? }` — 各役割は省略可能）— 子どもごとにポッドキャスト・音声クイズ用の音声の組み合わせを設定できます
+- **プロフィールごとのテーマ**（`Profile.theme: 'dark' | 'light'`）— プロフィールの切り替え時に自動で切り替わり、バックエンドに保存されます
+- プロジェクトは`profileId`でプロフィールに関連付けられます。プロフィールのない旧プロジェクトは、最初に開いたプロフィールに関連付けられ、そのプロフィールに従ってモデレーションされます
+- 連鎖削除：プロフィールを削除すると、そのすべてのプロジェクトも削除されます
 
 ### APIコストの追跡
 
-課金対象のMistral呼び出し（チャット、OCR、STT、TTS、エージェント）は、指示の検出と音声クイズの口頭回答も含め、ユーザーに**透明性のある**€単位の見積もりを提供するために計測される。無料のモデレーションは集計しない。エージェントのツール料金も含まれる：ウェブ検索1回あたり0,03 $、画像生成1枚あたり0,10 $（Mistralの料金）。さらに、これらのツールが生成するトークンは、エージェントのモデルの入力料金で見積もりに加算する。
+課金対象となるMistralの各呼び出し（チャット、OCR、STT、TTS、エージェント）には、指示の検出や音声クイズの口頭回答も含め、ユーザーに**透明性のある**ユーロ建ての見積もりを提供するための計測が組み込まれています。無料のモデレーションは計上されません。エージェントのツール料金も含まれます。ウェブ検索1回につき0,03 $、画像生成1枚につき0,10 $（Mistralの料金）に加え、これらのツールが生成したトークンも、エージェントのモデルの入力料金で見積もりに計上されます。
 
-- **正とする情報源**：`helpers/pricing.ts` — モデルのプレフィックスごとの`MODEL_PRICING`（例：`mistral-large` → 入力0.5 €/Mトークン、出力1.5 €/Mトークン）、定期的な再スクレイピング用のMistralドキュメントURLを含む`PRICING_SOURCES`
-- **対応する単位**：`tokens`、`characters`（TTS）、`pages`（OCR）、`audio-seconds`（STT）— `helpers/cost-calc.ts`で換算を制御
-- **計測の処理経路**：`helpers/tracked-client.ts`（Mistralクライアントをラップ）→ `helpers/usage-context.ts`（AsyncLocalStorage）→ `helpers/cost-calc.ts` → `helpers/cost-persist.ts` → `helpers/cost-middleware.ts`（HTTPレスポンスに挿入）
-- **ユーザーインターフェース**：生成ごと（`src/partials/cost-badge-gen.html`）、ソースごと（`cost-badge-src.html`）のコストバッジ、ダッシュボードの累計（`Project.totalCost`）
-- **エンドポイント**：`/generate/*`と`/sources/*`のレスポンスは、返却するオブジェクト（`Generation` / `Source`）に`estimatedCost`、`usage`、`costBreakdown`を付加する。`POST /generate/route`はルーティングのみのコストを示す`costDelta: number`フィールドを追加する。`POST /detect-consigne`（`{consigne, costDelta}`）と口頭回答の正誤判定も、それぞれの`costDelta`を返す。`GET /projects/:pid`は、`totalCost`（`costLog[]`から計算した合計）を付加したプロジェクトと完全な履歴を返す
+- **正規の参照元**：`helpers/pricing.ts` — モデルの接頭辞ごとの`MODEL_PRICING`（例：`mistral-large` → 入力0.5 €/Mトークン、出力1.5 €/Mトークン）、定期的な再スクレイピング用のMistralドキュメントのURLを持つ`PRICING_SOURCES`
+- **対応する単位**：`tokens`、`characters`（TTS）、`pages`（OCR）、`audio-seconds`（STT）— `helpers/cost-calc.ts`に従って変換
+- **計測の処理経路**：`helpers/tracked-client.ts`（Mistralクライアントをラップ）→ `helpers/usage-context.ts`（AsyncLocalStorage）→ `helpers/cost-calc.ts` → `helpers/cost-persist.ts` → `helpers/cost-middleware.ts`（HTTP応答に追加）
+- **画面表示**：生成ごとのコストバッジ（`src/partials/cost-badge-gen.html`）、ソースごとのコストバッジ（`cost-badge-src.html`）、ダッシュボードの累計額（`Project.totalCost`）
+- **エンドポイント**：`/generate/*`と`/sources/*`の応答では、返されるオブジェクト（`Generation` / `Source`）に`estimatedCost`、`usage`、`costBreakdown`を追加します。`POST /generate/route`は、ルーティングのみのコストを表す`costDelta: number`フィールドを追加します。`POST /detect-consigne`（`{consigne, costDelta}`）と口頭回答の確認も、それぞれの`costDelta`を返します。`GET /projects/:pid`は、`totalCost`（`costLog[]`から計算した合計）を追加したプロジェクトと、完全な履歴を返します
 
 ### TTS（Mistral Voxtral）とカスタム音声
 
-- **Mistral Voxtral TTS**：既定は**Voxtral TTS**（`voxtral-mini-tts-2603`）。**Voxtral TTS 3**（`voxtral-mini-tts-3-0`、Mistralのプレビュー版、より多くの言語でネイティブ音声に対応）を設定から選択可能。音声合成は100% Mistralで、追加のキーは不要。選択したモデルが受け付ける音声のみ表示する：Voxtral TTSはVoxtral 3で追加された音声を受け付けない
-- **カスタム音声**：保護者はMistral Voices APIで音声サンプルから独自の音声を作成し、ホスト／ゲストの役割に割り当てられる。ポッドキャストと音声クイズが保護者の声で読み上げられ、子どもがより没入できる体験になる
-- 設定可能な2つの音声の役割：**ホスト**（メインナレーター）と**ゲスト**（ポッドキャストの2人目の声）
-- 設定でMistral音声の全カタログを利用でき、言語で絞り込み可能
-- 再生（学習シート、ポッドキャスト、書き取りの単語）は、その画面を離れると一時停止し、停止した位置から再開する
-- フラッシュカードの読み上げ音声は、初回再生時に作成して生成結果に保存する。再び開くたびに再作成や再課金はされない
-- ソースのマーカー（`[Source N]`）は読み上げない
+- **Mistral Voxtral TTS**：既定では**Voxtral TTS**（`voxtral-mini-tts-2603`）を使用し、設定で**Voxtral TTS 3**（`voxtral-mini-tts-3-0`、Mistralのプレビュー版、より多くの言語でネイティブ音声に対応）を選択できます。音声合成は100% Mistralで行い、追加のキーは不要です。選択したモデルが対応する音声のみ表示されます。Voxtral TTSでは、Voxtral 3で追加された音声は使用できません
+- **カスタム音声**：保護者はMistral Voices APIを使い、音声サンプルから自分の音声を作成して、司会者・ゲストの役割に割り当てられます。ポッドキャストや音声クイズが保護者の声で読み上げられ、子どもがさらに没入できる体験になります
+- 設定可能な2つの音声の役割：**司会者**（メインのナレーター）と**ゲスト**（ポッドキャストの2人目の声）
+- 設定でMistral音声の全カタログを利用でき、言語で絞り込めます
+- 再生（学習シート、ポッドキャスト、書き取りの単語）は、その画面を離れると一時停止し、停止した位置から再開します
+- フラッシュカードの読み上げ音声は初回再生時に作成され、その生成結果に保存されます。戻るたびに再作成や再課金されることはありません
+- ソースのマーカー（`[Source N]`）は読み上げられません
 
 ### 国際化
 
-- インターフェースは9言語に対応：fr、en、es、pt、it、nl、de、hi、ar
-- AIプロンプトは15言語に対応（fr、en、es、de、it、pt、nl、ja、zh、ko、ar、hi、pl、ro、sv）
+- インターフェースは9言語に対応：フランス語、英語、スペイン語、ポルトガル語、イタリア語、オランダ語、ドイツ語、ヒンディー語、アラビア語
+- AIプロンプトは15言語に対応（フランス語、英語、スペイン語、ドイツ語、イタリア語、ポルトガル語、オランダ語、日本語、中国語、韓国語、アラビア語、ヒンディー語、ポーランド語、ルーマニア語、スウェーデン語）
 - プロフィールごとに言語を設定可能
 
 ---
 
-## 技術スタック
+## 技術構成
 
 | レイヤー | 技術 | 役割 |
 |---|---|---|
@@ -232,12 +232,12 @@ EurekAI は4種類の資料に対応し、プロフィールに応じてモデ�
 | **フロントエンド** | HTML + TailwindCSS 4.x + Alpine.js 3.x | リアクティブなインターフェース、ViteでコンパイルするTypeScript |
 | **テンプレート処理** | vite-plugin-handlebars | パーシャルによるHTMLの構成 |
 | **AI** | Mistral AI SDK | チャット、OCR、STT、TTS、エージェント、モデレーション |
-| **TTS** | Mistral Voxtral TTS | `voxtral-mini-tts-2603`（Voxtral TTS 3はオプション）、音声合成を内蔵 |
+| **TTS** | Mistral Voxtral TTS | `voxtral-mini-tts-2603`（Voxtral TTS 3も選択可能）、組み込みの音声合成 |
 | **アイコン** | Lucide 1.x | SVGアイコンライブラリ |
-| **ウェブスクレイピング** | Readability + linkedom | ウェブページの主要コンテンツの抽出（Firefox Reader Viewの技術） |
+| **ウェブスクレイピング** | Readability + linkedom | ウェブページの本文を抽出（Firefox Reader Viewの技術） |
 | **ヘッドレスブラウザー** | Lightpanda | JS/SPAページ向けの超軽量ヘッドレスブラウザー（Zig + V8）— スクレイピングのフォールバック |
-| **Markdown** | Marked | チャット内のMarkdownレンダリング |
-| **ファイルアップロード** | Multer 2.x | マルチパートフォームの管理 |
+| **Markdown** | Marked | チャット内のMarkdown表示 |
+| **ファイルアップロード** | Multer 2.x | マルチパートフォームの処理 |
 | **音声** | ffmpeg-static | 音声セグメントの連結 |
 | **テスト** | Vitest | 単体テスト — SonarCloudでカバレッジを測定 |
 | **永続化** | JSONファイル | 依存関係のないストレージ |
@@ -246,19 +246,20 @@ EurekAI は4種類の資料に対応し、プロフィールに応じてモデ�
 
 ## モデルリファレンス
 
-| モデル | 用途 | 採用理由 |
+| モデル | 用途 | 選定理由 |
 |---|---|---|
-| `mistral-large-2512`（Large 3、固定した既定モデル） | 学習シート、フラッシュカード、ポッドキャスト、クイズ、穴埋め問題、チャット、音声クイズの正誤判定、画像エージェント、ウェブ検索エージェント、指示の検出 | 多言語対応と指示への追従性が最良。エイリアス`mistral-large-latest`は2026年11月からLarge 4を提供しており、こちらの生成には遅すぎるため固定（Large 3は30/04/2027に提供終了予定） |
-| `mistral-ocr-4-1`（OCR 4.1、既定） | 文書のOCR | 印刷文字、表、手書き文字（$4 / 1000ページ） |
-| `mistral-ocr-2512`（OCR 3、オプション） | 文書のOCR | 設定で選択可能。低コスト（$2 / 1000ページ）で、手書き文字の読み取りに優れる |
+| `mistral-large-2512`（Large 3、既定として固定） | 学習シート、フラッシュカード、ポッドキャスト、クイズ、穴埋め問題、チャット、音声クイズの回答確認、画像エージェント、ウェブ検索エージェント、指示の検出 | 多言語対応と指示追従に最も優れるため。エイリアス`mistral-large-latest`は2026年11月からLarge 4を提供しており、このアプリの生成には遅すぎるため固定（Large 3の提供終了は30/04/2027と発表済み） |
+| `mistral-5-0-flash` / `mistral-5-0-nano`（Mistral 5 FlashとNano、任意、プレビュー版） | すべての生成とチャットで、設定から選択可能 | 低価格（Mトークンあたり$0.21 / $0.60および$0.105 / $0.30）。推論は常に有効で、出力として課金されます。Mistralのプレビュー版で、データ収集を拒否できません |
+| `mistral-ocr-4-1`（OCR 4.1、既定） | 文書のOCR | 印刷された文字、表、手書き文字（$4 / 1000ページ） |
+| `mistral-ocr-2512`（OCR 3、任意） | 文書のOCR | 設定から選択可能で、低価格（$2 / 1000ページ）、手書き文字の読み取りに優れます |
 | `voxtral-mini-2602`（Voxtral Mini Transcribe 2、既定） | 音声認識（STT） | 音声入力と音声クイズの口頭回答（$0.003 / min） |
-| `voxtral-mini-transcribe-3-0` / `voxtral-small-transcribe-3-0`（Transcribe 3、オプション、プレビュー版） | 音声認識（STT） | 設定で選択可能（$0.0035 / minおよび$0.004 / min） |
+| `voxtral-mini-transcribe-3-0` / `voxtral-small-transcribe-3-0`（Transcribe 3、任意、プレビュー版） | 音声認識（STT） | 設定から選択可能（$0.0035 / minおよび$0.004 / min） |
 | `voxtral-mini-tts-2603`（Voxtral TTS、既定） | 音声合成（TTS） | ポッドキャスト、音声クイズ、書き取り、読み上げ（$16 / M文字） |
-| `voxtral-mini-tts-3-0`（Voxtral TTS 3、オプション、プレビュー版） | 音声合成（TTS） | 設定で選択可能。より多くの言語でネイティブ音声に対応（$13 / M文字） |
-| `mistral-moderation-2603` | コンテンツのモデレーション | 子ども／青少年向けに6つのカテゴリーをブロック（`jailbreaking`を含む） |
-| `mistral-small-latest` | 自動ルーター | ルーティングを判断するためのコンテンツの高速分析 |
+| `voxtral-mini-tts-3-0`（Voxtral TTS 3、任意、プレビュー版） | 音声合成（TTS） | 設定から選択可能で、より多くの言語でネイティブ音声に対応（$13 / M文字） |
+| `mistral-moderation-2603` | コンテンツモデレーション | 子ども・青少年向けに6カテゴリをブロック（`jailbreaking`を含む） |
+| `mistral-small-latest` | 自動ルーター | ルーティングを判断するためにコンテンツを高速で分析 |
 
-スマートフォンでは、閉じたメニューで切れていた選択中モデルの完全なラベル（料金、「推奨」または「プレビュー版」）を、設定の各セレクターの下に表示する。
+スマートフォンでは、設定の各選択欄の下に、選択したモデルの完全なラベル（価格、「推奨」または「プレビュー版」）を表示します。以前はメニューを閉じた状態で一部が切れていました。
 
 ---
 
@@ -284,11 +285,11 @@ npm run dev
 # → Frontend : http://localhost:5173 (serveur Vite avec HMR)
 ```
 
-> **注**：TTSプロバイダーはMistral Voxtral TTSのみ。`MISTRAL_API_KEY`以外に追加のキーは不要。
+> **注**：Mistral Voxtral TTSが唯一のTTSプロバイダーです。`MISTRAL_API_KEY`以外に追加のキーは不要です。
 
-> **ユーザーが入力するAPIキー**：`MISTRAL_API_KEY`は**任意**になった。未設定でもアプリは起動し、各ユーザーにインターフェースで**自分のMistralキー**を入力するよう促す。キーは**ブラウザーに保存**され（セキュアコンテキストでWeb Crypto + IndexedDBにより暗号化）、リクエストごとに送信される。**サーバーには一切永続保存されない**。優先順位：プロフィールのキー > ブラウザーのグローバルキー > `MISTRAL_API_KEY`（環境変数）。`EUREKAI_REQUIRE_USER_KEY=true`を設定すると、各ユーザーにキーの入力を必須にできる（環境変数のキーは事前読み込みのみに使用される）。
+> **ユーザーが入力するAPIキー**：`MISTRAL_API_KEY`は**任意**になりました。未設定でもアプリは起動し、各ユーザーにインターフェースで**自分のMistralキー**を入力するよう案内します。キーは**ブラウザーに保存**され（セキュアコンテキストではWeb Crypto + IndexedDBで暗号化）、リクエストごとに送信されます。**サーバーには一切永続化されません**。優先順位：プロフィールのキー > ブラウザーの共通キー > `MISTRAL_API_KEY`（環境変数）。`EUREKAI_REQUIRE_USER_KEY=true`を設定すると、各ユーザーにキーの入力が必須になります（環境変数のキーは事前読み込みにのみ使用されます）。
 
-> **ローカルHTTPS（タブレット／LAN）**：`localhost`はすでにセキュアコンテキストである。LAN経由（タブレット）でアクセスするには、ローカル証明書を生成してHTTPSを有効にする。これにより、ブラウザーは保存するキーを暗号化でき、キーは転送中も暗号化される：
+> **ローカルHTTPS（タブレット/LAN）**：`localhost`は既にセキュアコンテキストです。LAN経由のアクセス（タブレット）では、ローカル証明書を生成してHTTPSを有効にしてください。これにより、ブラウザーは保存するキーを暗号化でき、通信中のキーも暗号化されます：
 > ```bash
 > ./scripts/gen-cert.sh 192.168.1.42   # mkcert si dispo, sinon openssl self-signed
 > export HTTPS_KEY=certs/key.pem HTTPS_CERT=certs/cert.pem
@@ -299,14 +300,14 @@ npm run dev
 
 | 変数 | 必須 | 既定値 | 役割 |
 |---|---|---|---|
-| `MISTRAL_API_KEY` | 任意 | — | Mistral APIキー（チャット、OCR、STT、Voxtral TTS、エージェント、モデレーション）。未設定の場合、ユーザーがアプリでキーを入力する（ブラウザーに保存し、サーバーには保存しない） |
-| `EUREKAI_REQUIRE_USER_KEY` | 任意 | `false` | `true` → AIリクエストで`MISTRAL_API_KEY`へのフォールバックを無効にする（各ユーザーが必ず自分のキーを入力する必要がある）。外部公開するインスタンスで有用 |
-| `HTTPS_KEY` / `HTTPS_CERT` | 任意 | — | TLSキー／証明書のパス（`scripts/gen-cert.sh`を参照）→ ExpressとViteがHTTPSで配信する（LAN／タブレットでのセキュアコンテキスト） |
+| `MISTRAL_API_KEY` | 任意 | — | Mistral APIキー（チャット、OCR、STT、Voxtral TTS、エージェント、モデレーション）。未設定の場合、ユーザーがアプリ内でキーを入力します（ブラウザーに保存され、サーバーには保存されません） |
+| `EUREKAI_REQUIRE_USER_KEY` | 任意 | `false` | `true` → AIリクエストで`MISTRAL_API_KEY`へのフォールバックを無効にします（各ユーザーが自分のキーを入力する必要があります）。外部公開するインスタンスで役立ちます |
+| `HTTPS_KEY` / `HTTPS_CERT` | 任意 | — | TLSキー・証明書のパス（`scripts/gen-cert.sh`参照）→ ExpressとViteがHTTPSで配信します（LAN・タブレットでのセキュアコンテキスト） |
 | `PORT` | 任意 | `3000` | ExpressバックエンドのHTTPポート |
-| `NODE_ENV` | 任意 | `development` | `production`の場合 → Expressが`dist/`からフロントエンドを配信（それ以外は`public/`） |
+| `NODE_ENV` | 任意 | `development` | `production`の場合 → Expressが`dist/`からフロントエンドを配信します（それ以外は`public/`） |
 | `SONAR_TOKEN` | CIでは任意 | — | GitHub ActionsのSonarCloudワークフローでのみ使用 |
 
-### テスト、コード品質、コントリビューション
+### テスト、コード品質、貢献
 
 ```bash
 npm test                # vitest (déclenche pretest : typecheck + lint:complexity + lint:ci + lint:deadcode)
@@ -317,7 +318,7 @@ npm run format          # prettier
 npm run security        # Opengrep (SAST local) — bloque sur finding ERROR
 ```
 
-**Gitフック（Husky）**：`pre-commit`は`scripts/pre-commit-fast.sh`（競合、大容量ファイル、shellcheck）、`lint-staged`、`npm test`を順に実行する。`pre-push`は、まずブロッキングチェック`npm audit`（間接依存も含め、依存関係に`critical`レベルの脆弱性があればブロック。`scripts/audit-verdict.mjs`を参照）を実行し、続いて`npm run security`を実行する。各フックは、いずれかのステップが失敗するとコミット／プッシュをブロックする。
+**Gitフック（Husky）**：`pre-commit`は、`scripts/pre-commit-fast.sh`（競合、大きなファイル、shellcheck）、`lint-staged`、`npm test`を順に実行します。`pre-push`は、最初に処理を阻止する`npm audit`のチェック（間接依存も含め、依存関係に`critical`レベルの脆弱性が1つでもあれば阻止。`scripts/audit-verdict.mjs`参照）を実行し、その後`npm run security`を実行します。どのフックも、いずれかの段階が失敗するとコミット・プッシュを阻止します。
 
 **外部ツール（アプリケーションの起動には任意、`pretest`と`npm run security`には必須）**：
 
@@ -329,13 +330,13 @@ pipx install lizard          # ou : pipx run lizard
 ./scripts/install-opengrep.sh   # installe dans ~/.local/bin/
 ```
 
-これらのツールがない場合、`npm test`は`pretest`で失敗し（lizardが未導入）、`npm run security`も失敗する（opengrepが未導入）。そのため、huskyフックがコミット／プッシュをブロックする。
+これらのツールがない場合、`npm test`は`pretest`で失敗し（lizardがないため）、`npm run security`も失敗します（opengrepがないため）。その結果、huskyフックがコミット・プッシュを阻止します。
 
 ---
 
 ## コンテナーでのデプロイ
 
-イメージは**GitHub Container Registry**で公開されている：
+イメージは**GitHub Container Registry**で公開されています：
 
 ```bash
 # Télécharger l'image
@@ -351,7 +352,7 @@ podman run -d --name eurekai \
 # → http://localhost:3000
 ```
 
-> **`:U`**：ボリュームの権限を自動調整するルートレスPodmanのフラグ。
+> **`:U`**：ボリュームの権限を自動調整する、ルートレスPodmanのフラグです。
 
 ```bash
 # Build local
@@ -513,7 +514,7 @@ scripts/                  — Tooling : check-deps, check-models, check-security
 output/                   — Données d'exécution (projets, config, fichiers audio) ; en mode prod (`NODE_ENV=production`), Express sert le frontend depuis `dist/` au lieu de `public/`
 ```
 
-> **コードに貢献するAIエージェント向け**：[`CLAUDE.md`](CLAUDE.md)（共通ルール、索引）と、読み取りまたは変更するファイルに応じて必要時に読み込まれる[`.claude/rules/`](.claude/rules/)の詳細ルールを参照すること。詳細なアーキテクチャの背景、必須ルール（エラーコード、コスト追跡、メタ的な語句を含めないプロンプト。つまり、モデルが出力にその語句を写してしまうため、文書の種類など、文書を形容する語句を含めないこと）、既知の注意点（Lizard CCN、Opengrep、Codacy/Semgrepの移行）が記載されている。
+> **コードに貢献するAIエージェント向け**：[`CLAUDE.md`](CLAUDE.md)（共通ルール、索引）と、読み取り・変更するファイルに応じて必要時に読み込まれる[`.claude/rules/`](.claude/rules/)の詳細ルールを参照してください。アーキテクチャの詳細な背景、必須ルール（エラーコード、コスト追跡、メタ的な語句を含まないプロンプト、つまり文書の種類などの修飾語を含めないこと。モデルがそれらの語を出力に転記してしまうため）、既知の注意点（Lizard CCN、Opengrep、Codacy/Semgrepの移行）が記載されています。
 
 ---
 
@@ -523,74 +524,74 @@ output/                   — Données d'exécution (projets, config, fichiers a
 | メソッド | エンドポイント | 説明 |
 |---|---|---|
 | `GET` | `/api/config` | 現在の設定 |
-| `PUT` | `/api/config` | 設定の変更（モデル、音声、TTSモデル） |
-| `GET` | `/api/config/status` | APIの状態：`mistral`（Mistralキーが設定済み）、`ttsAvailable`（`mistral`のエイリアス。TTSプロバイダーはMistral Voxtralのみ） |
+| `PUT` | `/api/config` | 設定を変更（モデル、音声、TTSモデル） |
+| `GET` | `/api/config/status` | APIの状態：`mistral`（Mistralキーが設定済み）、`ttsAvailable`（`mistral`のエイリアス、Mistral Voxtralが唯一のTTSプロバイダー） |
 | `POST` | `/api/config/reset` | 設定を既定値にリセット |
 | `GET` | `/api/config/voices` | Mistral TTSの音声一覧を取得（`?lang=fr`は任意） |
-| `GET` | `/api/moderation-categories` | 利用可能なモデレーションカテゴリーと年齢別の既定値 |
+| `GET` | `/api/moderation-categories` | 利用可能なモデレーションカテゴリと年齢別の既定値 |
 | `POST` | `/api/providers/mistral/validate` | ユーザーが入力したMistralキーを検証 — 常に200 `{status}`（`ok`/`invalid`/`quota`/`network`/`missing`）、環境変数へのフォールバックなし |
 
 ### プロフィール
 | メソッド | エンドポイント | 説明 |
 |---|---|---|
-| `GET` | `/api/profiles` | すべてのプロフィールの一覧を取得 |
+| `GET` | `/api/profiles` | すべてのプロフィールを一覧表示 |
 | `POST` | `/api/profiles` | プロフィールを作成 |
-| `PUT` | `/api/profiles/:id` | プロフィールを変更（15歳未満はPIN必須。15 minで誤ったPINを10回入力 → 429 `rate_limited`） |
-| `DELETE` | `/api/profiles/:id` | プロフィールを削除し、プロジェクトも連鎖削除 `{pin?}` → `{ok, deletedProjects}` |
+| `PUT` | `/api/profiles/:id` | プロフィールを変更（15歳未満ではPIN必須。15 minでPINを10回誤入力 → 429 `rate_limited`） |
+| `DELETE` | `/api/profiles/:id` | プロフィールと関連プロジェクトを連鎖削除 `{pin?}` → `{ok, deletedProjects}` |
 
 ### プロジェクト
 | メソッド | エンドポイント | 説明 |
 |---|---|---|
-| `GET` | `/api/projects` | プロジェクトの一覧を取得（`?profileId=`は任意） |
+| `GET` | `/api/projects` | プロジェクトを一覧表示（`?profileId=`は任意） |
 | `POST` | `/api/projects` | プロジェクトを作成 `{name, profileId}` |
-| `GET` | `/api/projects/:pid` | プロジェクトの詳細。`?profileId=`はプロフィールのないプロジェクトを、それを開いたプロフィールに紐づける |
+| `GET` | `/api/projects/:pid` | プロジェクトの詳細。`?profileId=`は、プロフィールのないプロジェクトを、開いたプロフィールに関連付けます |
 | `PUT` | `/api/projects/:pid` | 名前を変更 `{name}` |
 | `DELETE` | `/api/projects/:pid` | プロジェクトを削除 |
-| `GET` | `/api/projects/:pid/events` | 生成状態の遷移（`completed`/`failed`/`cancelled`）を配信するリアルタイムSSEストリーム（`event: generation`）と、接続維持用のハートビート |
-
+| `GET` | `/api/projects/:pid/events` | 生成状態の遷移（`completed`/`failed`/`cancelled`）を配信するリアルタイムSSEストリーム（`event: generation`）と接続維持用のハートビート |
 ### ソース
 | メソッド | エンドポイント | 説明 |
 |---|---|---|
-| `POST` | `/api/projects/:pid/sources/upload` | マルチパートでファイルをインポート（JPG/PNG/PDFにはOCR、TXT/MDは直接読み取り） |
+| `POST` | `/api/projects/:pid/sources/upload` | マルチパート形式でファイルをインポート（JPG/PNG/PDF は OCR、TXT/MD は直接読み取り） |
 | `POST` | `/api/projects/:pid/sources/text` | 自由入力テキスト `{text}` |
-| `POST` | `/api/projects/:pid/sources/voice` | STTによる音声入力（マルチパート音声） |
-| `POST` | `/api/projects/:pid/sources/websearch` | URLのスクレイピングまたはウェブ検索 `{query}` — ソースの配列を返す。すべてのアドレスが拒否された場合（内部ネットワーク）は422 `url_blocked`、ソースを1つも作成できなかった場合は502 `all_sources_failed` |
-| `POST` | `/api/projects/:pid/sources/moderate` | 保留中またはエラーになったモデレーションを再開 `{sourceIds?}`（1回の呼び出しにつき最大10件、待機時間 ≤ 10 s）→ `{sources: [{id, moderation}]}` |
-| `DELETE` | `/api/projects/:pid/sources/:sid` | ソース、インポートしたファイル、そのソースに依存する指示を削除 → `{ok, consigne}` |
+| `POST` | `/api/projects/:pid/sources/voice` | 音声 STT（マルチパート形式の音声） |
+| `POST` | `/api/projects/:pid/sources/websearch` | URL のスクレイピングまたはウェブ検索 `{query}` — ソースの配列を返す。すべてのアドレスが拒否された場合（内部ネットワーク）は 422 `url_blocked`、ソースを一つも作成できなかった場合は 502 `all_sources_failed` |
+| `POST` | `/api/projects/:pid/sources/moderate` | 保留中またはエラー状態のモデレーションを再開 `{sourceIds?}`（呼び出しごとに最大 10 件、待機時間 ≤ 10 s）→ `{sources: [{id, moderation}]}` |
+| `DELETE` | `/api/projects/:pid/sources/:sid` | ソース、インポートしたファイル、およびそのソースに依存する指示を削除 → `{ok, consigne}` |
 | `POST` | `/api/projects/:pid/moderate` | モデレーションを実行 `{text}` |
 | `POST` | `/api/projects/:pid/detect-consigne` | 復習の指示を検出（確認済みのソースのみ）→ `{consigne, costDelta}` |
+
 ### 生成
 | メソッド | エンドポイント | 説明 |
 |---|---|---|
 | `POST` | `/api/projects/:pid/generate/summary` | 復習シート |
-| `POST` | `/api/projects/:pid/generate/flashcards` | フラッシュカード |
-| `POST` | `/api/projects/:pid/generate/quiz` | 多肢選択クイズ（4択、正解は1つのみ） |
+| `POST` | `/api/projects/:pid/generate/flashcards` | 暗記カード |
+| `POST` | `/api/projects/:pid/generate/quiz` | 多肢選択式クイズ（4 択、正解は一つのみ） |
 | `POST` | `/api/projects/:pid/generate/fill-blank` | 穴埋め問題 |
-| `POST` | `/api/projects/:pid/generate/dictation` | ディクテーション（単語＋例文＋規則、単語ごとに1つのTTS音声。自動ルーターからも提案） |
+| `POST` | `/api/projects/:pid/generate/dictation` | 書き取り（単語 + 例文 + 規則、単語ごとに TTS 音声を 1 件生成。自動ルーターからも提案） |
 | `POST` | `/api/projects/:pid/generate/podcast` | ポッドキャスト |
 | `POST` | `/api/projects/:pid/generate/image` | イラスト |
 | `POST` | `/api/projects/:pid/generate/quiz-vocal` | 音声クイズ |
 | `POST` | `/api/projects/:pid/generate/quiz-review` | 適応型復習 `{generationId, weakQuestions}` |
-| `POST` | `/api/projects/:pid/generate/remediation-summary` | クイズで間違えた問題に絞った復習シート `{generationId, weakQuestions}` — クイズ画面の補習ボタンから `quiz-review` と並列で呼び出される |
-| `POST` | `/api/projects/:pid/generate/route` | ルーティング分析（実行する生成処理の計画）— `{plan, costDelta}`（ルーティングのみの費用）を返す |
-| `POST` | `/api/projects/:pid/generate/auto/start` | サーバー側でAutoバッチを開始 `{runId, …}`：即座に202を返し、その後バックグラウンドで分析と各ステップを実行。Mistralキーごとに最大3ステップを同時実行。ページを再読み込みしてもバッチは継続。このコースでバッチがすでに実行中の場合は409 `auto_busy` |
-| `POST` | `/api/projects/:pid/generate/auto/resume` | サーバーの再起動で中断されたAutoバッチを再開 `{runId}`：中断されたステップをこのリクエストのキーで再実行し、分析はやり直さない（応答は202） |
-| `GET` | `/api/projects/:pid/auto-runs/:runId` | Autoバッチの状態：分析、各ステップとその結果 |
-| `POST` | `/api/projects/:pid/auto-runs/:runId/cancel` | Autoバッチ全体をキャンセル（個別のステップは生成処理と同じ方法でキャンセル） |
+| `POST` | `/api/projects/:pid/generate/remediation-summary` | クイズで間違えた問題に絞った復習シート `{generationId, weakQuestions}` — クイズ画面の補習ボタンから `quiz-review` と並行して呼び出される |
+| `POST` | `/api/projects/:pid/generate/route` | ルーティング分析（起動するジェネレーターの計画）— `{plan, costDelta}`（ルーティングのみの費用）を返す |
+| `POST` | `/api/projects/:pid/generate/auto/start` | サーバー側で自動バッチを開始 `{runId, …}`：即座に 202 を返し、その後バックグラウンドで分析と各ステップを実行。Mistral キーごとに同時実行は最大 3 ステップ。ページを再読み込みしてもバッチは継続する。このコースですでにバッチが実行中の場合は 409 `auto_busy` |
+| `POST` | `/api/projects/:pid/generate/auto/resume` | サーバーの再起動で中断した自動バッチを再開 `{runId}`：分析をやり直さず、このリクエストのキーを使って中断したステップを再開する（応答は 202） |
+| `GET` | `/api/projects/:pid/auto-runs/:runId` | 自動バッチの状態：分析、各ステップ、および各ステップの結果 |
+| `POST` | `/api/projects/:pid/auto-runs/:runId/cancel` | 自動バッチ全体をキャンセル（個別のステップは生成と同じ方法でキャンセル） |
 
-すべての生成ルートは `{sourceIds?, lang?, ageGroup?, count?, useConsigne?}` を受け付ける。不明な `ageGroup`、または有効な言語コードではない `lang`（想定：`fr`、`pt-BR`…）の場合、AIを呼び出す前に400 `invalid_input` を返す。`quiz-review` と `remediation-summary` は追加で `{generationId, weakQuestions}` を必須とし、元のクイズのソースを対象とする。
+すべての生成ルートは `{sourceIds?, lang?, ageGroup?, count?, useConsigne?}` を受け付ける。不明な `ageGroup`、または有効な言語コードではない `lang`（想定値：`fr`、`pt-BR` など）の場合、AI を呼び出す前に 400 `invalid_input` を返す。`quiz-review` と `remediation-summary` は、さらに `{generationId, weakQuestions}` を必須とし、元のクイズのソースを対象とする。
 
-### 生成データのCRUD
+### 生成結果の CRUD
 | メソッド | エンドポイント | 説明 |
 |---|---|---|
 | `POST` | `/api/projects/:pid/generations/:gid/quiz-attempt` | クイズの回答を送信 `{answers}` |
 | `POST` | `/api/projects/:pid/generations/:gid/fill-blank-attempt` | 穴埋め問題の回答を送信 `{answers}` |
-| `POST` | `/api/projects/:pid/generations/:gid/dictation-attempt` | ディクテーションの回答を送信 `{answers}`（サーバー側で厳密に採点） |
-| `POST` | `/api/projects/:pid/generations/:gid/vocal-answer` | 音声回答を検証（音声＋questionIndex）。音声回答は検証前にモデレーションされる（拒否時：400 `quiz.answerBlocked`）。費用は `costDelta` で返される |
-| `POST` | `/api/projects/:pid/generations/:gid/read-aloud` | TTSによる読み上げ（シート／フラッシュカード） |
-| `POST` | `/api/projects/:pid/generations/:gid/cancel` | 実行中の生成処理をキャンセル（保留中の処理をキャンセルする唯一の方法） |
+| `POST` | `/api/projects/:pid/generations/:gid/dictation-attempt` | 書き取りの回答を送信 `{answers}`（サーバー側で厳密に採点） |
+| `POST` | `/api/projects/:pid/generations/:gid/vocal-answer` | 音声回答を確認（音声 + questionIndex）。音声回答は確認前にモデレーションされる（拒否時：400 `quiz.answerBlocked`）。費用は `costDelta` で返す |
+| `POST` | `/api/projects/:pid/generations/:gid/read-aloud` | TTS による読み上げ（シート／暗記カード） |
+| `POST` | `/api/projects/:pid/generations/:gid/cancel` | 進行中の生成をキャンセル（保留中の生成をキャンセルする唯一の方法） |
 | `PUT` | `/api/projects/:pid/generations/:gid` | 名前を変更 `{title}` |
-| `DELETE` | `/api/projects/:pid/generations/:gid` | 生成データとそのメディア（音声、画像）を削除 |
+| `DELETE` | `/api/projects/:pid/generations/:gid` | 生成結果とそのメディア（音声、画像）を削除 |
 
 ### チャット
 | メソッド | エンドポイント | 説明 |
@@ -605,35 +606,35 @@ output/                   — Données d'exécution (projets, config, fichiers a
 
 | 決定 | 理由 |
 |---|---|
-| **React/VueよりAlpine.jsを採用** | 最小限のリソース使用量で、ViteでコンパイルしたTypeScriptによる軽量なリアクティビティを実現。スピードが重要なハッカソンに最適。 |
-| **JSONファイルによる永続化** | 依存関係がなく、即座に起動。データベースの設定が不要で、起動すればすぐに使える。 |
-| **Vite + Handlebars** | 高速な開発用HMR、コードを整理するHTMLパーシャル、Tailwind JITを組み合わせ、それぞれの長所を活用。 |
-| **プロンプトの一元管理** | すべてのAIプロンプトを `prompts.ts` に集約し、反復改善、テスト、言語や年齢層に応じた調整を容易にする。 |
-| **複数の生成データに対応するシステム** | 各生成データは固有のIDを持つ独立したオブジェクトで、コースごとに複数のシートやクイズなどを作成できる。 |
-| **年齢に応じたプロンプト** | 4つの年齢層ごとに語彙、複雑さ、口調を調整し、同じ内容でも学習者に応じた教え方を実現。 |
-| **エージェントを利用する機能** | 画像生成とウェブ検索には一時的なMistralエージェントを使用し、自動クリーンアップでライフサイクルを適切に管理。 |
-| **URLのインテリジェントなスクレイピング** | 1つの入力欄でURLとキーワードの混在に対応。URLはReadability（静的ページ）でスクレイピングし、必要に応じてLightpanda（JS/SPAページ）にフォールバック。キーワードはMistralのweb_searchエージェントを起動。各結果から独立したソースを作成。 |
-| **100% MistralのTTS** | Mistral Voxtral TTS（`MISTRAL_API_KEY` 以外の追加キーは不要）— 音声合成を費用集計と、言語に応じた音声選択の仕組みに統合。 |
+| **React/Vue より Alpine.js を採用** | 使用リソースを最小限に抑え、Vite でコンパイルした TypeScript による軽量なリアクティビティを実現。開発速度が重要なハッカソンに最適。 |
+| **JSON ファイルによる永続化** | 依存関係がなく、即座に起動。データベースの設定は不要で、起動すればすぐに使える。 |
+| **Vite + Handlebars** | 開発時の高速な HMR、コードを整理するための HTML パーシャル、Tailwind JIT という双方の利点を活用。 |
+| **プロンプトの一元管理** | すべての AI プロンプトを `prompts.ts` に集約。反復改善、テスト、言語や年齢層に応じた調整が容易。 |
+| **複数の生成結果に対応するシステム** | 各生成結果は固有の ID を持つ独立したオブジェクト。コースごとに複数のシートやクイズなどを作成できる。 |
+| **年齢に応じたプロンプト** | 語彙、複雑さ、語調の異なる 4 つの年齢層を用意。同じ内容でも学習者に応じて教え方を変える。 |
+| **エージェントを利用する機能** | 画像生成とウェブ検索には一時的な Mistral エージェントを使用。自動クリーンアップによりライフサイクルを適切に管理。 |
+| **インテリジェントな URL スクレイピング** | 一つの入力欄で URL とキーワードの混在を受け付ける。URL は Readability（静的ページ）でスクレイピングし、必要に応じて Lightpanda（JS/SPA ページ）に切り替える。キーワードは Mistral の web_search エージェントを起動する。各結果から独立したソースを作成。 |
+| **100% Mistral の TTS** | Mistral Voxtral TTS（`MISTRAL_API_KEY` 以外の追加キーは不要）。音声合成を費用管理の仕組みと、言語別の音声選択に統合。 |
 
 ---
 
 ## クレジットと謝辞
 
-- **[Mistral AI](https://mistral.ai)** — AIモデル（Large、OCR、Voxtral STT、Voxtral TTS、Moderation、Small）＋Worldwide Hackathon
+- **[Mistral AI](https://mistral.ai)** — AI モデル（Large、OCR、Voxtral STT、Voxtral TTS、Moderation、Small）+ Worldwide Hackathon
 - **[Alpine.js](https://alpinejs.dev)** — 軽量なリアクティブフレームワーク
-- **[TailwindCSS](https://tailwindcss.com)** — ユーティリティ型CSSフレームワーク
+- **[TailwindCSS](https://tailwindcss.com)** — ユーティリティ型 CSS フレームワーク
 - **[Vite](https://vitejs.dev)** — フロントエンドのビルドツール
 - **[Lucide](https://lucide.dev)** — アイコンライブラリ
-- **[Marked](https://marked.js.org)** — Markdownパーサー
-- **[Readability](https://github.com/mozilla/readability)** — ウェブコンテンツの抽出（Firefox Reader Viewの技術）
-- **[Lightpanda](https://lightpanda.io)** — JS/SPAページのスクレイピング用の超軽量ヘッドレスブラウザー
+- **[Marked](https://marked.js.org)** — Markdown パーサー
+- **[Readability](https://github.com/mozilla/readability)** — ウェブコンテンツの抽出（Firefox Reader View の技術）
+- **[Lightpanda](https://lightpanda.io)** — JS/SPA ページのスクレイピング向け超軽量ヘッドレスブラウザー
 - **[Luciole](https://luciole-vision.com)** — 弱視の読者向けに設計されたフォント、© Laurent Bourcellier & Jonathan Perez、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)（プロフィールの「読みやすさ」オプション）
 
-Mistral AI Worldwide Hackathon（2026年3月）で開始し、[Claude Code](https://code.claude.com/)、[Codex](https://openai.com/codex/)、[Gemini CLI](https://geminicli.com/)を使用して全面的にAIで開発。
+Mistral AI Worldwide Hackathon（2026 年 3 月）で着手し、[Claude Code](https://code.claude.com/)、[Codex](https://openai.com/codex/)、[Gemini CLI](https://geminicli.com/) を使い、すべて AI により開発。
 
 ---
 
-## 作者
+## 著者
 
 **Julien LS** — [contact@jls42.org](mailto:contact@jls42.org)
 

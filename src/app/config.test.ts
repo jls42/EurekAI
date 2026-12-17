@@ -29,6 +29,7 @@ vi.mock('./ai-fetch', () => ({
 
 import { createConfig } from './config';
 import { setKey, clearKey, loadActiveKey, isStorageEncryptable, purgeKeyring } from './api-key';
+import { CHAT_PREVIEW_MODELS, DEFAULT_CHAT_MODEL } from '@helpers/chat-models';
 import { DEFAULT_OCR_MODEL, OCR_MODELS, OCR_MODEL_LABELS } from '@helpers/ocr-models';
 import { DEFAULT_STT_MODEL, STT_MODELS, STT_MODEL_LABELS } from '@helpers/stt-models';
 import { DEFAULT_TTS_MODEL, TTS_MODELS, TTS_MODEL_LABELS } from '@helpers/tts-models';
@@ -755,6 +756,14 @@ describe('modelOptionLabel', () => {
     ['voxtral-mini-tts-3-0', 'Voxtral TTS 3 — $13 settings.perMChars · settings.preview'],
     ['mistral-ocr-4-1', 'OCR 4 — $4 settings.perKPages'],
     ['mistral-ocr-2512', 'OCR 3 — $2 settings.perKPages'],
+    [
+      'mistral-5-0-flash',
+      'mistral-5-0-flash — $0.21 / $0.60 settings.perMTokens · settings.preview',
+    ],
+    [
+      'mistral-5-0-nano',
+      'mistral-5-0-nano — $0.105 / $0.30 settings.perMTokens · settings.preview',
+    ],
   ])('%s : nom produit, tarif et préversion signalée', (modelId, label) => {
     expect(config.modelOptionLabel.call(makeContext(), modelId)).toBe(label);
   });
@@ -841,6 +850,23 @@ describe('dialog-settings.html : sélecteurs de modèles alignés sur leurs sour
     ['cfg-stt-model', 'configDraft._sttModel', STT_MODELS, DEFAULT_STT_MODEL, STT_MODEL_LABELS],
     ['cfg-tts-model', 'configDraft.ttsModel', TTS_MODELS, DEFAULT_TTS_MODEL, TTS_MODEL_LABELS],
   ];
+
+  // Génération : Large 3 recommandé, les deux alias courants, puis les préversions. Pas de liste
+  // unique côté source (le serveur accepte tout id) : l'ordre attendu est écrit ici.
+  it('#cfg-main-model : Large 3 recommandé, Medium, Small, puis les préversions', () => {
+    const options = optionsOf(selectBlock('cfg-main-model'));
+    expect(options.map((o) => o.value)).toEqual([
+      DEFAULT_CHAT_MODEL,
+      'mistral-medium-latest',
+      'mistral-small-latest',
+      ...CHAT_PREVIEW_MODELS,
+    ]);
+    for (const { value, xText, fallback } of options) {
+      expect(xText.startsWith(`modelOptionLabel('${value}')`), value).toBe(true);
+      expect(xText.includes("t('settings.recommended')"), value).toBe(value === DEFAULT_CHAT_MODEL);
+      expect(fallback, value).toBe(value);
+    }
+  });
 
   it.each(SELECTORS)('#%s (%s) : une option par modèle, dans l’ordre', (id, xModel, models) => {
     const block = selectBlock(id);

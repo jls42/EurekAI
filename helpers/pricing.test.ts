@@ -38,6 +38,20 @@ describe('resolvePricing', () => {
     });
   });
 
+  // Tarifs de l'annonce du 2026-12-17 ; la réponse de l'API renvoie l'id épinglé dans `model`.
+  it('resolves Mistral 5 Flash and Nano to their own pricing', () => {
+    expect(resolvePricing('mistral-5-0-flash')).toEqual({
+      inputPerMillion: 0.21,
+      outputPerMillion: 0.6,
+      unit: 'tokens',
+    });
+    expect(resolvePricing('mistral-5-0-nano')).toEqual({
+      inputPerMillion: 0.105,
+      outputPerMillion: 0.3,
+      unit: 'tokens',
+    });
+  });
+
   it('resolves voxtral-mini-tts-2603 to TTS pricing (longer prefix wins)', () => {
     const p = resolvePricing('voxtral-mini-tts-2603');
     expect(p).toEqual(MODEL_PRICING['voxtral-mini-tts']);
