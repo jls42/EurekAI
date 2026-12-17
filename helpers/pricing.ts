@@ -54,11 +54,11 @@ export const usdPerMinute = (pricing: ModelPricing): number =>
 /** Model pricing keyed by prefix — `mistral-large-2512` matches `mistral-large`. */
 export const MODEL_PRICING: Record<string, ModelPricing> = {
   'mistral-large': { inputPerMillion: 0.5, outputPerMillion: 1.5, unit: 'tokens' },
-  // Large 4 (mistral-large-4-0, option des Réglages) : plus long que 'mistral-large' → gagne le
-  // greedy-prefix. Tarif PUBLIC de sa fiche (vérifié le 2026-10-08) : lancé le 2026-10-06 à -50 %
-  // « pendant 2 semaines » (changelog, sans date de fin), promo NON reportée → le coût affiché est
-  // surestimé jusqu'à sa fin. Entrée en cache (0,14 $/M) comptée au tarif d'entrée, comme partout.
-  'mistral-large-4': { inputPerMillion: 1.36, outputPerMillion: 4.18, unit: 'tokens' },
+  // Large 4 (mistral-large-4-0, candidat à la succession de Large 3) : plus long que 'mistral-large'
+  // → gagne le greedy-prefix. Tarif de sa fiche et de docs.mistral.ai/inference/pricing, vérifié le
+  // 2026-12-17 (1,36 / 4,18 $ à son lancement, baissé depuis sans annonce au changelog). Entrée en
+  // cache (0,07 $/M) comptée au tarif d'entrée, comme partout.
+  'mistral-large-4': { inputPerMillion: 0.7, outputPerMillion: 2.1, unit: 'tokens' },
   'mistral-medium': { inputPerMillion: 1.5, outputPerMillion: 7.5, unit: 'tokens' },
   'mistral-small': { inputPerMillion: 0.15, outputPerMillion: 0.6, unit: 'tokens' },
   // Mistral 5 (2026-12-17, Public Preview, options des Réglages) : tarifs de l'annonce et de
@@ -95,7 +95,7 @@ export const MODEL_PRICING: Record<string, ModelPricing> = {
 /**
  * Fiches Mistral rendues par `scripts/update-pricing.ts`. Forme CANONIQUE `/models/<slug>` : les
  * liens `/models/model-cards/…` répondent 308 vers elle. `mistral-ocr-4` pointe la fiche du modèle
- * réellement envoyé (OCR 4.0, défaut épinglé).
+ * réellement envoyé (OCR 4.1, défaut épinglé) : celle d'OCR 4.0, retiré, n'affiche plus de prix.
  */
 export const PRICING_SOURCES: Record<string, string> = {
   'mistral-large': 'https://docs.mistral.ai/models/mistral-large-3-25-12',
@@ -109,7 +109,7 @@ export const PRICING_SOURCES: Record<string, string> = {
   'voxtral-small-transcribe-3': 'https://docs.mistral.ai/models/voxtral-small-transcribe-3-0',
   'voxtral-mini-tts': 'https://docs.mistral.ai/models/voxtral-tts-26-03',
   'voxtral-mini': 'https://docs.mistral.ai/models/voxtral-mini-transcribe-26-02',
-  'mistral-ocr-4': 'https://docs.mistral.ai/models/ocr-4-0',
+  'mistral-ocr-4': 'https://docs.mistral.ai/models/ocr-4-1',
   'mistral-ocr': 'https://docs.mistral.ai/models/ocr-3-25-12',
   'mistral-moderation': 'https://docs.mistral.ai/models/mistral-moderation-26-03',
 };
