@@ -31,7 +31,11 @@
  */
 import { pathToFileURL } from 'node:url';
 import { lightpanda } from '@lightpanda/browser';
-import { DEFAULT_CHAT_MODEL, MISTRAL_LARGE_4 } from '../helpers/chat-models.js';
+import {
+  CHAT_PREVIEW_MODELS,
+  DEFAULT_CHAT_MODEL,
+  MISTRAL_LARGE_4,
+} from '../helpers/chat-models.js';
 import { MODERATION_MODEL } from '../helpers/moderation-model.js';
 import { DEFAULT_OCR_MODEL, OCR_MODELS } from '../helpers/ocr-models.js';
 import { DEFAULT_STT_MODEL, STT_MODELS } from '../helpers/stt-models.js';
@@ -49,6 +53,7 @@ export const WATCHED_MODELS: readonly string[] = [
   ...WATCHED_ALIASES,
   DEFAULT_CHAT_MODEL,
   MISTRAL_LARGE_4,
+  ...CHAT_PREVIEW_MODELS,
   ...OCR_MODELS,
   MODERATION_MODEL,
   ...STT_MODELS,

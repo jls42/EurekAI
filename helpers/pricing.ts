@@ -61,6 +61,11 @@ export const MODEL_PRICING: Record<string, ModelPricing> = {
   'mistral-large-4': { inputPerMillion: 1.36, outputPerMillion: 4.18, unit: 'tokens' },
   'mistral-medium': { inputPerMillion: 1.5, outputPerMillion: 7.5, unit: 'tokens' },
   'mistral-small': { inputPerMillion: 0.15, outputPerMillion: 0.6, unit: 'tokens' },
+  // Mistral 5 (2026-12-17, Public Preview, options des Réglages) : tarifs de l'annonce et de
+  // docs.mistral.ai/inference/pricing. Clés = ids épinglés, que la réponse renvoie aussi dans `model`.
+  // Réflexion facturée en sortie ; entrée en cache (0,025 et 0,0125 $/M) comptée au tarif d'entrée.
+  'mistral-5-0-flash': { inputPerMillion: 0.21, outputPerMillion: 0.6, unit: 'tokens' },
+  'mistral-5-0-nano': { inputPerMillion: 0.105, outputPerMillion: 0.3, unit: 'tokens' },
   // Voxtral 3 (2026-10-20, Public Preview, options des Réglages ; fiches vérifiées le 2026-10-21) :
   // clés plus longues que 'voxtral-mini-tts' / 'voxtral-mini' → gagnent le greedy-prefix pour l'id
   // épinglé `-3-0` comme pour son alias `-3`. Sans elles, TTS 3 était compté 16 $ au lieu de 13 $
@@ -97,6 +102,8 @@ export const PRICING_SOURCES: Record<string, string> = {
   'mistral-large-4': 'https://docs.mistral.ai/models/mistral-large-4-0',
   'mistral-medium': 'https://docs.mistral.ai/models/mistral-medium-3-5-26-04',
   'mistral-small': 'https://docs.mistral.ai/models/mistral-small-4-0-26-03',
+  'mistral-5-0-flash': 'https://docs.mistral.ai/models/mistral-5-flash',
+  'mistral-5-0-nano': 'https://docs.mistral.ai/models/mistral-5-nano',
   'voxtral-mini-tts-3': 'https://docs.mistral.ai/models/voxtral-mini-tts-3-0',
   'voxtral-mini-transcribe-3': 'https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0',
   'voxtral-small-transcribe-3': 'https://docs.mistral.ai/models/voxtral-small-transcribe-3-0',

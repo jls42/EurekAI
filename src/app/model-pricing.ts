@@ -4,17 +4,24 @@ import { resolvePricing, usdPerMinute } from '@helpers/pricing';
 /** Fonction de traduction minimale (clé → texte). Compatible avec le `t` d'AppContext. */
 type TranslateFn = (key: string) => string;
 
+// Prix au million de tokens : 2 décimales, 3 quand le tarif en a besoin (Mistral 5 Nano, 0,105 $ :
+// `toFixed(2)` affichait 0.10).
+const TOKEN_PRICE = new Intl.NumberFormat('en-US', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 3,
+});
+
 /**
  * Libellé tarifaire lisible pour un modèle, dérivé de `MODEL_PRICING` (source de vérité unique).
  * Seul le suffixe d'unité est traduit ; les montants viennent du pricing → zéro duplication de
- * prix dans l'i18n. `toFixed(2)` sur les tokens aligne l'affichage ($0.50 / $1.50).
+ * prix dans l'i18n.
  */
 export function modelPriceLabel(modelId: string, t: TranslateFn): string {
   const pricing = resolvePricing(modelId);
   if (!pricing) return t('settings.priceUnknown');
   switch (pricing.unit) {
     case 'tokens':
-      return `$${pricing.inputPerMillion.toFixed(2)} / $${pricing.outputPerMillion.toFixed(2)} ${t('settings.perMTokens')}`;
+      return `$${TOKEN_PRICE.format(pricing.inputPerMillion)} / $${TOKEN_PRICE.format(pricing.outputPerMillion)} ${t('settings.perMTokens')}`;
     case 'pages':
       return `$${pricing.inputPerMillion / 1000} ${t('settings.perKPages')}`;
     case 'characters':
