@@ -42,7 +42,7 @@
 
 **EurekAI** est né pendant le [Mistral AI Worldwide Hackathon](https://luma.com/mistralhack-online) ([site officiel](https://worldwide-hackathon.mistral.ai/)) (mars 2026). Il me fallait un sujet — et l'idée est venue de quelque chose de très concret : je prépare régulièrement les contrôles avec ma fille, et je me suis dit qu'il devait être possible de rendre ça plus ludique et interactif grâce à l'IA.
 
-L'objectif : prendre **n'importe quelle entrée** — une photo de la leçon, un texte copié-collé, un enregistrement vocal, une recherche web — et la transformer en **fiches de révision, flashcards, quiz, podcasts, textes à trous, illustrations, et plus encore**. Le tout propulsé par les modèles de Mistral AI, entreprise française, ce qui fait d'EurekAI une solution naturellement adaptée aux élèves francophones.
+L'objectif : prendre **n'importe quelle entrée** — une photo de la leçon, un texte copié-collé, un enregistrement vocal, une recherche web — et la transformer en **fiches de révision, flashcards, quiz, podcasts, textes à trous, illustrations, et plus encore**. Le tout propulsé par les modèles de Mistral AI, entreprise française, ce qui fait d'EurekAI une solution naturellement adaptée aux élèves scolarisés en français.
 
 Le [prototype initial](https://github.com/jls42/worldwide-hackathon.mistral.ai) a été conçu en 48h pendant le hackathon comme preuve de concept bâtie sur les services Mistral — déjà fonctionnel, mais limité. Depuis, EurekAI est devenu un vrai projet : textes à trous, navigation dans les exercices, scraping web, modération parentale configurable, revue de code approfondie, et bien plus. L'intégralité du code est générée par IA — principalement [Claude Code](https://code.claude.com/), avec quelques contributions via [Codex](https://openai.com/codex/) et [Gemini CLI](https://geminicli.com/).
 
@@ -250,6 +250,7 @@ Chaque appel Mistral facturable (chat, OCR, STT, TTS, agents), détection de con
 | Modèle | Utilisation | Pourquoi |
 |---|---|---|
 | `mistral-large-2512` (Large 3, défaut épinglé) | Fiche, Flashcards, Podcast, Quiz, Textes à trous, Chat, Vérification quiz vocal, Agent Image, Agent Web Search, Détection consigne | Meilleur multilingual + suivi d'instructions ; épinglé car l'alias `mistral-large-latest` sert Large 4 depuis novembre 2026, trop lent pour nos générations (retrait de Large 3 annoncé pour le 30/04/2027) |
+| `mistral-5-0-flash` / `mistral-5-0-nano` (Mistral 5 Flash et Nano, option, préversion) | Toutes les générations et le chat, au choix dans Réglages | Moins chers ($0.21 / $0.60 et $0.105 / $0.30 par M tokens) ; réflexion toujours active, facturée en sortie ; préversion Mistral, sans possibilité de refuser la collecte de données |
 | `mistral-ocr-4-1` (OCR 4.1, défaut) | OCR de documents | Texte imprimé, tableaux, écriture manuscrite ($4 / 1000 pages) |
 | `mistral-ocr-2512` (OCR 3, option) | OCR de documents | Sélectionnable dans Réglages, moins cher ($2 / 1000 pages), lit mieux l'écriture manuscrite |
 | `voxtral-mini-2602` (Voxtral Mini Transcribe 2, défaut) | Reconnaissance vocale (STT) | Entrée vocale et réponses orales du quiz vocal ($0.003 / min) |
