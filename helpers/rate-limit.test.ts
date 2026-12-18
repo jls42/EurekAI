@@ -5,7 +5,7 @@
    @typescript-eslint/no-unsafe-argument
    --
    Codacy lance ESLint sans les types Vitest/Express (imports dynamiques de routeurs); lint:ci local reste type-aware. */
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import express, { type Express } from 'express';
 import { mkdtempSync, rmSync } from 'node:fs';
 import type { Server } from 'node:http';
@@ -40,6 +40,15 @@ const start = async (app: Express): Promise<string> => {
   });
   return running.base;
 };
+
+// Premier chargement des routes et du SDK Mistral (≈ 1,8 s machine libre, plus de 5 s machine
+// chargée : le premier test qui les importait dépassait son délai). Fait ici une fois, avec son propre
+// délai ; les réimports de chaque test prennent ensuite moins de 0,1 s.
+const WARM_UP_TIMEOUT_MS = 60_000;
+beforeAll(async () => {
+  await import('../routes/generations.js');
+  await import('../routes/chat.js');
+}, WARM_UP_TIMEOUT_MS);
 
 beforeEach(() => {
   vi.resetModules();
