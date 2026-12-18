@@ -4,10 +4,9 @@
  * (PAS de table de dates manuelle qui dérive — leçon OCR 3) :
  *   1. API `/v1/models` : chaque nom y est sa PROPRE entrée, qui porte ses frères dans `aliases` →
  *      groupe (alias ↔ versions) résolu indépendamment de l'ordre + champ `deprecation`.
- *   2. Page overview (https://docs.mistral.ai/models/overview, rendue en markdown via Lightpanda — la
- *      table figure aussi dans le HTML SSR, le markdown est simplement plus facile à parser) :
- *      la table « Legacy/Deprecated » expose les dates de RETRAIT + le modèle de remplacement, que
- *      l'API n'expose pas (et corrige les `deprecation: null` incomplets côté API).
+ *   2. Page des modèles (https://docs.mistral.ai/models, table présente dans le HTML servi) :
+ *      la table « Deprecated & retired models » (Legacy) expose les dates de RETRAIT + le modèle de
+ *      remplacement, que l'API n'expose pas (et corrige les `deprecation: null` incomplets côté API).
  *
  * Alertes (à traiter) sur `WATCHED_MODELS` (alias `-latest` de chat résolus par l'app + versions
  * épinglées importées des sources uniques : chat, OCR, modération, STT, TTS) :
@@ -23,14 +22,14 @@
  * arrivé sans qu'aucun alias surveillé ne bouge).
  *
  * Informatif et **NON BLOQUANT** : `exit 0` toujours, skip sans `MISTRAL_API_KEY`, tolérant au shape de
- * l'API, dégrade gracieusement au diagnostic API-seul si l'overview/Lightpanda échoue ou rend une
+ * l'API, dégrade gracieusement au diagnostic API-seul si la page échoue ou contient une
  * table Legacy vide ou partielle (legacyTableProblem). Appelé par
  * `scripts/check-deps.sh` (clé exportée, `timeout`, `|| true`). Usage direct :
  * `(set -a; . ./.env; set +a; npx tsx scripts/check-models.ts)` ou
  * `npx tsx --env-file=.env scripts/check-models.ts`.
  */
 import { pathToFileURL } from 'node:url';
-import { lightpanda } from '@lightpanda/browser';
+import { parseHTML } from 'linkedom';
 import {
   CHAT_PREVIEW_MODELS,
   DEFAULT_CHAT_MODEL,
@@ -60,7 +59,9 @@ export const WATCHED_MODELS: readonly string[] = [
   ...TTS_MODELS,
 ];
 
-const OVERVIEW_URL = 'https://docs.mistral.ai/models/overview';
+// Forme canonique : `/models/overview` y redirige depuis la refonte de la page (constatée le 2026-12-17).
+const OVERVIEW_URL = 'https://docs.mistral.ai/models';
+const OVERVIEW_TIMEOUT_MS = 30_000;
 
 interface ModelEntry {
   id: string;
@@ -150,59 +151,66 @@ export const FAMILY_WATCHES: readonly FamilyWatch[] = [
 // appel (`= new Map()`) → elle échapperait au plafond CCN 8 (cf. check-complexity.sh).
 const NO_LEGACY: ReadonlyMap<string, LegacyEntry> = new Map();
 
-// Cellule markdown type `[OCR 4 ↗](https://…)` → texte du lien `OCR 4` ; sans lien → cellule brute.
-// indexOf plutôt qu'une regex `\[([^\]]+)\]` (flaggée sonarjs/slow-regex, faux positif backtracking linéaire).
-const linkText = (cell: string): string => {
-  const open = cell.indexOf('[');
-  const close = cell.indexOf(']', open + 1);
-  const inner = open >= 0 && close > open ? cell.slice(open + 1, close) : cell;
-  return inner.replace(/↗/g, '').trim();
+const isModelId = (id: string): boolean => id.includes('-') && /^[a-z][a-z0-9.-]*$/i.test(id);
+const textOf = (el: Element | undefined): string => (el ? el.textContent.trim() : '');
+// Cellule sans valeur : vide ou `-` (ni date, ni « remplacer par - »).
+const valueOf = (el: Element | undefined): string | undefined => {
+  const text = textOf(el);
+  return /[a-z0-9]/i.test(text) ? text : undefined;
 };
 
-// L'API id de la table est `mistral\-ocr\-2505` (tirets échappés markdown) → dé-échapper en `mistral-ocr-2505`.
-const deEscapeApiId = (cell: string): string => linkText(cell).replace(/\\/g, '').trim();
+// Ids de VERSION d'une cellule « API » : un id par balise `data-code-inline` (le texte de la cellule
+// les colle : `voxtral-mini-2602voxtral-mini-latest`). Les alias `-latest` sont écartés : la table
+// garde ceux d'un modèle retiré alors que Mistral les a réaffectés (`magistral-small-latest`, ligne
+// « Magistral Small 1.2 », sert Small 4) → Small 4 passerait pour retiré.
+const versionIds = (cell: Element | undefined): string[] => {
+  const tags = cell ? [...cell.querySelectorAll('[data-code-inline]')] : [];
+  return tags.map(textOf).filter((id) => isModelId(id) && !id.endsWith('-latest'));
+};
 
-// Deux dates COLLÉES dans la cellule « DeprecationRetirement » (ex. `2/27/20265/31/2026`) → [dep, ret].
-const DATE_RE = /\d{1,2}\/\d{1,2}\/\d{4}/g;
-const isModelId = (id: string): boolean => id.includes('-') && /^[a-z][a-z0-9.-]*$/i.test(id);
-// `.at(i)` plutôt que `cells[i]` : évite le faux positif security/detect-object-injection (lecture à index variable).
-const cell = (cells: string[], i: number): string => cells.at(i) ?? '';
-// Une alternative valide a du texte (rejette les cellules vides ou `-` → pas de « remplacer par - »).
-const cleanAlt = (alt: string): string | undefined => (/[a-z]/i.test(alt) ? alt : undefined);
+// Colonnes lues par leur EN-TÊTE, jamais par leur rang : la refonte de décembre 2026 a scindé
+// « DeprecationRetirement » en deux colonnes.
+const LEGACY_COLUMNS = ['API', 'Deprecation', 'Retirement', 'Alternative'];
 
-// Une ligne de la table Legacy → entrée, ou null (header, séparateur, ligne hors modèle). Helpers extraits
-// (`cell`/`cleanAlt`/`linkText`) pour garder le CCN sous le seuil Lizard malgré les cellules optionnelles.
-const parseLegacyRow = (line: string): LegacyEntry | null => {
-  if (!line.trim().startsWith('|')) return null;
-  const cells = line.split('|').map((c) => c.trim());
-  const apiId = deEscapeApiId(cell(cells, 3));
-  if (!isModelId(apiId)) return null;
-  const dates = cell(cells, 4).match(DATE_RE) ?? [];
-  return {
+const columnsOf = (table: Element): number[] => {
+  const headers = [...table.querySelectorAll('th')].map(textOf);
+  return LEGACY_COLUMNS.map((name) => headers.indexOf(name));
+};
+
+// Une ligne de la table → une entrée par id de version (aucune pour l'en-tête ou une ligne sans id).
+const parseLegacyRow = (row: Element, columns: readonly number[]): LegacyEntry[] => {
+  const cells = [...row.querySelectorAll('td')];
+  const [api, deprecation, retirement, alternative] = columns.map((i) => cells.at(i));
+  return versionIds(api).map((apiId) => ({
     apiId,
-    deprecation: dates[0],
-    retirement: dates[1],
-    alternative: cleanAlt(linkText(cell(cells, 5))),
-  };
+    deprecation: valueOf(deprecation),
+    retirement: valueOf(retirement),
+    alternative: valueOf(alternative),
+  }));
 };
 
 /**
- * Parse la table « Legacy/Deprecated » de l'overview (markdown rendu) en `Map<apiId, {dep, ret, alt}>`.
- * Fonction PURE (testable) : ignore header/séparateur et toute ligne dont la 3e cellule n'est pas un id
- * de modèle. Renvoie une Map vide si aucune table n'est présente (page sans Legacy / rendu vide).
+ * Parse la table « Deprecated & retired models » du HTML de la page en `Map<apiId, {dep, ret, alt}>`.
+ * Fonction PURE (testable) : seule la table qui porte les quatre en-têtes attendus est lue. Renvoie
+ * une Map vide si elle est introuvable (page déplacée, colonne renommée).
  */
-export function parseLegacyTable(markdown: string): Map<string, LegacyEntry> {
+export function parseLegacyTable(html: string): Map<string, LegacyEntry> {
+  const { document } = parseHTML(html);
   const out = new Map<string, LegacyEntry>();
-  for (const line of markdown.split('\n')) {
-    const entry = parseLegacyRow(line);
-    if (entry) out.set(entry.apiId, entry);
+  for (const table of document.querySelectorAll('table')) {
+    const columns = columnsOf(table);
+    if (columns.includes(-1)) continue;
+    const entries = [...table.querySelectorAll('tr')].flatMap((row) =>
+      parseLegacyRow(row, columns),
+    );
+    for (const entry of entries) out.set(entry.apiId, entry);
   }
   return out;
 }
 
 // Complétude de la table Legacy, relevée sur la table réelle (2026-09-25 : 40 modèles). Seuil bas
 // (la table ne fait que grandir) + sentinelles retirées depuis longtemps, loin du début de la table :
-// un rendu TRONQUÉ par Lightpanda ne passe plus pour complet.
+// une page TRONQUÉE ne passe pas pour complète.
 const LEGACY_MIN_ROWS = 20;
 const LEGACY_SENTINELS: readonly string[] = ['mistral-ocr-2505', 'mistral-moderation-2411'];
 
@@ -556,23 +564,20 @@ export async function fetchModels(key: string): Promise<ModelEntry[]> {
   return data.data ?? [];
 }
 
-// I/O Lightpanda (non testée : navigateur headless, ~0,5-2 s mesuré le 2026-09-26). Rend l'overview
-// en markdown et parse la table. Table vide = rendu ou format inattendu (page déplacée, colonnes
-// renommées), table partielle = rendu tronqué (legacyTableProblem) : on le signale via le catch de
+// Lit la page et parse la table. Table vide = format inattendu (page déplacée, colonnes renommées),
+// table partielle = page tronquée (legacyTableProblem) : on le signale via le catch de
 // loadLegacyTable plutôt que de conclure « rien de retiré » — sinon le diagnostic API seul passerait
 // pour un contrôle complet.
-/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-argument -- Codacy ESLint ne résout pas les types @lightpanda/browser (faux positifs) ; couvert par lint:ci local type-aware */
 const fetchLegacyTable = async (): Promise<Map<string, LegacyEntry>> => {
-  const r = await lightpanda.fetch(OVERVIEW_URL, { dump: true, dumpOptions: { type: 'markdown' } });
-  const md = typeof r === 'string' ? r : r.toString('utf-8');
-  const table = parseLegacyTable(md);
+  const res = await fetch(OVERVIEW_URL, { signal: AbortSignal.timeout(OVERVIEW_TIMEOUT_MS) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const table = parseLegacyTable(await res.text());
   const problem = legacyTableProblem(table);
   if (problem) throw new Error(problem);
   return table;
 };
-/* eslint-enable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-argument */
 
-// Dégradation gracieuse : un échec overview (réseau/Lightpanda, table vide ou partielle) ne casse pas
+// Dégradation gracieuse : un échec overview (réseau, table vide ou partielle) ne casse pas
 // le diagnostic API-seul. null = table Legacy non lue ou incomplète : le « OK » final ne doit alors
 // pas affirmer « aucun retiré ».
 const loadLegacyTable = async (): Promise<Map<string, LegacyEntry> | null> => {

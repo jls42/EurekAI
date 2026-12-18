@@ -11,7 +11,7 @@ describe('modelPriceLabel', () => {
   });
 
   it('formats token pricing for Large 4 (its own price, not Large 3)', () => {
-    expect(modelPriceLabel('mistral-large-4-0', t)).toBe('$1.36 / $4.18 settings.perMTokens');
+    expect(modelPriceLabel('mistral-large-4-0', t)).toBe('$0.70 / $2.10 settings.perMTokens');
   });
 
   it('formats token pricing for medium', () => {

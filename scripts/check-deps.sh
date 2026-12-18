@@ -76,9 +76,9 @@ fi
 if [ -n "${MISTRAL_API_KEY:-}" ]; then export MISTRAL_API_KEY; fi
 
 # Borne la commande passée à 120 s : timeout (coreutils), sinon gtimeout (coreutils Homebrew sur
-# macOS), sinon exécution directe. Réservé à check-models : Lightpanda y rend l'overview via
-# execSync (boucle Node bloquée, aucun timer interne ne peut l'interrompre ; run mesuré 1 à 2 s).
-# timeout tue tout le groupe de processus (npx → tsx → node → navigateur) ; -k 10 = SIGKILL si
+# macOS), sinon exécution directe. Réservé à check-models (deux requêtes HTTP ; celle de l'API n'a pas
+# de délai propre).
+# timeout tue tout le groupe de processus (npx → tsx → node) ; -k 10 = SIGKILL si
 # SIGTERM est ignoré. 124/137 = délai dépassé : le dire, sinon la section resterait muette.
 # Ctrl-C : timeout se place dans son propre groupe, qu'un Ctrl-C du terminal n'atteint plus. On le
 # lance donc en arrière-plan et on relaie un TERM à son groupe (un job d'arrière-plan de script

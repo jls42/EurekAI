@@ -1,13 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-return -- Codacy lance ESLint sans resolution des types vitest (faux positifs) ; couvert par lint:ci local type-aware */
-import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
-
-// Mock Lightpanda : `main()` rend l'overview via le navigateur headless (réseau réel). Le neutraliser
-// garde les tests rapides et hors réseau ; les tests de `main` lui font rendre LEGACY_MD (overview
-// saine), certains simulent une panne ou une page sans table (dégradation gracieuse).
-const { lightpandaFetch } = vi.hoisted(() => ({
-  lightpandaFetch: vi.fn(() => Promise.resolve('')),
-}));
-vi.mock('@lightpanda/browser', () => ({ lightpanda: { fetch: lightpandaFetch } }));
+import { describe, it, expect, vi, afterEach } from 'vitest';
 
 import {
   CHAT_PREVIEW_MODELS,
@@ -34,76 +26,305 @@ import {
   WATCHED_MODELS,
 } from './check-models.js';
 
-const LEGACY_MD = [
-  '| Model | Version | API | DeprecationRetirement | Alternative |',
-  '| --- | --- | --- | --- | --- |',
-  '| [OCR 2 ↗](https://x) | 25.05 | mistral\\-ocr\\-2505 | 2/27/20265/31/2026 | [OCR 4](https://y) |',
-  '| [Mod ↗](https://x) | 24.11 | mistral\\-moderation\\-2411 | 1/15/20266/30/2026 | [Moderation 2](https://y) |',
-].join('\n');
+// Ligne de la table « Deprecated & retired models » : nom, ids d'API séparés par une espace,
+// dépréciation, retrait, remplaçant.
+type LegacyRow = readonly [string, string, string, string, string];
 
-// Table « Deprecated & retired models » RÉELLE de l'overview (rendu Lightpanda du 2026-09-25, 49
-// lignes dont un séparateur répété et 3 lignes sans id d'API ; URLs des liens abrégées en `u`) :
-// 40 modèles, sentinelles de complétude comprises (mistral-ocr-2505, mistral-moderation-2411).
-const REAL_LEGACY_MD = [
-  '| Model | Version | API | DeprecationRetirement | Alternative |',
-  '|---|---|---|---|---|',
-  '',
-  '| [Leanstral ↗](u) | `26.03` | labs\\-leanstral\\-2603 | 5/22/20266/30/2026 | [Leanstral 1.5](u) |',
-  '|---|---|---|---|---|',
-  '| [Mistral Medium 3.1 ↗](u) | `25.08` | mistral\\-medium\\-2508 | 5/22/20268/31/2026 | [Mistral Medium 3.5](u) |',
-  '| [Mistral Small 3.2 ↗](u) | `25.06` | mistral\\-small\\-2506 | 4/30/20267/31/2026 | [Mistral Small 4](u) |',
-  '| [Voxtral Mini Transcribe ↗](u) | `25.07` | voxtral\\-mini\\-2507 | 2/27/20265/31/2026 | [Voxtral Mini Transcribe 2](u) |',
-  '| [Devstral 2 ↗](u) | `25.12` | devstral\\-2512 | 5/22/20267/31/2026 | [Mistral Medium 3.5](u) |',
-  '| [Magistral Medium 1.1 ↗](u) | `25.07` | magistral\\-medium\\-2507 | 10/31/202511/30/2025 | [Mistral Medium 3.5](u) |',
-  '| [Mistral Small Creative ↗](u) | `25.12` | labs\\-mistral\\-small\\-creative | 3/31/20264/30/2026 | [Ministral 3 8B](u) |',
-  '| [Devstral Small 2 ↗](u) | `25.12` | labs\\-devstral\\-small\\-2512 | 2/27/20263/31/2026 | [Mistral Medium 3.5](u) |',
-  '| [Magistral Medium 1.2 ↗](u) | `25.09` | magistral\\-medium\\-2509 | 5/22/20267/31/2026 | [Mistral Medium 3.5](u) |',
-  '| [Magistral Small 1.2 ↗](u) | `25.09` | magistral\\-small\\-2509 | 4/30/20267/31/2026 | [Mistral Small 4](u) |',
-  '| [Magistral Small 1.1 ↗](u) | `25.07` | magistral\\-small\\-2507 | 10/31/202511/30/2025 | [Mistral Small 4](u) |',
-  '| [Voxtral Mini ↗](u) | `25.07` | voxtral\\-mini\\-2507 | 2/27/20265/31/2026 | [Voxtral Mini Transcribe 2](u) |',
-  '| [Devstral Medium 1.0 ↗](u) | `25.07` | devstral\\-medium\\-2507 | 2/27/20265/31/2026 | [Mistral Medium 3.5](u) |',
-  '| [Devstral Small 1.1 ↗](u) | `25.07` | devstral\\-small\\-2507 | 2/27/20265/31/2026 | [Mistral Small 4](u) |',
-  '| [Magistral Medium 1.0 ↗](u) | `25.06` | magistral\\-medium\\-2506 | 10/31/202511/30/2025 | [Mistral Medium 3.5](u) |',
-  '| [Magistral Small 1.0 ↗](u) | `25.06` | magistral\\-small\\-2506 | 10/31/202511/30/2025 | [Mistral Small 4](u) |',
-  '| [OCR 2 ↗](u) | `25.05` | mistral\\-ocr\\-2505 | 2/27/20265/31/2026 | [OCR 4.1](u) |',
-  '| [Devstral Small 1.0 ↗](u) | `25.05` | devstral\\-small\\-2505 | 10/31/202511/30/2025 | [Mistral Medium 3.5](u) |',
-  '| [Mistral Medium 3 ↗](u) | `25.05` | mistral\\-medium\\-2505 | 5/22/20268/31/2026 | [Mistral Medium 3.5](u) |',
-  '| [Mistral Small 3.1 ↗](u) | `25.03` | mistral\\-small\\-2503 | 11/6/202511/30/2025 | [Mistral Small 4](u) |',
-  '| [OCR ↗](u) | `25.03` | mistral\\-ocr\\-2503 | 12/2/202512/31/2025 | [OCR 4.1](u) |',
-  '| [Mistral Saba ↗](u) | `25.02` | mistral\\-saba\\-2502 | 6/10/20259/30/2025 | [Mistral Small 4](u) |',
-  '| [Mistral Small 3.0 ↗](u) | `25.01` | mistral\\-small\\-2501 | 11/6/202511/30/2025 | [Mistral Small 4](u) |',
-  '| [Codestral ↗](u) | `25.01` | codestral\\-2501 | 11/6/202511/30/2025 | [Codestral](u) |',
-  '| [Mistral Large 2.1 ↗](u) | `24.11` | mistral\\-large\\-2411 | 2/27/20265/31/2026 | [Mistral Medium 3.5](u) |',
-  '| [Pixtral Large ↗](u) | `24.11` | pixtral\\-large\\-2411 | 2/27/20265/31/2026 | [Mistral Medium 3.5](u) |',
-  '| [Mistral Moderation ↗](u) | `24.11` | mistral\\-moderation\\-2411 | 3/31/20266/30/2026 | [Mistral Moderation 2](u) |',
-  '| [Ministral 3B ↗](u) | `24.1` | ministral\\-3b\\-2410 | 12/2/202512/31/2025 | [Ministral 3 3B](u) |',
-  '| [Ministral 8B ↗](u) | `24.1` | ministral\\-8b\\-2410 | 12/2/202512/31/2025 | [Ministral 3 8B](u) |',
-  '| [Mistral Small 2.0 ↗](u) | `24.09` | mistral\\-small\\-2409 | 11/6/202511/30/2025 | [Mistral Small 4](u) |',
-  '| [Pixtral 12B ↗](u) | `24.09` | pixtral\\-12b\\-2409 | 12/2/202512/31/2025 | [Ministral 3 14B](u) |',
-  '| [Mistral Large 2.0 ↗](u) | `24.07` | mistral\\-large\\-2407 | 11/30/20243/30/2025 | [Mistral Large 3](u) |',
-  '| [Mistral Nemo 12B ↗](u) | `24.07` | open\\-mistral\\-nemo\\-2407 | 5/22/20267/31/2026 | [Ministral 3 8B](u) |',
-  '| [Codestral Mamba 7B ↗](u) | `0.1` | open\\-codestral\\-mamba | 6/6/20256/6/2025 | [Codestral](u) |',
-  '| [Mathstral 7B ↗](u) | `0.1` |  |  | [Mistral Small 4](u) |',
-  '| [Codestral ↗](u) | `24.05` | codestral\\-2405 | 12/2/20246/16/2025 | [Codestral](u) |',
-  '| [Mistral 7B ↗](u) | `0.3` | open\\-mistral\\-7b | 11/30/20243/30/2025 | [Ministral 3 8B](u) |',
-  '| [Mixtral 8x22B ↗](u) | `0.1\\-0.3` | open\\-mixtral\\-8x22b | 11/30/20243/30/2025 | [Mistral Small 4](u) |',
-  '| [Mistral Small 1.0 ↗](u) | `24.02` | mistral\\-small\\-2402 | 11/30/20246/16/2025 | [Mistral Small 4](u) |',
-  '| [Mistral Large 1.0 ↗](u) | `24.02` | mistral\\-large\\-2402 | 11/30/20246/16/2025 | [Mistral Large 3](u) |',
-  '| [Mistral Next ↗](u) | `` |  |  | [Mistral Large 3](u) |',
-  '| [Mistral Medium 1.0 ↗](u) | `23.12` | mistral\\-medium\\-2312 | 11/30/20246/16/2025 | [Mistral Medium 3.5](u) |',
-  '| [Mixtral 8x7B ↗](u) | `0.1` | open\\-mixtral\\-8x7b | 11/30/20243/30/2025 | [Mistral Small 4](u) |',
-  '| [Mistral 7B ↗](u) | `0.2` | open\\-mistral\\-7b | 11/30/20243/30/2025 | [Ministral 3 8B](u) |',
-  '| [Mistral 7B ↗](u) | `0.1` |  | 11/30/20243/30/2025 | [Ministral 3 8B](u) |',
-].join('\n');
-const REAL_LEGACY = parseLegacyTable(REAL_LEGACY_MD);
+// HTML de la table, à la forme réelle de la page du 2026-12-17 (classes CSS retirées) : un id par
+// `data-code-inline`, colonnes dans l'ordre réel. Vérifié sur la page entière le même jour : le
+// parseur en tire exactement les mêmes entrées que de REAL_LEGACY_ROWS_2026_12_17 ci-dessous.
+const code = (text: string) => `<span data-code-inline="true"><span>${text}</span></span>`;
+const legacyRowHtml = ([name, ids, deprecation, retirement, alternative]: LegacyRow) => {
+  const api = ids.split(' ').filter(Boolean).map(code).join('');
+  const cells = [`<a href="/models/x"><p>${name}</p></a>`, code('26.02'), `<span>${api}</span>`];
+  const rest = [deprecation, retirement, alternative].map((text) => `<p>${text}</p>`);
+  const row = [...cells, ...rest].map((c) => `<td>${c}</td>`).join('');
+  return `<tr>${row}</tr>`;
+};
+const LEGACY_HEADERS = ['Model', 'Version', 'API', 'Deprecation', 'Retirement', 'Alternative'];
+const legacyHtml = (rows: readonly LegacyRow[], headers: readonly string[] = LEGACY_HEADERS) => {
+  const head = headers.map((h) => `<th>${h}</th>`).join('');
+  const body = rows.map(legacyRowHtml).join('');
+  return `<html><body><h2>Deprecated &amp; retired models</h2><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></body></html>`;
+};
+const legacyOfRows = (...rows: LegacyRow[]) => parseLegacyTable(legacyHtml(rows));
 
-// Rendus dégradés de la table réelle : tronquée (10 premières lignes), privée de lignes données.
-const truncatedLegacyMd = (lines: number): string =>
-  REAL_LEGACY_MD.split('\n').slice(0, lines).join('\n');
-const legacyMdWithout = (...escapedIds: string[]): string =>
-  REAL_LEGACY_MD.split('\n')
-    .filter((line) => !escapedIds.some((id) => line.includes(id)))
-    .join('\n');
+const LEGACY_ROWS: LegacyRow[] = [
+  ['OCR 2', 'mistral-ocr-2505', '2/27/2026', '5/31/2026', 'OCR 4'],
+  ['Mod', 'mistral-moderation-2411', '1/15/2026', '6/30/2026', 'Moderation 2'],
+];
+
+// Table RÉELLE du 2026-09-25 (contenu relevé alors, mis à la forme actuelle de la page) : 40 modèles,
+// sentinelles de complétude comprises (mistral-ocr-2505, mistral-moderation-2411), aucun modèle
+// surveillé.
+const REAL_LEGACY_ROWS: LegacyRow[] = [
+  ['Leanstral', 'labs-leanstral-2603', '5/22/2026', '6/30/2026', 'Leanstral 1.5'],
+  ['Mistral Medium 3.1', 'mistral-medium-2508', '5/22/2026', '8/31/2026', 'Mistral Medium 3.5'],
+  ['Mistral Small 3.2', 'mistral-small-2506', '4/30/2026', '7/31/2026', 'Mistral Small 4'],
+  [
+    'Voxtral Mini Transcribe',
+    'voxtral-mini-2507',
+    '2/27/2026',
+    '5/31/2026',
+    'Voxtral Mini Transcribe 2',
+  ],
+  ['Devstral 2', 'devstral-2512', '5/22/2026', '7/31/2026', 'Mistral Medium 3.5'],
+  [
+    'Magistral Medium 1.1',
+    'magistral-medium-2507',
+    '10/31/2025',
+    '11/30/2025',
+    'Mistral Medium 3.5',
+  ],
+  [
+    'Mistral Small Creative',
+    'labs-mistral-small-creative',
+    '3/31/2026',
+    '4/30/2026',
+    'Ministral 3 8B',
+  ],
+  ['Devstral Small 2', 'labs-devstral-small-2512', '2/27/2026', '3/31/2026', 'Mistral Medium 3.5'],
+  ['Magistral Medium 1.2', 'magistral-medium-2509', '5/22/2026', '7/31/2026', 'Mistral Medium 3.5'],
+  ['Magistral Small 1.2', 'magistral-small-2509', '4/30/2026', '7/31/2026', 'Mistral Small 4'],
+  ['Magistral Small 1.1', 'magistral-small-2507', '10/31/2025', '11/30/2025', 'Mistral Small 4'],
+  ['Voxtral Mini', 'voxtral-mini-2507', '2/27/2026', '5/31/2026', 'Voxtral Mini Transcribe 2'],
+  ['Devstral Medium 1.0', 'devstral-medium-2507', '2/27/2026', '5/31/2026', 'Mistral Medium 3.5'],
+  ['Devstral Small 1.1', 'devstral-small-2507', '2/27/2026', '5/31/2026', 'Mistral Small 4'],
+  [
+    'Magistral Medium 1.0',
+    'magistral-medium-2506',
+    '10/31/2025',
+    '11/30/2025',
+    'Mistral Medium 3.5',
+  ],
+  ['Magistral Small 1.0', 'magistral-small-2506', '10/31/2025', '11/30/2025', 'Mistral Small 4'],
+  ['OCR 2', 'mistral-ocr-2505', '2/27/2026', '5/31/2026', 'OCR 4.1'],
+  ['Devstral Small 1.0', 'devstral-small-2505', '10/31/2025', '11/30/2025', 'Mistral Medium 3.5'],
+  ['Mistral Medium 3', 'mistral-medium-2505', '5/22/2026', '8/31/2026', 'Mistral Medium 3.5'],
+  ['Mistral Small 3.1', 'mistral-small-2503', '11/6/2025', '11/30/2025', 'Mistral Small 4'],
+  ['OCR', 'mistral-ocr-2503', '12/2/2025', '12/31/2025', 'OCR 4.1'],
+  ['Mistral Saba', 'mistral-saba-2502', '6/10/2025', '9/30/2025', 'Mistral Small 4'],
+  ['Mistral Small 3.0', 'mistral-small-2501', '11/6/2025', '11/30/2025', 'Mistral Small 4'],
+  ['Codestral', 'codestral-2501', '11/6/2025', '11/30/2025', 'Codestral'],
+  ['Mistral Large 2.1', 'mistral-large-2411', '2/27/2026', '5/31/2026', 'Mistral Medium 3.5'],
+  ['Pixtral Large', 'pixtral-large-2411', '2/27/2026', '5/31/2026', 'Mistral Medium 3.5'],
+  [
+    'Mistral Moderation',
+    'mistral-moderation-2411',
+    '3/31/2026',
+    '6/30/2026',
+    'Mistral Moderation 2',
+  ],
+  ['Ministral 3B', 'ministral-3b-2410', '12/2/2025', '12/31/2025', 'Ministral 3 3B'],
+  ['Ministral 8B', 'ministral-8b-2410', '12/2/2025', '12/31/2025', 'Ministral 3 8B'],
+  ['Mistral Small 2.0', 'mistral-small-2409', '11/6/2025', '11/30/2025', 'Mistral Small 4'],
+  ['Pixtral 12B', 'pixtral-12b-2409', '12/2/2025', '12/31/2025', 'Ministral 3 14B'],
+  ['Mistral Large 2.0', 'mistral-large-2407', '11/30/2024', '3/30/2025', 'Mistral Large 3'],
+  ['Mistral Nemo 12B', 'open-mistral-nemo-2407', '5/22/2026', '7/31/2026', 'Ministral 3 8B'],
+  ['Codestral Mamba 7B', 'open-codestral-mamba', '6/6/2025', '6/6/2025', 'Codestral'],
+  ['Mathstral 7B', '', '', '', 'Mistral Small 4'],
+  ['Codestral', 'codestral-2405', '12/2/2024', '6/16/2025', 'Codestral'],
+  ['Mistral 7B', 'open-mistral-7b', '11/30/2024', '3/30/2025', 'Ministral 3 8B'],
+  ['Mixtral 8x22B', 'open-mixtral-8x22b', '11/30/2024', '3/30/2025', 'Mistral Small 4'],
+  ['Mistral Small 1.0', 'mistral-small-2402', '11/30/2024', '6/16/2025', 'Mistral Small 4'],
+  ['Mistral Large 1.0', 'mistral-large-2402', '11/30/2024', '6/16/2025', 'Mistral Large 3'],
+  ['Mistral Next', '', '', '', 'Mistral Large 3'],
+  ['Mistral Medium 1.0', 'mistral-medium-2312', '11/30/2024', '6/16/2025', 'Mistral Medium 3.5'],
+  ['Mixtral 8x7B', 'open-mixtral-8x7b', '11/30/2024', '3/30/2025', 'Mistral Small 4'],
+  ['Mistral 7B', 'open-mistral-7b', '11/30/2024', '3/30/2025', 'Ministral 3 8B'],
+  ['Mistral 7B', '', '11/30/2024', '3/30/2025', 'Ministral 3 8B'],
+];
+const REAL_LEGACY = legacyOfRows(...REAL_LEGACY_ROWS);
+
+// Table RÉELLE du 2026-12-17, après la refonte de la page : dates en toutes lettres, plusieurs ids par
+// ligne, alias `-latest` de modèles retirés que Mistral a réaffectés à des modèles courants.
+const REAL_LEGACY_ROWS_2026_12_17: LegacyRow[] = [
+  ['Codestral', 'codestral-2508 codestral-latest', 'Nov 30, 2026', 'Dec 31, 2026', '-'],
+  ['Mistral Large 3', 'mistral-large-2512', 'Oct 31, 2026', 'Apr 30, 2027', 'Mistral Large 4'],
+  [
+    'Voxtral Mini Transcribe 2',
+    'voxtral-mini-2602 voxtral-mini-latest',
+    'Oct 31, 2026',
+    'Apr 30, 2027',
+    'Voxtral Mini Transcribe 3',
+  ],
+  [
+    'Voxtral Mini Transcribe Realtime',
+    'voxtral-mini-transcribe-realtime-2602 voxtral-mini-realtime-latest',
+    'Oct 31, 2026',
+    'Apr 30, 2027',
+    'Voxtral Mini Transcribe Realtime 3',
+  ],
+  ['Voxtral TTS', 'voxtral-mini-tts-2603', 'Oct 31, 2026', 'Apr 30, 2027', 'Voxtral Mini TTS 3'],
+  [
+    'Mistral Medium 3.5',
+    'mistral-medium-3-5 mistral-medium-latest',
+    'Oct 31, 2026',
+    'Apr 30, 2027',
+    'Mistral Large 4',
+  ],
+  ['OCR 4.0', 'mistral-ocr-4-0', 'Sep 29, 2026', 'Sep 30, 2026', 'OCR 4.1'],
+  ['Leanstral 1.5', 'labs-leanstral-1-5', 'Sep 29, 2026', 'Sep 30, 2026', '-'],
+  ['GLM 5.2', 'zai-glm-5-2 glm-5-2', 'Sep 29, 2026', 'Oct 31, 2026', 'GLM 5.3'],
+  [
+    'Mistral NeMo',
+    'open-mistral-nemo-2407 open-mistral-nemo',
+    'May 22, 2026',
+    'Jul 31, 2026',
+    'Ministral 3 (8B)',
+  ],
+  ['Mistral Medium 3', 'mistral-medium-2505', 'May 22, 2026', 'Aug 31, 2026', 'Mistral Medium 3.5'],
+  [
+    'Mistral Medium 3.1',
+    'mistral-medium-2508',
+    'May 22, 2026',
+    'Aug 31, 2026',
+    'Mistral Medium 3.5',
+  ],
+  [
+    'Magistral Medium 1.2',
+    'magistral-medium-2509 magistral-medium-latest',
+    'May 22, 2026',
+    'Jul 31, 2026',
+    'Mistral Medium 3.5',
+  ],
+  [
+    'Devstral 2',
+    'devstral-2512 devstral-latest devstral-medium-latest',
+    'May 22, 2026',
+    'Jul 31, 2026',
+    'Mistral Medium 3.5',
+  ],
+  ['Leanstral', 'labs-leanstral-2603', 'May 22, 2026', 'Jun 30, 2026', 'Leanstral 1.5'],
+  ['Mistral Small 3.2', 'mistral-small-2506', 'Apr 30, 2026', 'Jul 31, 2026', 'Mistral Small 4'],
+  [
+    'Magistral Small 1.2',
+    'magistral-small-2509 magistral-small-latest',
+    'Apr 30, 2026',
+    'Jul 31, 2026',
+    'Mistral Small 4',
+  ],
+  [
+    'Mistral Moderation',
+    'mistral-moderation-2411',
+    'Mar 31, 2026',
+    'Jun 30, 2026',
+    'Mistral Moderation 2',
+  ],
+  [
+    'Mistral Small Creative',
+    'labs-mistral-small-creative',
+    'Mar 31, 2026',
+    'Apr 30, 2026',
+    'Ministral 3 (8B)',
+  ],
+  [
+    'Pixtral Large',
+    'pixtral-large-2411 pixtral-large-latest',
+    'Feb 27, 2026',
+    'May 31, 2026',
+    'Mistral Medium 3.5',
+  ],
+  ['Mistral Large 2.1', 'mistral-large-2411', 'Feb 27, 2026', 'May 31, 2026', 'Mistral Medium 3.5'],
+  ['OCR 2', 'mistral-ocr-2505', 'Feb 27, 2026', 'May 31, 2026', 'OCR 4.1'],
+  [
+    'Devstral Medium 1.0',
+    'devstral-medium-2507',
+    'Feb 27, 2026',
+    'May 31, 2026',
+    'Mistral Medium 3.5',
+  ],
+  ['Devstral Small 1.1', 'devstral-small-2507', 'Feb 27, 2026', 'May 31, 2026', 'Mistral Small 4'],
+  ['Voxtral Mini', '', 'Feb 27, 2026', 'May 31, 2026', 'Voxtral Mini Transcribe 2'],
+  [
+    'Voxtral Mini Transcribe',
+    'voxtral-mini-2507',
+    'Feb 27, 2026',
+    'May 31, 2026',
+    'Voxtral Mini Transcribe 2',
+  ],
+  [
+    'Devstral Small 2',
+    'labs-devstral-small-2512 devstral-small-latest',
+    'Feb 27, 2026',
+    'Mar 31, 2026',
+    'Mistral Medium 3.5',
+  ],
+  ['Pixtral 12B', 'pixtral-12b-2409', 'Dec 2, 2025', 'Dec 31, 2025', 'Ministral 3 (14B)'],
+  ['Ministral 3B', 'ministral-3b-2410', 'Dec 2, 2025', 'Dec 31, 2025', 'Ministral 3 (3B)'],
+  ['Ministral 8B', 'ministral-8b-2410', 'Dec 2, 2025', 'Dec 31, 2025', 'Ministral 3 (8B)'],
+  ['OCR', 'mistral-ocr-2503', 'Dec 2, 2025', 'Dec 31, 2025', 'OCR 4.1'],
+  ['Mistral Small 2.0', 'mistral-small-2409', 'Nov 6, 2025', 'Nov 30, 2025', 'Mistral Small 4'],
+  ['Codestral 25.01', 'codestral-2501', 'Nov 6, 2025', 'Nov 30, 2025', 'Codestral'],
+  ['Mistral Small 3.0', 'mistral-small-2501', 'Nov 6, 2025', 'Nov 30, 2025', 'Mistral Small 4'],
+  ['Mistral Small 3.1', 'mistral-small-2503', 'Nov 6, 2025', 'Nov 30, 2025', 'Mistral Small 4'],
+  [
+    'Devstral Small 1.0',
+    'devstral-small-2505',
+    'Oct 31, 2025',
+    'Nov 30, 2025',
+    'Mistral Medium 3.5',
+  ],
+  [
+    'Magistral Medium 1.0',
+    'magistral-medium-2506',
+    'Oct 31, 2025',
+    'Nov 30, 2025',
+    'Mistral Medium 3.5',
+  ],
+  [
+    'Magistral Small 1.0',
+    'magistral-small-2506',
+    'Oct 31, 2025',
+    'Nov 30, 2025',
+    'Mistral Small 4',
+  ],
+  [
+    'Magistral Medium 1.1',
+    'magistral-medium-2507',
+    'Oct 31, 2025',
+    'Nov 30, 2025',
+    'Mistral Medium 3.5',
+  ],
+  [
+    'Magistral Small 1.1',
+    'magistral-small-2507',
+    'Oct 31, 2025',
+    'Nov 30, 2025',
+    'Mistral Small 4',
+  ],
+  [
+    'Mistral Saba',
+    'mistral-saba-2502 mistral-saba-latest',
+    'Jun 10, 2025',
+    'Sep 30, 2025',
+    'Mistral Small 4',
+  ],
+  ['Codestral Mamba 7B', 'open-codestral-mamba', 'Jun 6, 2025', 'Jun 6, 2025', 'Codestral 24.05'],
+  ['Codestral 24.05', 'codestral-2405', 'Dec 2, 2024', 'Jun 16, 2025', 'Codestral'],
+  ['Mistral 7B 0.1', '', 'Nov 30, 2024', 'Mar 30, 2025', 'Ministral 3 (8B)'],
+  ['Mixtral 8x7B', 'open-mixtral-8x7b', 'Nov 30, 2024', 'Mar 30, 2025', 'Mistral Small 4'],
+  [
+    'Mistral Medium 1.0',
+    'mistral-medium-2312',
+    'Nov 30, 2024',
+    'Jun 16, 2025',
+    'Mistral Medium 3.5',
+  ],
+  ['Mistral 7B 0.2', '', 'Nov 30, 2024', 'Mar 30, 2025', 'Ministral 3 (8B)'],
+  ['Mistral Small 1.0', 'mistral-small-2402', 'Nov 30, 2024', 'Jun 16, 2025', 'Mistral Small 4'],
+  ['Mistral Large 1.0', 'mistral-large-2402', 'Nov 30, 2024', 'Jun 16, 2025', 'Mistral Large 3'],
+  ['Mixtral 8x22B', 'open-mixtral-8x22b', 'Nov 30, 2024', 'Mar 30, 2025', 'Mistral Small 4'],
+  ['Mistral 7B 0.3', 'open-mistral-7b', 'Nov 30, 2024', 'Mar 30, 2025', 'Ministral 3 (8B)'],
+  ['Mistral Large 2.0', 'mistral-large-2407', 'Nov 30, 2024', 'Mar 30, 2025', 'Mistral Large 3'],
+  ['Mathstral 7B', '', '-', '-', 'Mistral Small 4'],
+  ['Mistral Next', '', '-', '-', 'Mistral Large 3'],
+];
+
+// Pages dégradées : table tronquée aux premières lignes, privée de modèles donnés.
+const truncatedLegacyRows = (rows: number): LegacyRow[] => REAL_LEGACY_ROWS.slice(0, rows);
+const legacyRowsWithout = (...ids: string[]): LegacyRow[] =>
+  REAL_LEGACY_ROWS.filter(([, api]) => !ids.includes(api));
 
 // Forme RÉELLE de /v1/models (mesurée 2026-09-25) : chaque nom d'un modèle est SA PROPRE entrée,
 // qui liste ses frères dans `aliases`.
@@ -332,8 +553,8 @@ const OCR_40_CATALOG = [...family(['mistral-ocr-4-0']), ...family(OCR_41)];
 const FAMILY_HINT = 'évaluer (taxonomie, prix) avant de changer MODERATION_MODEL';
 
 describe('parseLegacyTable', () => {
-  it('parses the api id, both glued dates (deprecation+retirement) and the alternative', () => {
-    const t = parseLegacyTable(LEGACY_MD);
+  it('parses the api id, both dates and the alternative', () => {
+    const t = legacyOfRows(...LEGACY_ROWS);
     expect(t.get('mistral-ocr-2505')).toEqual({
       apiId: 'mistral-ocr-2505',
       deprecation: '2/27/2026',
@@ -343,14 +564,16 @@ describe('parseLegacyTable', () => {
   });
 
   it('ignores the header and separator rows (only model-id rows kept)', () => {
-    expect([...parseLegacyTable(LEGACY_MD).keys()]).toEqual([
+    expect([...legacyOfRows(...LEGACY_ROWS).keys()]).toEqual([
       'mistral-ocr-2505',
       'mistral-moderation-2411',
     ]);
   });
 
-  it('returns an empty map on markdown without a legacy table', () => {
-    expect(parseLegacyTable('# Overview\nno table here\njust prose').size).toBe(0);
+  it('returns an empty map on a page without a legacy table', () => {
+    expect(
+      parseLegacyTable('<html><body><h1>Models</h1><p>just prose</p></body></html>').size,
+    ).toBe(0);
   });
 
   it('drops a non-link / dash alternative cell (no "remplacer par -")', () => {
@@ -371,45 +594,97 @@ describe('parseLegacyTable', () => {
   });
 });
 
-// Rendu TRONQUÉ de l'overview (Lightpanda) : sans contrôle de complétude, une table partielle
+// Page TRONQUÉE : sans contrôle de complétude, une table partielle
 // passait pour complète et les retraits absents étaient déclarés « OK ».
 describe('legacyTableProblem (complétude de la table Legacy)', () => {
   it('real table (40 models, both sentinels) → complete', () => {
     expect(legacyTableProblem(REAL_LEGACY)).toBeNull();
   });
 
-  it('table truncated to 10 lines → partial (6 models < 20)', () => {
-    expect(legacyTableProblem(parseLegacyTable(truncatedLegacyMd(10)))).toBe(
+  it('table truncated to 6 rows → partial (6 models < 20)', () => {
+    expect(legacyTableProblem(legacyOfRows(...truncatedLegacyRows(6)))).toBe(
       'table Legacy partielle : 6 modèles lus, au moins 20 attendus',
     );
   });
 
   it('below the threshold even with both sentinels → partial', () => {
-    expect(legacyTableProblem(parseLegacyTable(LEGACY_MD))).toBe(
+    expect(legacyTableProblem(legacyOfRows(...LEGACY_ROWS))).toBe(
       'table Legacy partielle : 2 modèles lus, au moins 20 attendus',
     );
   });
 
-  it('truncated after the threshold (30 lines, 25 models) → the missing sentinel gives it away', () => {
-    expect(legacyTableProblem(parseLegacyTable(truncatedLegacyMd(30)))).toBe(
+  it('truncated after the threshold (26 rows, 25 models) → the missing sentinel gives it away', () => {
+    expect(legacyTableProblem(legacyOfRows(...truncatedLegacyRows(26)))).toBe(
       'table Legacy partielle : sentinelle(s) absente(s) mistral-moderation-2411',
     );
   });
 
   it('a sentinel row missing from an otherwise full table → partial', () => {
-    const table = parseLegacyTable(legacyMdWithout('mistral\\-ocr\\-2505'));
+    const table = legacyOfRows(...legacyRowsWithout('mistral-ocr-2505'));
     expect(table.size).toBe(39);
     expect(legacyTableProblem(table)).toBe(
       'table Legacy partielle : sentinelle(s) absente(s) mistral-ocr-2505',
     );
-    const neither = legacyMdWithout('mistral\\-ocr\\-2505', 'mistral\\-moderation\\-2411');
-    expect(legacyTableProblem(parseLegacyTable(neither))).toBe(
+    const neither = legacyRowsWithout('mistral-ocr-2505', 'mistral-moderation-2411');
+    expect(legacyTableProblem(legacyOfRows(...neither))).toBe(
       'table Legacy partielle : sentinelle(s) absente(s) mistral-ocr-2505, mistral-moderation-2411',
     );
   });
 
   it('empty table → not found (unchanged message)', () => {
     expect(legacyTableProblem(new Map())).toBe('table Legacy introuvable (0 ligne)');
+  });
+});
+
+// Refonte de la page (constatée le 2026-12-17) : le parseur d'alors, calé sur l'ancien rendu markdown,
+// ne lisait plus aucune ligne et les retraits n'étaient plus vérifiés.
+describe('acceptance on the real legacy table of 2026-12-17 (page refondue)', () => {
+  const legacy = legacyOfRows(...REAL_LEGACY_ROWS_2026_12_17);
+  const SMALL = REAL_GROUPS_2026_10_21.map(([ids]) => ids).find((ids) =>
+    ids.includes('mistral-small-2603'),
+  );
+
+  it('reads a row exactly as served (markup copied from the page, CSS classes removed)', () => {
+    const html =
+      '<table><thead><tr><th>Model</th><th>Version</th><th>API</th><th>Deprecation</th><th>Retirement</th><th>Alternative</th></tr></thead><tbody><tr><td><a href="/models/voxtral-mini-transcribe-26-02"><p>Voxtral Mini Transcribe 2</p></a></td><td><span data-code-inline="true">26.02</span></td><td><span><span data-code-inline="true"><span>voxtral-mini-2602</span></span><span data-code-inline="true"><span>voxtral-mini-latest</span></span></span></td><td><p>Oct 31, 2026</p></td><td><p>Apr 30, 2027</p></td><td><a href="/models/voxtral-mini-transcribe-3-0"><p>Voxtral Mini Transcribe 3</p></a></td></tr></tbody></table>';
+    expect([...parseLegacyTable(html).values()]).toEqual([
+      {
+        apiId: 'voxtral-mini-2602',
+        deprecation: 'Oct 31, 2026',
+        retirement: 'Apr 30, 2027',
+        alternative: 'Voxtral Mini Transcribe 3',
+      },
+    ]);
+  });
+
+  it('complete, every version id of a row kept, dash cells dropped', () => {
+    expect(legacyTableProblem(legacy)).toBeNull();
+    expect(legacy.get('glm-5-2')).toEqual({ ...legacy.get('zai-glm-5-2'), apiId: 'glm-5-2' });
+    expect(legacy.get('codestral-2508')?.alternative).toBeUndefined();
+  });
+
+  it('alerts on exactly the four models the app still sends, with their retirement date', () => {
+    const end = 'déprécié Oct 31, 2026 · retiré Apr 30, 2027 · → remplacer par';
+    expect(analyzeModels(REAL_MODELS_2026_10_21, legacy)).toEqual([
+      alertOf(`mistral-medium-latest → mistral-medium-3-5 en fin de vie · ${end} Mistral Large 4`),
+      alertOf(`mistral-large-2512 en fin de vie · ${end} Mistral Large 4`),
+      alertOf(`voxtral-mini-2602 en fin de vie · ${end} Voxtral Mini Transcribe 3`),
+      alertOf(`voxtral-mini-tts-2603 en fin de vie · ${end} Voxtral Mini TTS 3`),
+    ]);
+  });
+
+  // `magistral-small-latest` figure sur la ligne de Magistral Small 1.2 (retiré) mais sert Small 4.
+  it('never takes a reassigned -latest alias of a retired model for a retired model', () => {
+    expect(SMALL).toContain('magistral-small-latest');
+    expect(legacy.has('magistral-small-2509')).toBe(true);
+    expect(legacy.has('magistral-small-latest')).toBe(false);
+    expect(analyzeModels(REAL_MODELS_2026_10_21, legacy, ['mistral-small-latest'])).toEqual([]);
+  });
+
+  it('a renamed column → table not found, never a partial reading', () => {
+    const headers = ['Model', 'Version', 'API', 'DeprecationRetirement', 'End', 'Alternative'];
+    const renamed = parseLegacyTable(legacyHtml(REAL_LEGACY_ROWS_2026_12_17, headers));
+    expect(legacyTableProblem(renamed)).toBe('table Legacy introuvable (0 ligne)');
   });
 });
 
@@ -486,7 +761,7 @@ describe('analyzeModels', () => {
     const models = [
       { id: 'mistral-ocr-2505', aliases: ['mistral-ocr-latest'], deprecation: '2026-02-27' },
     ];
-    expect(analyzeModels(models, parseLegacyTable(LEGACY_MD), ['mistral-ocr-latest'])).toEqual([
+    expect(analyzeModels(models, legacyOfRows(...LEGACY_ROWS), ['mistral-ocr-latest'])).toEqual([
       alertOf(
         'mistral-ocr-latest → mistral-ocr-2505 en fin de vie · déprécié 2026-02-27 · retiré 5/31/2026 · → remplacer par OCR 4',
       ),
@@ -495,7 +770,7 @@ describe('analyzeModels', () => {
 
   it('catches an alias the API marks current (deprecation:null) but the legacy table lists', () => {
     const models = [{ id: 'mistral-ocr-2505', aliases: ['mistral-ocr-latest'], deprecation: null }];
-    expect(analyzeModels(models, parseLegacyTable(LEGACY_MD), ['mistral-ocr-latest'])).toEqual([
+    expect(analyzeModels(models, legacyOfRows(...LEGACY_ROWS), ['mistral-ocr-latest'])).toEqual([
       alertOf(
         'mistral-ocr-latest → mistral-ocr-2505 en fin de vie · déprécié 2/27/2026 · retiré 5/31/2026 · → remplacer par OCR 4',
       ),
@@ -503,9 +778,13 @@ describe('analyzeModels', () => {
   });
 
   it('flags a group whose dated SIBLING is listed Legacy, whatever the list order', () => {
-    const legacy = parseLegacyTable(
-      '| M | V | API | DeprecationRetirement | Alternative |\n| [Medium 3.5 ↗](u) | 26.04 | mistral\\-medium\\-2604 | 9/1/202612/31/2026 | [Mistral Medium 4](u) |',
-    );
+    const legacy = legacyOfRows([
+      'Medium 3.5',
+      'mistral-medium-2604',
+      '9/1/2026',
+      '12/31/2026',
+      'Mistral Medium 4',
+    ]);
     for (const list of [family(MEDIUM), family(MEDIUM).reverse()]) {
       expect(analyzeModels(list, legacy, ['mistral-medium-latest'])).toEqual([
         alertOf(
@@ -530,9 +809,7 @@ describe('analyzeModels', () => {
   });
 
   it('flags a pinned version listed Legacy while the API still says deprecation:null', () => {
-    const legacy = parseLegacyTable(
-      '| M | V | API | DeprecationRetirement | Alternative |\n| [Foo ↗](u) | 24.01 | foo\\-bar\\-2401 | 1/1/20262/2/2026 | [Foo 2](u) |',
-    );
+    const legacy = legacyOfRows(['Foo', 'foo-bar-2401', '1/1/2026', '2/2/2026', 'Foo 2']);
     expect(analyzeModels(family(['foo-bar-2401']), legacy, ['foo-bar-2401'])).toEqual([
       alertOf(
         'foo-bar-2401 en fin de vie · déprécié 1/1/2026 · retiré 2/2/2026 · → remplacer par Foo 2',
@@ -566,9 +843,14 @@ describe('analyzeModels', () => {
 
   it('alerts on a pinned TTS model listed Legacy (hypothetical row), now that TTS_MODELS is watched', () => {
     // Ligne HYPOTHÉTIQUE (dates inventées) : Voxtral TTS retiré au profit de Voxtral TTS 3.
-    const row =
-      '| [Voxtral TTS ↗](u) | `26.03` | voxtral\\-mini\\-tts\\-2603 | 11/20/202612/31/2026 | [Voxtral TTS 3](u) |';
-    const legacy = parseLegacyTable(`${REAL_LEGACY_MD}\n${row}`);
+    const row: LegacyRow = [
+      'Voxtral TTS',
+      'voxtral-mini-tts-2603',
+      '11/20/2026',
+      '12/31/2026',
+      'Voxtral TTS 3',
+    ];
+    const legacy = legacyOfRows(...REAL_LEGACY_ROWS, row);
     expect(analyzeModels(REAL_MODELS_2026_10_21, legacy)).toEqual([
       alertOf(
         'voxtral-mini-tts-2603 en fin de vie · déprécié 11/20/2026 · retiré 12/31/2026 · → remplacer par Voxtral TTS 3',
@@ -662,9 +944,7 @@ describe('findLaggingDefaults', () => {
       ...family(['mistral-ocr-4', 'mistral-ocr-4-1'], '2027-01-01'),
     ];
     expect(findLaggingDefaults(deprecated, new Map(), tracked)).toEqual([]);
-    const legacy = parseLegacyTable(
-      '| M | V | API | DeprecationRetirement | Alternative |\n| [OCR 4.1 ↗](u) | 4.1 | mistral\\-ocr\\-4\\-1 | 1/1/20272/2/2027 | [OCR 5](u) |',
-    );
+    const legacy = legacyOfRows(['OCR 4.1', 'mistral-ocr-4-1', '1/1/2027', '2/2/2027', 'OCR 5']);
     const listed = [
       ...family(['mistral-ocr-4-0']),
       ...family(['mistral-ocr-4', 'mistral-ocr-4-1']),
@@ -957,9 +1237,8 @@ describe('acceptance on the real /v1/models snapshot (2026-09-25, Large 4 du 202
   it('real Legacy row of 2026-09-30 (OCR 4.0 retired the day after its deprecation) → alert', () => {
     // Ligne réelle de docs.mistral.ai/models/overview, rendue par Lightpanda le 2026-09-30, alors que
     // /v1/models renvoyait encore `deprecation: null` pour mistral-ocr-4-0.
-    const row =
-      '| [OCR 4.0 ↗](https://docs.mistral.ai/models/ocr-4-0) | `4.0` | mistral\\-ocr\\-4\\-0 | 9/29/20269/30/2026 | [OCR 4.1](https://docs.mistral.ai/models/ocr-4-1) |';
-    const legacy = parseLegacyTable(`${REAL_LEGACY_MD}\n${row}`);
+    const row: LegacyRow = ['OCR 4.0', 'mistral-ocr-4-0', '9/29/2026', '9/30/2026', 'OCR 4.1'];
+    const legacy = legacyOfRows(...REAL_LEGACY_ROWS, row);
     expect(legacy.get('mistral-ocr-4-0')).toEqual({
       apiId: 'mistral-ocr-4-0',
       deprecation: '9/29/2026',
@@ -1057,6 +1336,17 @@ describe('WATCHED_MODELS (sources uniques)', () => {
   });
 });
 
+// `main` lit deux adresses : l'API (JSON) et la page des modèles (HTML, ou une erreur réseau).
+const fetchBoth = (data: unknown, page: string | Error) => {
+  return vi.fn((url: string) => {
+    if (url.startsWith('https://api.mistral.ai/')) {
+      return Promise.resolve({ ok: true, json: () => Promise.resolve(data) });
+    }
+    if (page instanceof Error) return Promise.reject(page);
+    return Promise.resolve({ ok: true, text: () => Promise.resolve(page) });
+  });
+};
+
 const okFetch = (data: unknown) =>
   vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve(data) });
 
@@ -1089,10 +1379,6 @@ describe('fetchModels', () => {
 
 describe('main (orchestration, non bloquant)', () => {
   const origKey = process.env.MISTRAL_API_KEY;
-  // Overview saine par défaut : la table Legacy réelle complète (aucun modèle surveillé listé).
-  beforeEach(() => {
-    lightpandaFetch.mockResolvedValue(REAL_LEGACY_MD);
-  });
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
@@ -1100,9 +1386,10 @@ describe('main (orchestration, non bloquant)', () => {
     else process.env.MISTRAL_API_KEY = origKey;
   });
 
-  const run = async (data: unknown) => {
+  // Page saine par défaut : la table réelle de septembre, complète, sans aucun modèle surveillé.
+  const run = async (data: unknown, page: string | Error = legacyHtml(REAL_LEGACY_ROWS)) => {
     process.env.MISTRAL_API_KEY = 'test-key';
-    vi.stubGlobal('fetch', okFetch(data));
+    vi.stubGlobal('fetch', fetchBoth(data, page));
     const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     await main();
     return log.mock.calls.map((c) => String(c[0]));
@@ -1176,18 +1463,16 @@ describe('main (orchestration, non bloquant)', () => {
   const DEGRADED_OK = `check-models: ${WATCHED_MODELS.length} modèles surveillés OK côté API (aucun absent, ambigu, déprécié ni en retard non assumé) — retraits NON vérifiés (table Legacy indisponible ou partielle).`;
 
   it('degrades to the API-only diagnosis when the overview cannot be rendered', async () => {
-    lightpandaFetch.mockRejectedValueOnce(new Error('lightpanda down'));
-    const lines = await run({ data: watchedData() });
+    const lines = await run({ data: watchedData() }, new Error('page down'));
     expect(lines).toEqual([
-      'check-models: overview indisponible (lightpanda down) — diagnostic API seul.',
+      'check-models: overview indisponible (page down) — diagnostic API seul.',
       DEGRADED_OK,
     ]);
   });
 
   it('signals a degraded diagnosis when the overview renders without a Legacy table', async () => {
     // Page déplacée ou format changé : jamais « rien de retiré » en silence.
-    lightpandaFetch.mockResolvedValueOnce('# Overview\nno table here');
-    const lines = await run({ data: watchedData() });
+    const lines = await run({ data: watchedData() }, '<html><body>no table here</body></html>');
     expect(lines).toEqual([
       'check-models: overview indisponible (table Legacy introuvable (0 ligne)) — diagnostic API seul.',
       DEGRADED_OK,
@@ -1196,9 +1481,8 @@ describe('main (orchestration, non bloquant)', () => {
     expect(DEGRADED_OK).not.toContain('retiré ni');
   });
 
-  it('degrades (never a false OK) when the overview renders a table truncated to 10 lines', async () => {
-    lightpandaFetch.mockResolvedValueOnce(truncatedLegacyMd(10));
-    const lines = await run({ data: watchedData() });
+  it('degrades (never a false OK) when the overview serves a table truncated to 6 rows', async () => {
+    const lines = await run({ data: watchedData() }, legacyHtml(truncatedLegacyRows(6)));
     expect(lines).toEqual([
       'check-models: overview indisponible (table Legacy partielle : 6 modèles lus, au moins 20 attendus) — diagnostic API seul.',
       DEGRADED_OK,
@@ -1206,8 +1490,8 @@ describe('main (orchestration, non bloquant)', () => {
   });
 
   it('degrades when a sentinel row is missing from the Legacy table', async () => {
-    lightpandaFetch.mockResolvedValueOnce(legacyMdWithout('mistral\\-moderation\\-2411'));
-    const lines = await run({ data: watchedData() });
+    const page = legacyHtml(legacyRowsWithout('mistral-moderation-2411'));
+    const lines = await run({ data: watchedData() }, page);
     expect(lines).toEqual([
       'check-models: overview indisponible (table Legacy partielle : sentinelle(s) absente(s) mistral-moderation-2411) — diagnostic API seul.',
       DEGRADED_OK,

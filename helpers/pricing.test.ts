@@ -32,8 +32,8 @@ describe('resolvePricing', () => {
     expect(resolvePricing('mistral-large-4-0')).toEqual(MODEL_PRICING['mistral-large-4']);
     expect(resolvePricing('mistral-large-4')).toEqual(MODEL_PRICING['mistral-large-4']);
     expect(MODEL_PRICING['mistral-large-4']).toEqual({
-      inputPerMillion: 1.36,
-      outputPerMillion: 4.18,
+      inputPerMillion: 0.7,
+      outputPerMillion: 2.1,
       unit: 'tokens',
     });
   });
@@ -357,8 +357,8 @@ describe('PRICING_SOURCES', () => {
     }
   });
 
-  it('points OCR 4 at the card of the model actually sent (OCR 4.0)', () => {
-    expect(PRICING_SOURCES['mistral-ocr-4']).toBe('https://docs.mistral.ai/models/ocr-4-0');
+  it('points OCR 4 at the card of the model actually sent (OCR 4.1)', () => {
+    expect(PRICING_SOURCES['mistral-ocr-4']).toBe('https://docs.mistral.ai/models/ocr-4-1');
   });
 });
 
