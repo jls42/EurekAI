@@ -752,8 +752,13 @@ describe('modelOptionLabel', () => {
       'voxtral-small-transcribe-3-0',
       'Small Transcribe 3 — $0.0040 settings.perMinute · settings.preview',
     ],
+    [
+      'voxtral-small-transcribe-3-1',
+      'Small Transcribe 3.1 — $0.0040 settings.perMinute · settings.preview',
+    ],
     ['voxtral-mini-tts-2603', 'Voxtral TTS — $16 settings.perMChars'],
     ['voxtral-mini-tts-3-0', 'Voxtral TTS 3 — $13 settings.perMChars · settings.preview'],
+    ['voxtral-mini-tts-3-1', 'Voxtral TTS 3.1 — $13 settings.perMChars · settings.preview'],
     ['mistral-ocr-4-1', 'OCR 4 — $4 settings.perKPages'],
     ['mistral-ocr-2512', 'OCR 3 — $2 settings.perKPages'],
     [

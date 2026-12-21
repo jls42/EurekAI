@@ -72,6 +72,7 @@ export const MODEL_PRICING: Record<string, ModelPricing> = {
   // et Mini Transcribe 3 0,003 $/min au lieu de 0,0035 ; Small Transcribe 3 n'avait aucun tarif.
   // `voxtral-mini-transcribe-realtime-3-0` (temps réel, 0,008 $/min) tomberait sur 'voxtral-mini' :
   // l'app ne l'envoie pas (pas de transcription en flux).
+  // Voxtral 3.1 (2026-12-21) : mêmes prix, mêmes clés (`-3` couvre `-3-1` ; page Pricing relue ce jour).
   'voxtral-mini-tts-3': { inputPerMillion: 13, outputPerMillion: 0, unit: 'characters' },
   'voxtral-mini-transcribe-3': perMinute(0.0035),
   'voxtral-small-transcribe-3': perMinute(0.004),

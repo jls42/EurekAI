@@ -74,6 +74,9 @@ describe('resolvePricing', () => {
     ['voxtral-mini-transcribe-3', 'voxtral-mini-transcribe-3'],
     ['voxtral-small-transcribe-3-0', 'voxtral-small-transcribe-3'],
     ['voxtral-mini-tts-3-0', 'voxtral-mini-tts-3'],
+    // Voxtral 3.1 (2026-12-21) : mêmes prix que la 3.0, mêmes clés.
+    ['voxtral-small-transcribe-3-1', 'voxtral-small-transcribe-3'],
+    ['voxtral-mini-tts-3-1', 'voxtral-mini-tts-3'],
   ])('resolves Voxtral 3 %s to its own pricing (%s, longer prefix wins)', (model, key) => {
     expect(resolvePricing(model)).toEqual(MODEL_PRICING[key]);
   });
@@ -171,6 +174,7 @@ describe('calculateCost', () => {
     ['voxtral-mini-2602', 0.003],
     ['voxtral-mini-transcribe-3-0', 0.0035],
     ['voxtral-small-transcribe-3-0', 0.004],
+    ['voxtral-small-transcribe-3-1', 0.004],
   ])('one minute of audio with %s costs its per-minute price', (model, perMinute) => {
     expect(calculateCost({ promptAudioSeconds: 60, model })).toBeCloseTo(perMinute, 12);
   });

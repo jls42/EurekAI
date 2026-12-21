@@ -214,7 +214,7 @@ export const nl: Record<string, string> = {
   'settings.stt': 'Transcriptie',
   'settings.sttHint': 'Spraakinvoer en mondelinge antwoorden in de mondelinge quiz.',
   'settings.ttsHint':
-    'Podcast, mondelinge quiz, dictee en voorlezen. TTS 3 (previewversie): eigen stemmen in meer talen, maar losse dicteewoorden worden minder goed uitgesproken.',
+    'Podcast, mondelinge quiz, dictee en voorlezen. TTS 3 en 3.1 (previewversie): eigen stemmen in meer talen, maar losse dicteewoorden worden minder goed uitgesproken.',
   'settings.perMinute': 'per minuut',
   'settings.preview': 'Previewversie',
 

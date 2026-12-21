@@ -360,6 +360,13 @@ const MISTRAL_5 = [
   ['mistral-5-nano', 'mistral-5-0-nano'],
 ].flatMap((ids) => family(ids));
 
+// Voxtral 3.1 (sorti le 2026-12-21) : les 2 modèles proposés dans les Réglages, sans alias ce
+// jour-là, ajoutés aux mêmes instantanés antérieurs. L'arrivée réelle, capacités comprises, est
+// rejouée plus bas (VOXTRAL_2026_12_21).
+const VOXTRAL_31 = [['voxtral-small-transcribe-3-1'], ['voxtral-mini-tts-3-1']].flatMap((ids) => {
+  return family(ids);
+});
+
 // Instantané COMPLET de GET /v1/models du 2026-09-25 (53 entrées, ordre réel, champs id / aliases /
 // deprecation) : `family` reproduit EXACTEMENT chaque entrée à partir de son groupe (vérifié sur la
 // capture). À rafraîchir quand une source unique (OCR_MODELS, MODERATION_MODEL, MISTRAL_LARGE_4,
@@ -400,7 +407,7 @@ const REAL_MODELS = [
   ['voxtral-mini-tts-3-0', 'voxtral-mini-tts-3'],
 ]
   .flatMap((ids) => family(ids))
-  .concat(MISTRAL_5);
+  .concat(MISTRAL_5, VOXTRAL_31);
 
 // Les 14 capacités de GET /v1/models, dans l'ordre réel de la réponse du 2026-10-21.
 const CAPABILITY_KEYS = [
@@ -521,6 +528,53 @@ const REAL_GROUPS_2026_10_21: [string[], Record<string, boolean>][] = [
 const REAL_MODELS_2026_10_21 = REAL_GROUPS_2026_10_21.flatMap(([ids, c]) => {
   return familyWithCaps(ids, c);
 });
+
+// Entrées Voxtral RÉELLES de GET /v1/models du 2026-12-21, jour de l'arrivée de Voxtral 3.1 (21
+// entrées en 12 groupes ; les autres familles n'avaient pas bougé pour ces veilles). Aucun alias ne
+// pointe encore vers la 3.1. Les modèles Voxtral 2 portent leur date de retrait.
+const VOXTRAL_2_END = '2027-02-28T12:00:00Z';
+const VOXTRAL_2026_12_21 = [
+  ...familyWithCaps(
+    ['voxtral-small-2507', 'voxtral-small-latest'],
+    caps('completion_chat', 'function_calling', 'audio'),
+  ),
+  ...familyWithCaps(
+    ['voxtral-mini-2602', 'voxtral-mini-latest'],
+    caps('audio_transcription'),
+    VOXTRAL_2_END,
+  ),
+  ...familyWithCaps(
+    ['voxtral-mini-transcribe-3', 'voxtral-mini-transcribe-3-0'],
+    caps('audio_transcription'),
+  ),
+  ...familyWithCaps(['voxtral-mini-transcribe-3-1'], caps('audio_transcription')),
+  ...familyWithCaps(
+    [
+      'voxtral-mini-transcribe-realtime-2602',
+      'voxtral-mini-realtime-2602',
+      'voxtral-mini-realtime-latest',
+    ],
+    caps('audio_transcription_realtime'),
+    VOXTRAL_2_END,
+  ),
+  ...familyWithCaps(
+    ['voxtral-mini-transcribe-realtime-3', 'voxtral-mini-transcribe-realtime-3-0'],
+    caps('audio_transcription_realtime'),
+  ),
+  ...familyWithCaps(['voxtral-mini-transcribe-realtime-3-1'], caps('audio_transcription_realtime')),
+  ...familyWithCaps(
+    ['voxtral-small-transcribe-3', 'voxtral-small-transcribe-3-0'],
+    caps('audio_transcription'),
+  ),
+  ...familyWithCaps(['voxtral-small-transcribe-3-1'], caps('audio_transcription')),
+  ...familyWithCaps(
+    ['voxtral-mini-tts-2603', 'voxtral-mini-tts-latest'],
+    caps('function_calling', 'fine_tuning', 'audio_speech'),
+    VOXTRAL_2_END,
+  ),
+  ...familyWithCaps(['voxtral-mini-tts-3-0', 'voxtral-mini-tts-3'], caps('audio_speech')),
+  ...familyWithCaps(['voxtral-mini-tts-3-1'], caps('audio_speech')),
+];
 
 // Informations des veilles par capacité (texte exact du script).
 const STT_HINT = "mesurer (WER, langues, prix) puis l'ajouter à STT_MODELS (helpers/stt-models.ts)";
@@ -1205,9 +1259,9 @@ describe('OCR 3 (mistral-ocr-2512) exclu des règles de retard et de famille', (
   });
 });
 
-describe('acceptance on the real /v1/models snapshot (2026-09-25, Large 4 du 2026-10-08, Voxtral 3 du 2026-10-21, Mistral 5 du 2026-12-17)', () => {
-  it('fixture: 65 entries, every watched model present', () => {
-    expect(REAL_MODELS).toHaveLength(65);
+describe('acceptance on the real /v1/models snapshot (2026-09-25, Large 4 du 2026-10-08, Voxtral 3 du 2026-10-21, Mistral 5 du 2026-12-17, Voxtral 3.1 du 2026-12-21)', () => {
+  it('fixture: 67 entries, every watched model present', () => {
+    expect(REAL_MODELS).toHaveLength(67);
     expect(findMissing(REAL_MODELS)).toEqual([]);
   });
 
@@ -1270,12 +1324,12 @@ describe('acceptance on the real /v1/models snapshot of 2026-10-21 (arrivée de 
     return { ...w, tracked: V1711_TRACKED.get(w.capability ?? '') ?? w.tracked };
   });
 
-  // Instantané du jour + Mistral 5, sorti après : tout modèle surveillé aujourd'hui y figure.
-  const withMistral5 = [...REAL_MODELS_2026_10_21, ...MISTRAL_5];
+  // Instantané du jour + Mistral 5 et Voxtral 3.1, sortis après : tout modèle surveillé y figure.
+  const withLater = [...REAL_MODELS_2026_10_21, ...MISTRAL_5, ...VOXTRAL_31];
 
-  it('fixture: 62 entries, every watched model present once Mistral 5 is added', () => {
+  it('fixture: 62 entries, every watched model present once later releases are added', () => {
     expect(REAL_MODELS_2026_10_21).toHaveLength(62);
-    expect(findMissing(withMistral5)).toEqual([]);
+    expect(findMissing(withLater)).toEqual([]);
   });
 
   it('v1.7.11 stayed silent: Voxtral aliases current, family watch on moderation only', () => {
@@ -1306,10 +1360,40 @@ describe('acceptance on the real /v1/models snapshot of 2026-10-21 (arrivée de 
   });
 
   it('shipped sources (STT_MODELS, TTS_MODELS) → no information, nothing at all, any order', () => {
-    for (const list of [withMistral5, [...withMistral5].reverse()]) {
+    for (const list of [withLater, [...withLater].reverse()]) {
       expect(findUntrackedFamilyModels(list, REAL_LEGACY)).toEqual([]);
       expect(collectFindings(list, REAL_LEGACY)).toEqual([]);
     }
+  });
+});
+
+// Arrivée de Voxtral 3.1 (2026-12-21) : la v1.7.19 a signalé les 3 nouveaux modèles hors temps réel.
+describe('acceptance on the real Voxtral entries of 2026-12-21 (arrivée de Voxtral 3.1)', () => {
+  const V31 = /-3-1$/;
+  // Veilles réglées comme la v1.7.19 : les mêmes sources, sans les modèles 3.1.
+  const v1719Watches = FAMILY_WATCHES.map((w) => {
+    return { ...w, tracked: w.tracked.filter((id) => !V31.test(id)) };
+  });
+
+  it('fixture: 21 entries, 4 of them Voxtral 3.1 (realtime included)', () => {
+    expect(VOXTRAL_2026_12_21).toHaveLength(21);
+    expect(VOXTRAL_2026_12_21.filter((m) => V31.test(m.id))).toHaveLength(4);
+  });
+
+  it('watches of v1.7.19 → exactly the 3 non-realtime 3.1 models', () => {
+    expect(findUntrackedFamilyModels(VOXTRAL_2026_12_21, REAL_LEGACY, v1719Watches)).toEqual([
+      sttInfo('voxtral-mini-transcribe-3-1'),
+      sttInfo('voxtral-small-transcribe-3-1'),
+      ttsInfo('voxtral-mini-tts-3-1'),
+    ]);
+  });
+
+  // Mini Transcribe 3.1 n'est pas proposé (« 17:89 » pour l'année 1789 en allemand) : il reste
+  // signalé, rappel de le remesurer.
+  it('shipped sources → only Mini Transcribe 3.1, measured and left out', () => {
+    expect(findUntrackedFamilyModels(VOXTRAL_2026_12_21, REAL_LEGACY)).toEqual([
+      sttInfo('voxtral-mini-transcribe-3-1'),
+    ]);
   });
 });
 
@@ -1440,7 +1524,7 @@ describe('main (orchestration, non bloquant)', () => {
   });
 
   it('on the real snapshot of 2026-10-21 (Voxtral 3, capabilities): OK and nothing else', async () => {
-    const lines = await run({ data: [...REAL_MODELS_2026_10_21, ...MISTRAL_5] });
+    const lines = await run({ data: [...REAL_MODELS_2026_10_21, ...MISTRAL_5, ...VOXTRAL_31] });
     expect(lines).toEqual([
       `check-models: ${WATCHED_MODELS.length} modèles surveillés OK (aucun absent, ambigu, déprécié, retiré ni en retard non assumé).`,
     ]);
