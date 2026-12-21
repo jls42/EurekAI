@@ -13,6 +13,7 @@ import {
 
 const SPEECH_V1 = 'voxtral-mini-tts-2603';
 const TTS_3 = 'voxtral-mini-tts-3-0';
+const TTS_31 = 'voxtral-mini-tts-3-1';
 
 // Catalogue RÉEL de GET /v1/audio/voices du 2026-10-21 (68 voix) : [slug, voix personnelle (userId
 // non nul), `kind` brut de l'API]. Le prédicat lit `kind` depuis le SDK 3 ; le même catalogue sans
@@ -99,17 +100,21 @@ describe('tts-models', () => {
     expect(DEFAULT_TTS_MODEL).toBe(SPEECH_V1);
   });
 
-  it('TTS_MODELS liste le défaut en tête, puis TTS 3', () => {
-    expect(TTS_MODELS).toEqual([SPEECH_V1, TTS_3]);
+  it('TTS_MODELS liste le défaut en tête, puis TTS 3 et TTS 3.1', () => {
+    expect(TTS_MODELS).toEqual([SPEECH_V1, TTS_3, TTS_31]);
     expect(TTS_MODELS[0]).toBe(DEFAULT_TTS_MODEL);
   });
 
   it('TTS_MODEL_LABELS mappe chaque id vers son nom produit', () => {
-    expect(TTS_MODEL_LABELS).toEqual({ [SPEECH_V1]: 'Voxtral TTS', [TTS_3]: 'Voxtral TTS 3' });
+    expect(TTS_MODEL_LABELS).toEqual({
+      [SPEECH_V1]: 'Voxtral TTS',
+      [TTS_3]: 'Voxtral TTS 3',
+      [TTS_31]: 'Voxtral TTS 3.1',
+    });
   });
 
-  it('préversion : TTS 3 (Public Preview), jamais le défaut', () => {
-    expect([...TTS_PREVIEW_MODELS]).toEqual([TTS_3]);
+  it('préversions : TTS 3 et TTS 3.1 (Public Preview), jamais le défaut', () => {
+    expect([...TTS_PREVIEW_MODELS]).toEqual([TTS_3, TTS_31]);
     expect(TTS_PREVIEW_MODELS.has(DEFAULT_TTS_MODEL)).toBe(false);
   });
 
@@ -169,9 +174,9 @@ describe('tts-models', () => {
       }
     });
 
-    it('TTS 3 accepte tout le catalogue, ivc comme pvc', () => {
+    it.each([TTS_3, TTS_31] as const)('%s accepte tout le catalogue, ivc comme pvc', (model) => {
       for (const { slug, custom, kind } of catalogVoices) {
-        expect(voiceSupportsTtsModel({ slug, custom, kind }, TTS_3), String(slug)).toBe(true);
+        expect(voiceSupportsTtsModel({ slug, custom, kind }, model), String(slug)).toBe(true);
       }
     });
 

@@ -9,7 +9,11 @@ import type { MistralVoice } from './voice-types.js';
 const VOXTRAL_TTS_2603 = 'voxtral-mini-tts-2603';
 
 /** Modèles proposés. Ordre = ordre d'affichage du sélecteur ; le défaut en tête. */
-export const TTS_MODELS = [VOXTRAL_TTS_2603, 'voxtral-mini-tts-3-0'] as const;
+export const TTS_MODELS = [
+  VOXTRAL_TTS_2603,
+  'voxtral-mini-tts-3-0',
+  'voxtral-mini-tts-3-1',
+] as const;
 
 export type TtsModel = (typeof TTS_MODELS)[number];
 
@@ -20,14 +24,16 @@ export type TtsModel = (typeof TTS_MODELS)[number];
 export const TTS_MODEL_LABELS: Record<TtsModel, string> = {
   'voxtral-mini-tts-2603': 'Voxtral TTS',
   'voxtral-mini-tts-3-0': 'Voxtral TTS 3',
+  'voxtral-mini-tts-3-1': 'Voxtral TTS 3.1',
 };
 
 /**
- * Modèles en « Public Preview » chez Mistral (fiche du 2026-10-20) : proposés en option, signalés
+ * Modèles en « Public Preview » chez Mistral (fiches du 2026-10-20 et du 2026-12-21) : proposés en option, signalés
  * « préversion » dans le sélecteur, jamais par défaut tant qu'ils ne sont pas GA.
  */
 export const TTS_PREVIEW_MODELS: ReadonlySet<TtsModel> = new Set<TtsModel>([
   'voxtral-mini-tts-3-0',
+  'voxtral-mini-tts-3-1',
 ]);
 
 /**
@@ -48,6 +54,12 @@ export const TTS_PREVIEW_MODELS: ReadonlySet<TtsModel> = new Set<TtsModel>([
  * naturalité ne se mesure qu'à l'écoute : passer TTS 3 par défaut exige le statut GA, une nouvelle
  * mesure de la dictée et l'écoute du propriétaire (échantillons à l'aveugle dans
  * `output/voxtral3-corpus/2026-10-21/echantillons/`).
+ *
+ * Voxtral TTS 3.1 (`voxtral-mini-tts-3-1`, 2026-12-21, Public Preview, même tarif) : option aussi, il
+ * accepte les 69 voix du catalogue, mais le défaut de la dictée demeure. Mesure du jour (critères
+ * écrits avant, `output/voxtral3-corpus/2026-12-21/`), mots seuls : 2603 57/64, 3.0 48/64, 3.1 50/64
+ * (« siècle » → « septième siècle »). Le champ `language` de l'API, lu par la SEULE 3.1 (2603 et 3.0
+ * le refusent en 400, code 3051), n'y change rien (46/64) : `textToSpeech` ne l'envoie pas.
  */
 export const DEFAULT_TTS_MODEL: TtsModel = VOXTRAL_TTS_2603;
 
@@ -68,7 +80,7 @@ export function normalizeTtsModel(v: unknown): TtsModel {
  * l'API). Mesuré le 2026-10-21 : `voxtral-mini-tts-2603` refuse une voix `pvc` (preset Voxtral 3)
  * en HTTP 400, code 3051, « voice is not supported for speech v1 », alors que le catalogue
  * `/v1/audio/voices` en renvoie 36 depuis le 2026-10-20 (seules voix es, pt, it, nl, de, hi, ar).
- * `voxtral-mini-tts-3-0` accepte les deux sortes de voix.
+ * `voxtral-mini-tts-3-0` et `voxtral-mini-tts-3-1` acceptent les deux sortes de voix.
  */
 const SPEECH_V1_MODELS: ReadonlySet<TtsModel> = new Set<TtsModel>([VOXTRAL_TTS_2603]);
 

@@ -9,6 +9,7 @@ export const STT_MODELS = [
   'voxtral-mini-2602',
   'voxtral-mini-transcribe-3-0',
   'voxtral-small-transcribe-3-0',
+  'voxtral-small-transcribe-3-1',
 ] as const;
 
 export type SttModel = (typeof STT_MODELS)[number];
@@ -23,15 +24,17 @@ export const STT_MODEL_LABELS: Record<SttModel, string> = {
   'voxtral-mini-2602': 'Mini Transcribe 2',
   'voxtral-mini-transcribe-3-0': 'Mini Transcribe 3',
   'voxtral-small-transcribe-3-0': 'Small Transcribe 3',
+  'voxtral-small-transcribe-3-1': 'Small Transcribe 3.1',
 };
 
 /**
- * Modèles en « Public Preview » chez Mistral (fiches du 2026-10-20) : proposés en option, signalés
+ * Modèles en « Public Preview » chez Mistral (fiches du 2026-10-20 et du 2026-12-21) : proposés en option, signalés
  * « préversion » dans le sélecteur, jamais par défaut tant qu'ils ne sont pas GA.
  */
 export const STT_PREVIEW_MODELS: ReadonlySet<SttModel> = new Set<SttModel>([
   'voxtral-mini-transcribe-3-0',
   'voxtral-small-transcribe-3-0',
+  'voxtral-small-transcribe-3-1',
 ]);
 
 /**
@@ -49,6 +52,12 @@ export const STT_PREVIEW_MODELS: ReadonlySet<SttModel> = new Set<SttModel>([
  * pour les trois ; latence médiane 288 ms (2602), 272 ms (Mini 3), 402 ms (Small 3). Aucun gain
  * mesurable sur une parole de synthèse propre : passer l'un d'eux par défaut exige le statut GA et
  * une mesure sur de vraies voix d'enfant.
+ *
+ * Voxtral 3.1 (2026-12-21, Public Preview, mêmes tarifs que la 3.0 ; critères écrits avant,
+ * `output/voxtral3-corpus/2026-12-21/`) : Small Transcribe 3.1 fait jeu égal avec Transcribe 2 →
+ * option. **Mini Transcribe 3.1 (`voxtral-mini-transcribe-3-1`) est écarté** : en allemand il écrit
+ * l'année 1789 comme une heure (« Ich glaube, es ist 17:89. », 7 fois sur 7 ; Transcribe 2, Mini 3.0
+ * et Small 3.1 : jamais). `check-models` continue donc de le signaler ; remesurer avant de l'ajouter.
  *
  * Ne JAMAIS renommer un id persisté (`voxtral-mini-transcribe-3-0` → `voxtral-mini-transcribe-3`,
  * synonyme listé par `/v1/models`) sans table de correspondance : `normalizeSttModel` rabattrait les
