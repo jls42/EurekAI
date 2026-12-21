@@ -220,7 +220,7 @@ export const fr: Record<string, string> = {
   'settings.stt': 'Transcription',
   'settings.sttHint': 'Entrée vocale et réponses orales du quiz vocal.',
   'settings.ttsHint':
-    'Podcast, quiz vocal, dictée et lecture à voix haute. TTS 3 (préversion) : voix natives dans plus de langues, mais mots isolés de la dictée moins bien prononcés.',
+    'Podcast, quiz vocal, dictée et lecture à voix haute. TTS 3 et 3.1 (préversion) : voix natives dans plus de langues, mais mots isolés de la dictée moins bien prononcés.',
   'settings.perMinute': 'par minute',
   'settings.preview': 'Préversion',
 

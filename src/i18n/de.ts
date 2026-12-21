@@ -220,7 +220,7 @@ export const de: Record<string, string> = {
   'settings.stt': 'Transkription',
   'settings.sttHint': 'Spracheingabe und mündliche Antworten im Sprach-Quiz.',
   'settings.ttsHint':
-    'Podcast, Sprach-Quiz, Diktat und Vorlesen. TTS 3 (Vorschau): muttersprachliche Stimmen in mehr Sprachen, spricht einzelne Diktatwörter aber weniger zuverlässig aus.',
+    'Podcast, Sprach-Quiz, Diktat und Vorlesen. TTS 3 und 3.1 (Vorschau): muttersprachliche Stimmen in mehr Sprachen, sprechen einzelne Diktatwörter aber weniger zuverlässig aus.',
   'settings.perMinute': 'pro Minute',
   'settings.preview': 'Vorschau',
 

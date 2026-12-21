@@ -211,7 +211,7 @@ export const it: Record<string, string> = {
   'settings.stt': 'Trascrizione',
   'settings.sttHint': 'Input vocale e risposte orali del quiz vocale.',
   'settings.ttsHint':
-    'Podcast, quiz vocale, dettato e lettura ad alta voce. TTS 3 (anteprima): voci native in più lingue, ma pronuncia peggio le parole isolate del dettato.',
+    'Podcast, quiz vocale, dettato e lettura ad alta voce. TTS 3 e 3.1 (anteprima): voci native in più lingue, ma pronunciano peggio le parole isolate del dettato.',
   'settings.perMinute': 'al minuto',
   'settings.preview': 'Anteprima',
 
