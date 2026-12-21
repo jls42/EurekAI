@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="README-en.md">🇬🇧 English</a> · <a href="README-es.md">🇪🇸 Spanish</a> · <a href="README-pt.md">🇧🇷 Portuguese</a> · <a href="README-de.md">🇩🇪 German</a> · <a href="README-it.md">🇮🇹 Italian</a> · <a href="README-nl.md">🇳🇱 Dutch</a> · <a href="README-ar.md">🇸🇦 Arabic</a><br>
-  <a href="README-hi.md">🇮🇳 Hindi</a> · <a href="README-zh.md">🇨🇳 Chinese</a> · <a href="README-ja.md">🇯🇵 Japanese</a> · <a href="README-ko.md">🇰🇷 Korean</a> · <a href="README-pl.md">🇵🇱 Polish</a> · <a href="README-ro.md">🇷🇴 Romanian</a> · <a href="README-sv.md">🇸🇪 Swedish</a>
+  <a href="README-en.md">🇬🇧 English</a> · <a href="README-es.md">🇪🇸 Español</a> · <a href="README-pt.md">🇧🇷 Português</a> · <a href="README-de.md">🇩🇪 Deutsch</a> · <a href="README-it.md">🇮🇹 Italiano</a> · <a href="README-nl.md">🇳🇱 Nederlands</a> · <a href="README-ar.md">🇸🇦 العربية</a><br>
+  <a href="README-hi.md">🇮🇳 हिन्दी</a> · <a href="README-zh.md">🇨🇳 中文</a> · <a href="README-ja.md">🇯🇵 日本語</a> · <a href="README-ko.md">🇰🇷 한국어</a> · <a href="README-pl.md">🇵🇱 Polski</a> · <a href="README-ro.md">🇷🇴 Română</a> · <a href="README-sv.md">🇸🇪 Svenska</a>
 </p>
 
 <p align="center">
@@ -40,23 +40,23 @@
 
 ## The Story — Why EurekAI?
 
-**EurekAI** was born during the [Mistral AI Worldwide Hackathon](https://luma.com/mistralhack-online) ([official website](https://worldwide-hackathon.mistral.ai/)) (March 2026). I needed a project idea — and it came from something very practical: I regularly help my daughter prepare for tests, and I thought it should be possible to make that more fun and interactive with AI.
+**EurekAI** was born during the [Mistral AI Worldwide Hackathon](https://luma.com/mistralhack-online) ([official website](https://worldwide-hackathon.mistral.ai/)) (March 2026). I needed a project idea — and it came from something very concrete: I regularly help my daughter prepare for tests, and I thought it must be possible to make studying more fun and interactive using AI.
 
-The goal: take **any input** — a photo of a lesson, pasted text, a voice recording, a web search — and turn it into **study notes, flashcards, quizzes, podcasts, fill-in-the-blank exercises, illustrations, and more**. All powered by models from Mistral AI, a French company, making EurekAI naturally suited to French-speaking students.
+The goal: take **any input** — a photo of a lesson, copied-and-pasted text, a voice recording, a web search — and turn it into **study notes, flashcards, quizzes, podcasts, fill-in-the-blank exercises, illustrations, and more**. All powered by models from Mistral AI, a French company, making EurekAI naturally well suited for students educated in French.
 
-The [initial prototype](https://github.com/jls42/worldwide-hackathon.mistral.ai) was designed in 48h during the hackathon as a proof of concept built on Mistral services — already functional, but limited. Since then, EurekAI has grown into a full-fledged project: fill-in-the-blank exercises, exercise navigation, web scraping, configurable parental moderation, thorough code review, and much more. All the code is AI-generated — mainly with [Claude Code](https://code.claude.com/), with some contributions through [Codex](https://openai.com/codex/) and [Gemini CLI](https://geminicli.com/).
+The [initial prototype](https://github.com/jls42/worldwide-hackathon.mistral.ai) was built in 48 hours during the hackathon as a proof of concept using Mistral services — already working, though limited. Since then, EurekAI has grown into a full-fledged project: fill-in-the-blank exercises, exercise navigation, web scraping, configurable parental moderation, thorough code reviews, and much more. All of the code is AI-generated — mainly with [Claude Code](https://code.claude.com/), with a few contributions via [Codex](https://openai.com/codex/) and [Gemini CLI](https://geminicli.com/).
 
 ---
 
 ## Overview
 
 <p align="center">
-  <img src="docs/screenshots/eurekai-tour.gif" alt="Guided tour of EurekAI: sources, study notes, quizzes, flashcards, illustrations" width="820" />
+  <img src="docs/screenshots/eurekai-tour.gif" alt="EurekAI guided tour: sources, study notes, quiz, flashcards, illustrations" width="820" />
 </p>
 
 | | |
 |---|---|
-| ![Dashboard](docs/screenshots/dashboard.webp)<br>**Dashboard** — recent generations, estimated cost per card and project total, “Auto — Magic!” button | ![Sources](docs/screenshots/sources.webp)<br>**Sources** — photo/PDF/text/voice/web import, one-click generation, instruction detection |
+| ![Dashboard](docs/screenshots/dashboard.webp)<br>**Dashboard** — recent generations, estimated cost per card and project total, "Auto — Magic!" button | ![Sources](docs/screenshots/sources.webp)<br>**Sources** — photo/PDF/text/voice/web import, one-click generation, study prompt detection |
 
 Each imported source displays its [OCR confidence score, moderation status, and estimated cost](docs/screenshots/sources-list.webp).
 
@@ -64,18 +64,18 @@ Each imported source displays its [OCR confidence score, moderation status, and 
 
 | | |
 |---|---|
-| ![Study notes](docs/screenshots/notes.gif)<br>**Study notes** — key points, vocabulary, sourced quotes, audio playback by section | ![Quiz](docs/screenshots/quiz.gif)<br>**Multiple-choice quiz** — one correct answer per question, immediate feedback with explanations, step-by-step navigation |
-| ![Flashcards](docs/screenshots/flashcards.gif)<br>**Flashcards** — flip the card, then self-assess with “I knew it / I didn't know it” | ![Fill-in-the-blank exercises](docs/screenshots/fillblank.gif)<br>**Fill-in-the-blank exercises** — hints on demand, forgiving answer validation |
-| ![Dictation](docs/screenshots/dictation.gif)<br>**Dictation** — word dictated aloud, strict letter-by-letter correction | ![Voice quiz](docs/screenshots/vocal-quiz.gif)<br>**Voice quiz** — question read aloud, answer through the microphone |
-| ![Podcast](docs/screenshots/podcast.gif)<br>**Podcast** — two-voice mini-podcast, dialogue script available to read | ![Illustrations](docs/screenshots/illustrations.gif)<br>**Illustrations** — educational images generated by an Agent |
-| ![AI tutor](docs/screenshots/chat.gif)<br>**AI tutor** — chat grounded in course documents, explained answers, can generate quizzes and flashcards | |
+| ![Study Notes](docs/screenshots/notes.gif)<br>**Study Notes** — key points, vocabulary, sourced quotes, audio playback by section | ![Quiz](docs/screenshots/quiz.gif)<br>**Multiple-Choice Quiz** — single correct answer per question, instant feedback with explanation, step-by-step navigation |
+| ![Flashcards](docs/screenshots/flashcards.gif)<br>**Flashcards** — flip cards with "I knew it / I didn't know it" self-assessment | ![Fill-in-the-Blanks](docs/screenshots/fillblank.gif)<br>**Fill-in-the-Blanks** — on-demand hint, tolerant answer validation |
+| ![Dictation](docs/screenshots/dictation.gif)<br>**Dictation** — word dictated in audio, strict letter-by-letter grading | ![Voice Quiz](docs/screenshots/vocal-quiz.gif)<br>**Voice Quiz** — question read aloud, spoken answer via microphone |
+| ![Podcast](docs/screenshots/podcast.gif)<br>**Podcast** — 2-voice mini-podcast with readable dialogue script | ![Illustrations](docs/screenshots/illustrations.gif)<br>**Illustrations** — educational images generated by an Agent |
+| ![AI Tutor](docs/screenshots/chat.gif)<br>**AI Tutor** — chat grounded in course documents, explained answers, can generate quizzes and flashcards | |
 
 ### Getting Started
 
 | | |
 |---|---|
-| ![Profile selection](docs/screenshots/login.gif)<br>**Profile selection** — each child has their own space, avatar, and language | ![Profile creation](docs/screenshots/profile-create.gif)<br>**Profile creation** — age, avatar, parental PIN for children under 15 |
-| ![Course creation](docs/screenshots/course.gif)<br>**Course creation** — one project per lesson, ready to receive sources | ![Settings](docs/screenshots/settings.gif)<br>**Settings** — API status, AI model selection with displayed prices |
+| ![Profile Selection](docs/screenshots/login.gif)<br>**Profile Selection** — each child gets their own space, avatar, and language | ![Profile Creation](docs/screenshots/profile-create.gif)<br>**Profile Creation** — age, avatar, parental PIN for children under 15 |
+| ![Course Creation](docs/screenshots/course.gif)<br>**Course Creation** — one project per lesson, ready to receive sources | ![Settings](docs/screenshots/settings.gif)<br>**Settings** — API status, AI model selection with displayed pricing |
 
 ---
 
@@ -83,26 +83,26 @@ Each imported source displays its [OCR confidence score, moderation status, and 
 
 | | Feature | Description |
 |---|---|---|
-| 📷 | **File import** | Import your lessons — photo, PDF (via Mistral OCR with an averaged confidence score, tiers `high`/`medium`/`low`), or text file (TXT, MD). Upload sessions with per-file retries and individual progress |
-| 📝 | **Text input** | Type or paste any text directly |
-| 🎤 | **Voice input** | Record yourself — Voxtral STT transcribes your voice |
-| 🌐 | **Web / URL** | Paste a URL (direct scraping via Readability + Lightpanda) or enter a search (Mistral Agent web_search) |
-| 📄 | **Study notes** | Structured notes with key points, vocabulary, quotes, anecdotes |
-| 🃏 | **Flashcards** | Interactive Q&A cards, dialogue audio playback |
-| ❓ | **Multiple-choice quiz** | Questions with 4 choices and one correct answer, with adaptive review of mistakes (configurable count) |
-| ✏️ | **Fill-in-the-blank exercises** | Exercises to complete with hints and forgiving answer validation |
-| 🔤 | **Dictation** | Words dictated aloud (Voxtral TTS) from an imported list, keyboard input, strict letter-by-letter correction with an explained spelling rule |
-| 🎙️ | **Podcast** | Two-voice audio mini-podcast — default Mistral voices or custom voices (parents!) |
+| 📷 | **File Import** | Import your lessons — photo, PDF (via Mistral OCR with averaged confidence score, `high`/`medium`/`low` tiers), or text file (TXT, MD). Upload sessions with per-file retry and individual progress |
+| 📝 | **Text Input** | Type or paste any text directly |
+| 🎤 | **Voice Input** | Record yourself — Voxtral STT transcribes your voice |
+| 🌐 | **Web / URL** | Paste a URL (direct scraping via Readability + Lightpanda) or type a search query (Mistral web_search Agent) |
+| 📄 | **Study Notes** | Structured notes with key points, vocabulary, quotes, and fun facts |
+| 🃏 | **Flashcards** | Interactive Q&A cards with two-voice audio playback |
+| ❓ | **Multiple-Choice Quiz** | 4-option questions with a single correct answer and adaptive review of mistakes (configurable count) |
+| ✏️ | **Fill-in-the-Blanks** | Completion exercises with hints and tolerant validation |
+| 🔤 | **Dictation** | Words dictated in audio (Voxtral TTS) from an imported list, keyboard input, strict letter-by-letter grading with explained spelling rule |
+| 🎙️ | **Podcast** | 2-voice audio mini-podcast — default Mistral voices or custom voices (parents!) |
 | 🖼️ | **Illustrations** | Educational images generated by a Mistral Agent |
-| 🗣️ | **Voice quiz** | Questions read aloud (custom voice supported), spoken answers, AI verification |
-| 💬 | **AI tutor** | Contextual chat with your course documents, with tool calling |
-| 🧠 | **Automatic router** | A router based on `mistral-small-latest` analyzes the content and suggests a combination of generators from the 8 available types |
-| 🔁 | **Continuity across courses** | Imports, automatic generations, microphone recording, chat, web search, and read-aloud playback continue for their course when another is opened; a notification names the course when something finishes elsewhere |
-| 🔒 | **Parental controls** | Configurable moderation per profile (customizable categories), parental PIN, chat restrictions |
-| 🌍 | **Multilingual** | Interface available in 9 languages; AI generation can be directed in 15 languages through prompts |
-| 🔊 | **Read aloud** | Listen to study notes and flashcards (question/answer dialogue) via Mistral Voxtral TTS |
-| 💶 | **API cost tracking** | Transparent estimate of the € cost of each generation and source (tokens / characters / pages / audio seconds). Badge per card + total per project, visible in the dashboard |
-| 🎨 | **Per-profile theme** | Each profile chooses its `dark` or `light` theme — saved with the profile and reapplied whenever profiles are switched |
+| 🗣️ | **Voice Quiz** | Questions read aloud (custom voices supported), spoken answer, AI verification |
+| 💬 | **AI Tutor** | Contextual chat with your course documents, with tool calling |
+| 🧠 | **Automatic Router** | A `mistral-small-latest`-based router analyzes the content and suggests a combination of generators from the 8 available types |
+| 🔁 | **Cross-Course Continuity** | Imports, automatic generations, microphone recording, chat, web search, and read-aloud playback keep running for their course when you open another one; a notification names the course when a task finishes in the background |
+| 🔒 | **Parental Controls** | Configurable moderation per profile (customizable categories), parental PIN, chat restrictions |
+| 🌍 | **Multilingual** | Interface available in 9 languages; AI generation configurable in 15 languages via prompts |
+| 🔊 | **Read Aloud** | Listen to study notes and flashcards (Q&A dialogue) via Mistral Voxtral TTS |
+| 💶 | **API Cost Tracking** | Transparent € cost estimate for each generation and source (tokens / characters / pages / audio seconds). Badge per card + project total, visible in the dashboard |
+| 🎨 | **Per-Profile Theme** | Each profile chooses its `dark` or `light` theme — saved with the profile and reapplied every time you switch profiles |
 
 ---
 
@@ -134,84 +134,85 @@ Each imported source displays its [OCR confidence score, moderation status, and 
 
 ### Multimodal Input
 
-EurekAI accepts 4 types of sources, moderated according to the profile (moderation enabled by default for child and teen profiles):
+EurekAI accepts 4 types of sources, moderated according to the profile (moderation is enabled by default for child and teen profiles):
 
-- **File import** — JPG, PNG, or PDF files processed by Mistral OCR — **OCR 4.1** (`mistral-ocr-4-1`) by default, **OCR 3** (`mistral-ocr-2512`) available in Settings (cheaper, ~½ the cost; reads handwriting better) — for printed text, tables, and handwriting; or text files (TXT, MD) imported directly. Multi-file uploads use an **upload session** system: individual progress per file, retry failed files without resubmitting the others, dismiss the session when complete. OCR exposes an averaged **confidence score** (`average`, clamped to `[0,1]`, calculated from `averagePageConfidenceScore` returned by Mistral), displayed in the UI as a tier badge `high` / `medium` / `low` (thresholds ~0.9 / ~0.7) — warns without blocking if the scan is poor quality. The document copy sent to Mistral for OCR is deleted as soon as processing ends, even on failure.
-- **Free text** — Type or paste any content. Moderated before storage if moderation is enabled.
-- **Voice input** — Record audio in the browser. Transcribed by **Voxtral Mini Transcribe 2** (`voxtral-mini-2602`) by default; **Voxtral Mini Transcribe 3** and **Voxtral Small Transcribe 3** (Mistral preview) available in Settings. The interface language is passed to the model (`language`) to optimize recognition.
-- **Web / URL** — Paste one or more URLs to scrape content directly (Readability + Lightpanda for JS pages), or enter keywords for a web search through a Mistral Agent. The single field accepts both — URLs and keywords are separated automatically, and each result creates an independent source.
+- **File Import** — JPG, PNG, or PDF files processed by Mistral OCR — **OCR 4.1** (`mistral-ocr-4-1`) by default, **OCR 3** (`mistral-ocr-2512`) optional in Settings (cheaper, ~½ the cost; reads handwriting better) — for printed text, tables, and handwriting; or text files (TXT, MD) imported directly. Multi-file uploads use an **upload session** system: individual progress per file, retry failed files without re-submitting the rest, and dismiss the session once completed. OCR exposes an averaged **confidence score** (`average`, clamped to `[0,1]`, computed from `averagePageConfidenceScore` returned by Mistral), shown in the UI as a `high` / `medium` / `low` tier badge (thresholds ~0.9 / ~0.7) — warns without blocking if a scan is low quality. The copy of the document sent to Mistral for OCR is deleted as soon as processing finishes, even if it fails.
+- **Free Text** — Type or paste any content. Moderated before storage if moderation is enabled.
+- **Voice Input** — Record audio in the browser. Transcribed by **Voxtral Mini Transcribe 2** (`voxtral-mini-2602`) by default; **Voxtral Mini Transcribe 3**, **Voxtral Small Transcribe 3**, and **Voxtral Small Transcribe 3.1** (Mistral previews) optional in Settings. The interface language is passed to the model (`language`) to optimize recognition.
+- **Web / URL** — Paste one or more URLs to scrape content directly (Readability + Lightpanda for JS pages), or type keywords for a web search via a Mistral Agent. The single input field accepts both — URLs and keywords are automatically separated, and each result creates an independent source.
 
 ### AI Content Generation
 
-Eight types of generated learning material:
+Eight types of generated learning materials:
 
 | Generator | Model | Output |
 |---|---|---|
-| **Study notes** | `mistral-large-2512` | Title, summary, key points, vocabulary, quotes, anecdote |
+| **Study Notes** | `mistral-large-2512` | Title, summary, key points, vocabulary, quotes, fun fact |
 | **Flashcards** | `mistral-large-2512` | Q&A cards with source references (configurable count) |
-| **Multiple-choice quiz** | `mistral-large-2512` | Questions with 4 choices and one correct answer, explanations, adaptive review (configurable count) |
-| **Fill-in-the-blank exercises** | `mistral-large-2512` | Sentences to complete with hints, forgiving validation (Levenshtein) |
-| **Dictation** | `mistral-large-2512` + Voxtral TTS | Keywords dictated aloud (1 MP3/word) → keyboard input → strict correction (a missing accent counts as a mistake) with an explained rule |
-| **Podcast** | `mistral-large-2512` + Voxtral TTS | Two-voice script → MP3 audio |
+| **Multiple-Choice Quiz** | `mistral-large-2512` | 4-option questions with a single correct answer, explanations, adaptive review (configurable count) |
+| **Fill-in-the-Blanks** | `mistral-large-2512` | Sentences to complete with hints, tolerant validation (Levenshtein) |
+| **Dictation** | `mistral-large-2512` + Voxtral TTS | Key words dictated in audio (1 MP3/word) → keyboard input → strict grading (a missed accent counts as a mistake) with explained rule |
+| **Podcast** | `mistral-large-2512` + Voxtral TTS | 2-voice script → MP3 audio |
 | **Illustration** | Agent `mistral-large-2512` | Educational image via the `image_generation` tool |
-| **Voice quiz** | `mistral-large-2512` + Voxtral TTS + STT | TTS questions → STT answer → AI verification |
+| **Voice Quiz** | `mistral-large-2512` + Voxtral TTS + STT | TTS questions → STT answer → AI verification |
 
-### AI Chat Tutor
+### Chat AI Tutor
 
 A conversational tutor with full access to course documents:
 
 - Uses `mistral-large-2512`
 - **Tool calling**: can generate study notes, flashcards, quizzes, or fill-in-the-blank exercises during the conversation
-- History of 50 messages per course
-- Moderation if enabled for the profile: the message is checked, and flagged sources, sources whose checks failed, and sources not yet checked are excluded from the context and tools (checks for failed or unchecked sources are retried first, for up to 5 s)
+- 50-message history per course
+- Moderation when enabled for the profile: the message is checked, and flagged sources, sources whose check failed, and unchecked sources are excluded from context and tools (checking is first retried for failed or unchecked sources, for up to 5 s)
 
 ### Automatic Router
 
-The router uses `mistral-small-latest` to analyze source content and suggest the most relevant generators from the 8 available. The interface displays progress in real time: first an analysis phase, then individual generations with the option to cancel.
+The router uses `mistral-small-latest` to analyze source content and suggest the most relevant generators from the 8 available. The interface shows real-time progress: first an analysis phase, then individual generations with cancellation support.
 
-Auto runs on the server: it continues if the page is reloaded, another course is opened, or profiles are switched, and only one Auto runs per course at a time (a second tab joins the running one). The server starts at most 3 generations simultaneously per Mistral key. Each completed generation gets its own message, then a final summary appears once; if it finishes while another course is displayed, the message names its course. An individually canceled generation does not count as a failure in the summary. “Cancel all” stops the course's entire batch, with a single message. If the server restarts during an Auto run, it is marked as interrupted, with a “Resume” button that restarts only the unfinished generations without repeating the analysis.
+Auto runs on the server: it continues if the page is reloaded, if you open another course, or if you switch profiles, and only one Auto runs per course at a time (a second tab joins the running one). The server runs at most 3 generations concurrently per Mistral API key. Each completed generation displays its message, followed by a single final summary; if it finishes while another course is open, the message names its course. A single canceled generation does not count as a failure in the summary. "Cancel all" stops the entire course batch with a single message. If the server restarts during an Auto run, it is marked as interrupted, with a "Resume" button that restarts only the unfinished generations without repeating the analysis.
 
-At most 3 long-running generations launched from the tab run simultaneously (individually launched generations, review cards): subsequent ones wait their turn, and a course opens without waiting for ongoing generations to finish.
+At most 3 long-running generations started from the tab run concurrently (one-by-one generations, review sheets): subsequent ones wait their turn, and opening a course does not wait for ongoing generations to finish.
 
 ### Adaptive Learning
 
-- **Quiz statistics**: tracks attempts and accuracy per question
-- **Quiz review**: generates 5-10 new questions targeting weak concepts, based on the original quiz's sources (the moderation guard applies to those same sources)
-- **Instruction detection**: detects study instructions ("I know my lesson if I can...") and prioritizes them in compatible text generators (study notes, flashcards, quizzes, fill-in-the-blank exercises). With moderation enabled, detection waits for source checks and reads only those deemed safe; the instruction retains its list of original sources: if one becomes flagged, the instruction is neither displayed nor applied, and if one is deleted, the instruction is erased. Its cost is counted
-### Safety & parental controls
+- **Quiz Statistics**: tracks attempts and accuracy per question
+- **Quiz Review**: generates 5-10 new questions targeting weak concepts, based on the original quiz's sources (the moderation guard applies to those same sources)
+- **Study Prompt Detection**: detects study instructions ("I know my lesson if I can...") and prioritizes them in compatible text generators (study notes, flashcards, quizzes, fill-in-the-blanks). When moderation is enabled, detection waits for source verification and only reads sources deemed safe; the study prompt keeps the list of its origin sources: if any of them becomes flagged, the prompt is neither displayed nor applied, and if any of them is deleted, the prompt is cleared. Its cost is tracked
+
+### Security & Parental Controls
 
 - **4 age groups**: child (≤10 years), teen (11-15), student (16-25), adult (26+)
-- **Content moderation**: `mistral-moderation-2603` (Mistral Moderation 2) with 11 available categories, 6 blocked by default for new child/teen profiles (`sexual`, `hate_and_discrimination`, `violence_and_threats`, `criminal`, `selfharm`, `jailbreaking`; `criminal` added after testing on 50 lessons, including history, with no false positives). Categories are customizable per profile in settings; Moderation 2 split the former “dangerous content” category into `dangerous` + `criminal` (existing profiles are migrated automatically, and blocked categories also apply to previously imported sources). Safe by default: if the model's response does not allow a blocked category to be checked, the content is rejected (“Moderation unavailable”); with moderation enabled, both generation and chat exclude flagged sources, sources whose checks failed, and sources being checked. A source that has never been checked (imported while moderation was disabled, or an older project linked to a profile) is checked before use. Moderation interrupted by a restart resumes at startup if the server key allows it; otherwise, like moderation that failed, it resumes when the project is opened or at the next generation. A “Recheck” button reruns the check on demand. With moderation enabled, until a source is deemed safe, its content is hidden from the child (preview, text, original document); a parent can display it with their PIN for a single viewing. Spoken answers in the voice quiz are moderated before being checked. Dated ID pinned in `helpers/moderation-model.ts`: the deprecated alias `-latest` is no longer listed by the API.
-- **Parental PIN**: SHA-256 hash, required for profiles under 15; at most 10 incorrect codes per quarter hour and per IP address (429 `rate_limited`). For a production deployment, use a slow, salted hash (Argon2id, bcrypt).
-- **Server data**: `/output` only exposes project media (audio, images, imported files); `profiles.json`, `config.json`, `projects.json` and `project.json` are never served
+- **Content moderation**: `mistral-moderation-2603` (Mistral Moderation 2) with 11 available categories, 6 blocked by default for new child/teen profiles (`sexual`, `hate_and_discrimination`, `violence_and_threats`, `criminal`, `selfharm`, `jailbreaking`; `criminal` added after measuring across 50 lessons, including history, with zero false positives). Categories customizable per profile in settings; Moderation 2 split the former "dangerous content" category into `dangerous` + `criminal` (existing profiles are migrated automatically, and blocked categories also apply to already-imported sources). Safe by default: if the model's response does not allow verifying a blocked category, the content is rejected ("Moderation unavailable"); with moderation enabled, both generation and chat exclude flagged sources, those whose check failed, and those currently being checked. An unchecked source (imported when moderation was disabled, or a legacy project attached to a profile) is checked before use. A moderation check interrupted by a restart is resumed on startup if the server key allows it; otherwise, like a failed moderation check, it is resumed when opening the project or on the next generation. A "Recheck" button restarts the check on demand. With moderation enabled, until a source is deemed safe, its content is hidden from the child (preview, text, original document); a parent can reveal it with their PIN, for a single viewing. Spoken answers in the voice quiz are moderated before being checked. Dated ID pinned in `helpers/moderation-model.ts`: the deprecated `-latest` alias is no longer listed by the API.
+- **Parental PIN**: SHA-256 hash, required for profiles under 15; at most 10 incorrect codes per 15 minutes per IP address (429 `rate_limited`). For a production deployment, plan to use a slow salted hash (Argon2id, bcrypt).
+- **Server data**: `/output` only serves project media (audio, images, imported files); `profiles.json`, `config.json`, `projects.json`, and `project.json` are never served
 - **Chat restrictions**: AI chat disabled by default for users under 16, can be enabled by parents
 
-### Multi-profile system
+### Multi-Profile System
 
 - Multiple profiles with name, age, avatar, language preferences
-- **Voices per profile** (`Profile.mistralVoices?: { host?, guest? }` — each role is optional) — each child can have their own pair of podcast/voice quiz voices
-- **Theme per profile** (`Profile.theme: 'dark' | 'light'`) — switches automatically when changing profiles, persisted in the backend
-- Projects linked to profiles via `profileId`; an older project without a profile is linked to the first profile that opens it, then moderated according to that profile
-- Cascading deletion: deleting a profile deletes all its projects
+- **Voices per profile** (`Profile.mistralVoices?: { host?, guest? }` — each role is optional) — each child can have their own podcast/voice quiz voice pair
+- **Theme per profile** (`Profile.theme: 'dark' | 'light'`) — automatically switches when changing profiles, persisted on the backend
+- Projects linked to profiles via `profileId`; a legacy project without a profile is attached to the first profile that opens it, then moderated according to that profile
+- Cascade deletion: deleting a profile deletes all of its projects
 
-### API cost tracking
+### API Cost Tracking
 
-Every billable Mistral call (chat, OCR, STT, TTS, agents), including instruction detection and spoken answers in the voice quiz, is instrumented to provide a **transparent** € estimate to the user. Moderation is free and is not counted. Agent tool fees are included: $0.03 per web search and $0.10 per generated image (Mistral rates), plus the tokens produced by these tools, which the estimate counts at the agent model's input rate.
+Every billable Mistral call (chat, OCR, STT, TTS, agents), including instruction detection and spoken answers in the voice quiz, is instrumented to provide a **transparent** € estimate to the user. Moderation, which is free, is not counted. Agent tool fees are included: $0.03 per web search and $0.10 per generated image (Mistral pricing), plus the tokens produced by those tools, which the estimate counts at the agent model's input rate.
 
-- **Source of truth**: `helpers/pricing.ts` — `MODEL_PRICING` by model prefix (e.g.: `mistral-large` → input 0.5 €/M tokens, output 1.5 €/M tokens), `PRICING_SOURCES` with Mistral documentation URLs for periodic re-scraping
+- **Source of truth**: `helpers/pricing.ts` — `MODEL_PRICING` by model prefix (e.g., `mistral-large` → input 0.5 €/M tokens, output 1.5 €/M tokens), `PRICING_SOURCES` with Mistral doc URLs for periodic re-scraping
 - **Supported units**: `tokens`, `characters` (TTS), `pages` (OCR), `audio-seconds` (STT) — conversion driven by `helpers/cost-calc.ts`
-- **Instrumentation chain**: `helpers/tracked-client.ts` (wraps the Mistral client) → `helpers/usage-context.ts` (AsyncLocalStorage) → `helpers/cost-calc.ts` → `helpers/cost-persist.ts` → `helpers/cost-middleware.ts` (injection into the HTTP response)
+- **Instrumentation pipeline**: `helpers/tracked-client.ts` (wraps the Mistral client) → `helpers/usage-context.ts` (AsyncLocalStorage) → `helpers/cost-calc.ts` → `helpers/cost-persist.ts` → `helpers/cost-middleware.ts` (injection into the HTTP response)
 - **UI**: cost badge per generation (`src/partials/cost-badge-gen.html`), per source (`cost-badge-src.html`), cumulative total in the dashboard (`Project.totalCost`)
-- **Endpoints**: `/generate/*` and `/sources/*` responses decorate the returned object (`Generation` / `Source`) with `estimatedCost`, `usage` and `costBreakdown`. `POST /generate/route` adds a `costDelta: number` field for the routing cost alone; `POST /detect-consigne` (`{consigne, costDelta}`) and spoken answer checking also return their `costDelta`. `GET /projects/:pid` returns the project enriched with `totalCost` (sum calculated from `costLog[]`) + the full history
+- **Endpoints**: `/generate/*` and `/sources/*` responses decorate the returned object (`Generation` / `Source`) with `estimatedCost`, `usage`, and `costBreakdown`. `POST /generate/route` adds a `costDelta: number` field for routing cost alone; `POST /detect-consigne` (`{consigne, costDelta}`) and spoken answer verification also return their `costDelta`. `GET /projects/:pid` returns the project enriched with `totalCost` (sum computed from `costLog[]`) + full history
 
-### TTS (Mistral Voxtral) & custom voices
+### TTS (Mistral Voxtral) & Custom Voices
 
-- **Mistral Voxtral TTS**: **Voxtral TTS** (`voxtral-mini-tts-2603`) by default, **Voxtral TTS 3** (`voxtral-mini-tts-3-0`, Mistral preview, native voices in more languages) available as an option in Settings; 100% Mistral speech synthesis, no additional key required. Only voices accepted by the selected model are offered: Voxtral TTS rejects voices added with Voxtral 3
-- **Custom voices**: parents can create their own voices through the Mistral Voices API (from an audio sample) and assign them to the host/guest roles — podcasts and voice quizzes are then read in a parent's voice, making the experience even more immersive for the child
+- **Mistral Voxtral TTS**: **Voxtral TTS** (`voxtral-mini-tts-2603`) by default, **Voxtral TTS 3** (`voxtral-mini-tts-3-0`) and **Voxtral TTS 3.1** (`voxtral-mini-tts-3-1`), Mistral previews with native voices in more languages, optional in Settings; 100% Mistral speech synthesis, no additional key required. Only voices accepted by the selected model are offered: Voxtral TTS rejects voices added with Voxtral 3
+- **Custom voices**: parents can create their own voices via the Mistral Voices API (from an audio sample) and assign them to the host/guest roles — podcasts and voice quizzes are then read with a parent's voice, making the experience even more immersive for the child
 - Two configurable voice roles: **host** (main narrator) and **guest** (second podcast voice)
-- Full catalog of Mistral voices available in settings, filterable by language
-- Playback (study sheet, podcast, dictation word) pauses when you leave its view and resumes where it stopped
-- Audio for reading flashcards aloud is created on first playback, then retained with their generation: it is neither recreated nor billed again on each return
+- Full Mistral voice catalog available in settings, filterable by language
+- Playback (study sheet, podcast, dictation word) pauses when leaving its view, and resumes where it left off
+- Read-aloud audio for flashcards is created on first listen, then saved in their generation: it is neither recreated nor re-billed on subsequent visits
 - Source markers (`[Source N]`) are not read aloud
 
 ### Internationalization
@@ -222,48 +223,49 @@ Every billable Mistral call (chat, OCR, STT, TTS, agents), including instruction
 
 ---
 
-## Technical stack
+## Tech Stack
 
 | Layer | Technology | Role |
 |---|---|---|
 | **Runtime** | Node.js + TypeScript 6.x | Server and type safety |
 | **Backend** | Express 5.x | REST API |
-| **Development server** | Vite 8.x (Rolldown) + tsx | HMR, Handlebars partials, proxy |
+| **Dev server** | Vite 8.x (Rolldown) + tsx | HMR, Handlebars partials, proxy |
 | **Frontend** | HTML + TailwindCSS 4.x + Alpine.js 3.x | Reactive interface, TypeScript compiled by Vite |
-| **Templating** | vite-plugin-handlebars | HTML composition through partials |
+| **Templating** | vite-plugin-handlebars | HTML composition via partials |
 | **AI** | Mistral AI SDK | Chat, OCR, STT, TTS, Agents, Moderation |
-| **TTS** | Mistral Voxtral TTS | `voxtral-mini-tts-2603` (optional Voxtral TTS 3), built-in speech synthesis |
+| **TTS** | Mistral Voxtral TTS | `voxtral-mini-tts-2603` (Voxtral TTS 3 and 3.1 optional), built-in speech synthesis |
 | **Icons** | Lucide 1.x | SVG icon library |
-| **Web scraping** | Readability + linkedom | Extraction of main web page content (Firefox Reader View technology) |
-| **Headless browser** | Lightpanda | Ultra-light headless browser (Zig + V8) for JS/SPA pages — scraping fallback |
+| **Web scraping** | Readability + linkedom | Main content extraction from web pages (Firefox Reader View tech) |
+| **Headless browser** | Lightpanda | Ultra-lightweight headless browser (Zig + V8) for JS/SPA pages — scraping fallback |
 | **Markdown** | Marked | Markdown rendering in chat |
 | **File uploads** | Multer 2.x | Multipart form handling |
 | **Audio** | ffmpeg-static | Audio segment concatenation |
 | **Tests** | Vitest | Unit tests — coverage measured by SonarCloud |
-| **Persistence** | JSON files | Dependency-free storage |
+| **Persistence** | JSON files | Zero-dependency storage |
 
 ---
 
-## Model reference
+## Model Reference
 
 | Model | Usage | Why |
 |---|---|---|
-| `mistral-large-2512` (Large 3, pinned default) | Study sheets, Flashcards, Podcasts, Quizzes, Fill-in-the-blank exercises, Chat, Voice quiz checking, Image Agent, Web Search Agent, Instruction detection | Best multilingual support + instruction following; pinned because the `mistral-large-latest` alias has served Large 4 since November 2026, which is too slow for our generations (Large 3 retirement announced for 30/04/2027) |
-| `mistral-5-0-flash` / `mistral-5-0-nano` (Mistral 5 Flash and Nano, optional, preview) | All generations and chat, selectable in Settings | Cheaper ($0.21 / $0.60 and $0.105 / $0.30 per M tokens); reasoning always enabled, billed as output; Mistral preview, with no option to opt out of data collection |
+| `mistral-large-2512` (Large 3, pinned default) | Study sheet, Flashcards, Podcast, Quiz, Fill-in-the-blanks, Chat, Voice quiz check, Image Agent, Web Search Agent, Instruction detection | Best multilingual + instruction following; pinned because the `mistral-large-latest` alias has served Large 4 since November 2026, which is too slow for our generations (Large 3 retirement announced for 30/04/2027) |
+| `mistral-5-0-flash` / `mistral-5-0-nano` (Mistral 5 Flash and Nano, optional, preview) | All generations and chat, selectable in Settings | Cheaper ($0.21 / $0.60 and $0.105 / $0.30 per M tokens); reasoning always on, billed as output; Mistral preview, without the option to opt out of data collection |
 | `mistral-ocr-4-1` (OCR 4.1, default) | Document OCR | Printed text, tables, handwriting ($4 / 1000 pages) |
-| `mistral-ocr-2512` (OCR 3, optional) | Document OCR | Selectable in Settings, cheaper ($2 / 1000 pages), better at reading handwriting |
-| `voxtral-mini-2602` (Voxtral Mini Transcribe 2, default) | Speech recognition (STT) | Voice input and spoken answers in the voice quiz ($0.003 / min) |
-| `voxtral-mini-transcribe-3-0` / `voxtral-small-transcribe-3-0` (Transcribe 3, optional, preview) | Speech recognition (STT) | Selectable in Settings ($0.0035 / min and $0.004 / min) |
-| `voxtral-mini-tts-2603` (Voxtral TTS, default) | Speech synthesis (TTS) | Podcasts, voice quiz, dictation, reading aloud ($16 / M characters) |
-| `voxtral-mini-tts-3-0` (Voxtral TTS 3, optional, preview) | Speech synthesis (TTS) | Selectable in Settings, native voices in more languages ($13 / M characters) |
-| `mistral-moderation-2603` | Content moderation | 6 categories blocked for children/teens (including `jailbreaking`) |
+| `mistral-ocr-2512` (OCR 3, optional) | Document OCR | Selectable in Settings, cheaper ($2 / 1000 pages), reads handwriting better |
+| `voxtral-mini-2602` (Voxtral Mini Transcribe 2, default) | Speech-to-text (STT) | Voice input and spoken answers in the voice quiz ($0.003 / min) |
+| `voxtral-mini-transcribe-3-0` / `voxtral-small-transcribe-3-0` (Transcribe 3, optional, preview) | Speech-to-text (STT) | Selectable in Settings ($0.0035 / min and $0.004 / min) |
+| `voxtral-small-transcribe-3-1` (Small Transcribe 3.1, optional, preview) | Speech-to-text (STT) | Selectable in Settings ($0.004 / min) |
+| `voxtral-mini-tts-2603` (Voxtral TTS, default) | Text-to-speech (TTS) | Podcasts, voice quiz, dictation, read-aloud ($16 / M characters) |
+| `voxtral-mini-tts-3-0` / `voxtral-mini-tts-3-1` (Voxtral TTS 3 and 3.1, optional, preview) | Text-to-speech (TTS) | Selectable in Settings, native voices in more languages ($13 / M characters) |
+| `mistral-moderation-2603` | Content moderation | 6 blocked categories for child/teen (including `jailbreaking`) |
 | `mistral-small-latest` | Automatic router | Fast content analysis for routing decisions |
 
-On phones, Settings displays the selected model's full label below each selector (price, “Recommended” or “Preview”), which was truncated when the menu was closed.
+On mobile, Settings display below each selector the full label of the chosen model (price, "Recommended" or "Preview"), which the closed dropdown truncated.
 
 ---
 
-## Quick start
+## Quick Start
 
 ```bash
 # Cloner le dépôt
@@ -285,9 +287,9 @@ npm run dev
 # → Frontend : http://localhost:5173 (serveur Vite avec HMR)
 ```
 
-> **Note**: Mistral Voxtral TTS is the only TTS provider — no additional key required beyond `MISTRAL_API_KEY`.
+> **Note**: Mistral Voxtral TTS is the sole TTS provider — no extra key required beyond `MISTRAL_API_KEY`.
 
-> **User-entered API key**: `MISTRAL_API_KEY` is now **optional**. If it is absent, the app still starts and prompts each user to enter **their own Mistral key** in the interface. The key is **stored in the browser** (encrypted via Web Crypto + IndexedDB in a secure context) and sent with each request — **never persisted on the server**. Precedence: profile key > global browser key > `MISTRAL_API_KEY` (env). Setting `EUREKAI_REQUIRE_USER_KEY=true` requires each user to provide their key (the environment key is then used only for preloading).
+> **User-entered API key**: `MISTRAL_API_KEY` is now **optional**. If it is absent, the app still starts and prompts each user to enter **their own Mistral key** in the interface. The key is **stored in the browser** (encrypted via Web Crypto + IndexedDB in a secure context) and sent per request — **never persisted on the server**. Precedence: profile key > global browser key > `MISTRAL_API_KEY` (env). Setting `EUREKAI_REQUIRE_USER_KEY=true` forces each user to provide their own key (the env key is only used for preloads).
 
 > **Local HTTPS (tablet/LAN)**: `localhost` is already a secure context. For LAN access (tablet), generate a local certificate and enable HTTPS: the browser can then encrypt the key it stores, and the key is encrypted in transit:
 > ```bash
@@ -296,18 +298,18 @@ npm run dev
 > npm run dev                          # Express + Vite en HTTPS
 > ```
 
-### Environment variables
+### Environment Variables
 
 | Variable | Required | Default | Role |
 |---|---|---|---|
-| `MISTRAL_API_KEY` | optional | — | Mistral API key (chat, OCR, STT, Voxtral TTS, agents, moderation). If absent, the user enters their key in the app (stored in the browser, never on the server) |
-| `EUREKAI_REQUIRE_USER_KEY` | optional | `false` | `true` → disables fallback to `MISTRAL_API_KEY` for AI requests (each user MUST provide their key). Useful on an exposed instance |
-| `HTTPS_KEY` / `HTTPS_CERT` | optional | — | TLS key/cert paths (see `scripts/gen-cert.sh`) → Express and Vite serve over HTTPS (secure context for LAN/tablet) |
-| `PORT` | optional | `3000` | Express backend HTTP port |
+| `MISTRAL_API_KEY` | optional | — | Mistral API key (chat, OCR, STT, Voxtral TTS, agents, moderation). If absent, the user enters their key in the app (browser-stored, never server) |
+| `EUREKAI_REQUIRE_USER_KEY` | optional | `false` | `true` → disables fallback to `MISTRAL_API_KEY` for AI requests (each user MUST provide their own key). Useful on an exposed instance |
+| `HTTPS_KEY` / `HTTPS_CERT` | optional | — | TLS key/cert paths (cf. `scripts/gen-cert.sh`) → Express and Vite serve over HTTPS (LAN/tablet secure context) |
+| `PORT` | optional | `3000` | HTTP port for the Express backend |
 | `NODE_ENV` | optional | `development` | If `production` → Express serves the frontend from `dist/` (otherwise `public/`) |
 | `SONAR_TOKEN` | optional CI | — | Used only by the SonarCloud GitHub Actions workflow |
 
-### Tests, code quality and contributing
+### Tests, Code Quality, and Contributing
 
 ```bash
 npm test                # vitest (déclenche pretest : typecheck + lint:complexity + lint:ci + lint:deadcode)
@@ -318,9 +320,9 @@ npm run format          # prettier
 npm run security        # Opengrep (SAST local) — bloque sur finding ERROR
 ```
 
-**Git hooks (Husky)**: `pre-commit` runs `scripts/pre-commit-fast.sh` (conflicts, large files, shellcheck), `lint-staged` then `npm test` in sequence; `pre-push` first runs a blocking `npm audit` check (blocks as soon as any dependency, even a transitive one, has a `critical`-level vulnerability, see `scripts/audit-verdict.mjs`), then `npm run security`. Each hook blocks the commit/push as soon as one of its steps fails.
+**Git hooks (Husky)**: `pre-commit` chains `scripts/pre-commit-fast.sh` (conflicts, large files, shellcheck), `lint-staged`, and then `npm test`; `pre-push` first runs a blocking `npm audit` check (blocks as soon as any dependency, even transitive, has a vulnerability of level `critical`, cf. `scripts/audit-verdict.mjs`) and then `npm run security`. Each hook blocks the commit/push as soon as any of its steps fails.
 
-**External tools (optional for running the application, required for `pretest` and `npm run security`)**:
+**External tools (optional to run the application, required for `pretest` and `npm run security`)**:
 
 ```bash
 # Lizard (Python) pour lint:complexity (CCN > 8 sur l'allowlist)
@@ -330,11 +332,11 @@ pipx install lizard          # ou : pipx run lizard
 ./scripts/install-opengrep.sh   # installe dans ~/.local/bin/
 ```
 
-Without these tools, `npm test` fails at `pretest` (lizard missing) and `npm run security` fails (opengrep missing). The husky hooks then block the commit/push.
+Without these tools, `npm test` fails at `pretest` (lizard missing) and `npm run security` fails (opengrep missing). Husky hooks then block the commit/push.
 
 ---
 
-## Container deployment
+## Container Deployment
 
 The image is published on **GitHub Container Registry**:
 
@@ -364,7 +366,7 @@ podman build -t eurekai -f Containerfile .
 
 ---
 
-## Project structure
+## Project Structure
 
 ```
 server.ts                 — Point d'entrée Express, monte les routes + config
@@ -424,8 +426,8 @@ helpers/
   reading-comfort.ts      — Option « Confort de lecture » par profil (police Luciole, espacements) — partagé serveur/client
   ocr-models.ts           — Source de vérité sélection OCR (OCR 4 défaut / OCR 3 option) + normalizeOcrModel
   moderation-model.ts     — Modèle de modération épinglé + ses 11 catégories + migration des catégories legacy
-  stt-models.ts           — Source de vérité sélection transcription (Mini Transcribe 2 défaut / Transcribe 3 option) + normalizeSttModel
-  tts-models.ts           — Source de vérité sélection synthèse vocale (Voxtral TTS défaut / TTS 3 option) + compatibilité des voix
+  stt-models.ts           — Source de vérité sélection transcription (Mini Transcribe 2 défaut / Transcribe 3 et 3.1 option) + normalizeSttModel
+  tts-models.ts           — Source de vérité sélection synthèse vocale (Voxtral TTS défaut / TTS 3 et 3.1 option) + compatibilité des voix
   tts-text.ts             — Texte envoyé au TTS : marqueurs de sources et crochets retirés (Voxtral les lit ou avale le mot)
   source-markers.ts       — Regex des marqueurs `[Source N]` des fiches (pastilles côté navigateur, texte lu côté serveur)
   moderation-http.ts      — Statut de modération → réponse HTTP (400 signalé / 503 indisponible / 409 en cours), statut effectif, garde de la consigne
@@ -514,82 +516,83 @@ scripts/                  — Tooling : check-deps, check-models, check-security
 output/                   — Données d'exécution (projets, config, fichiers audio) ; en mode prod (`NODE_ENV=production`), Express sert le frontend depuis `dist/` au lieu de `public/`
 ```
 
-> **For AI agents contributing code**: consult [`CLAUDE.md`](CLAUDE.md) (cross-cutting rules, index) and the detailed rules in [`.claude/rules/`](.claude/rules/), loaded on demand according to the files read or modified, for detailed architectural context, mandatory rules (error codes, cost tracking, and prompts without meta words, meaning without document descriptors such as its type, because the model would copy these words into its outputs) and known pitfalls (Lizard CCN, Opengrep, Codacy/Semgrep migration).
+> **For AI agents contributing code**: consult [`CLAUDE.md`](CLAUDE.md) (cross-cutting rules, index) and the detailed rules in [`.claude/rules/`](.claude/rules/), loaded on demand depending on the files read or modified, for detailed architectural context, mandatory rules (error codes, cost tracking, and prompts without meta words, i.e., without qualifiers about the document such as its type, because the model would copy those words into its outputs), and known pitfalls (Lizard CCN, Opengrep, Codacy/Semgrep migration).
 
 ---
 
-## API reference
+## API Reference
 
 ### Config
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/api/config` | Current configuration |
 | `PUT` | `/api/config` | Update config (models, voices, TTS model) |
-| `GET` | `/api/config/status` | API status: `mistral` (Mistral key set), `ttsAvailable` (alias of `mistral`, Mistral Voxtral is the only TTS provider) |
-| `POST` | `/api/config/reset` | Reset to default config |
+| `GET` | `/api/config/status` | API status: `mistral` (Mistral key set), `ttsAvailable` (alias of `mistral`, Mistral Voxtral is the sole TTS provider) |
+| `POST` | `/api/config/reset` | Reset config to defaults |
 | `GET` | `/api/config/voices` | List Mistral TTS voices (optional `?lang=fr`) |
 | `GET` | `/api/moderation-categories` | Available moderation categories + defaults by age |
-| `POST` | `/api/providers/mistral/validate` | Validate a user-entered Mistral key — always 200 `{status}` (`ok`/`invalid`/`quota`/`network`/`missing`), no environment fallback |
+| `POST` | `/api/providers/mistral/validate` | Validate a user-entered Mistral key — always 200 `{status}` (`ok`/`invalid`/`quota`/`network`/`missing`), no env fallback |
 
 ### Profiles
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/api/profiles` | List all profiles |
 | `POST` | `/api/profiles` | Create a profile |
-| `PUT` | `/api/profiles/:id` | Update a profile (PIN required for < 15 years; 10 incorrect PINs / 15 min → 429 `rate_limited`) |
-| `DELETE` | `/api/profiles/:id` | Delete a profile + cascading project deletion `{pin?}` → `{ok, deletedProjects}` |
+| `PUT` | `/api/profiles/:id` | Update a profile (PIN required for < 15 years; 10 wrong PINs / 15 min → 429 `rate_limited`) |
+| `DELETE` | `/api/profiles/:id` | Delete a profile + cascade projects `{pin?}` → `{ok, deletedProjects}` |
 
 ### Projects
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/api/projects` | List projects (optional `?profileId=`) |
 | `POST` | `/api/projects` | Create a project `{name, profileId}` |
-| `GET` | `/api/projects/:pid` | Project details; `?profileId=` links a project without a profile to the profile that opens it |
+| `GET` | `/api/projects/:pid` | Project details; `?profileId=` attaches a profileless project to the profile opening it |
 | `PUT` | `/api/projects/:pid` | Rename `{name}` |
 | `DELETE` | `/api/projects/:pid` | Delete the project |
 | `GET` | `/api/projects/:pid/events` | Real-time SSE stream (`event: generation`) of generation transitions (`completed`/`failed`/`cancelled`) + keep-alive heartbeat |
+
 ### Sources
 | Method | Endpoint | Description |
 |---|---|---|
-| `POST` | `/api/projects/:pid/sources/upload` | Multipart file import (OCR for JPG/PNG/PDF, direct reading for TXT/MD) |
+| `POST` | `/api/projects/:pid/sources/upload` | Multipart file import (OCR for JPG/PNG/PDF, direct read for TXT/MD) |
 | `POST` | `/api/projects/:pid/sources/text` | Free text `{text}` |
-| `POST` | `/api/projects/:pid/sources/voice` | Voice STT (multipart audio) |
+| `POST` | `/api/projects/:pid/sources/voice` | STT voice (multipart audio) |
 | `POST` | `/api/projects/:pid/sources/websearch` | URL scraping or web search `{query}` — returns an array of sources; 422 `url_blocked` if all addresses are rejected (internal network), 502 `all_sources_failed` if no source could be created |
-| `POST` | `/api/projects/:pid/sources/moderate` | Resume pending or failed moderation checks `{sourceIds?}` (at most 10 per call, wait ≤ 10 s) → `{sources: [{id, moderation}]}` |
+| `POST` | `/api/projects/:pid/sources/moderate` | Resume pending or failed moderations `{sourceIds?}` (at most 10 per call, wait ≤ 10 s) → `{sources: [{id, moderation}]}` |
 | `DELETE` | `/api/projects/:pid/sources/:sid` | Delete a source, its imported file, and the instruction that depends on it → `{ok, consigne}` |
 | `POST` | `/api/projects/:pid/moderate` | Moderate `{text}` |
-| `POST` | `/api/projects/:pid/detect-consigne` | Detect revision instructions (verified sources only) → `{consigne, costDelta}` |
+| `POST` | `/api/projects/:pid/detect-consigne` | Detect study instructions (verified sources only) → `{consigne, costDelta}` |
 
 ### Generation
 | Method | Endpoint | Description |
 |---|---|---|
-| `POST` | `/api/projects/:pid/generate/summary` | Revision sheet |
+| `POST` | `/api/projects/:pid/generate/summary` | Study sheet |
 | `POST` | `/api/projects/:pid/generate/flashcards` | Flashcards |
-| `POST` | `/api/projects/:pid/generate/quiz` | Multiple-choice quiz (4 choices, only one correct answer) |
-| `POST` | `/api/projects/:pid/generate/fill-blank` | Fill-in-the-blank exercises |
-| `POST` | `/api/projects/:pid/generate/dictation` | Dictation (words + example sentences + rules, 1 TTS audio per word; also offered by the auto-router) |
+| `POST` | `/api/projects/:pid/generate/quiz` | Multiple-choice quiz (4 options, single correct answer) |
+| `POST` | `/api/projects/:pid/generate/fill-blank` | Fill-in-the-blanks |
+| `POST` | `/api/projects/:pid/generate/dictation` | Dictation (words + example sentences + rules, 1 TTS audio per word; also suggested by the auto-router) |
 | `POST` | `/api/projects/:pid/generate/podcast` | Podcast |
 | `POST` | `/api/projects/:pid/generate/image` | Illustration |
 | `POST` | `/api/projects/:pid/generate/quiz-vocal` | Voice quiz |
-| `POST` | `/api/projects/:pid/generate/quiz-review` | Adaptive revision `{generationId, weakQuestions}` |
-| `POST` | `/api/projects/:pid/generate/remediation-summary` | Review sheet targeting incorrectly answered quiz questions `{generationId, weakQuestions}` — called in parallel with `quiz-review` by the remediation button in the quiz view |
+| `POST` | `/api/projects/:pid/generate/quiz-review` | Adaptive review `{generationId, weakQuestions}` |
+| `POST` | `/api/projects/:pid/generate/remediation-summary` | Targeted refresher sheet for missed quiz questions `{generationId, weakQuestions}` — called in parallel with `quiz-review` by the remediation button in the quiz view |
 | `POST` | `/api/projects/:pid/generate/route` | Routing analysis (plan of generators to launch) — returns `{plan, costDelta}` (routing cost only) |
-| `POST` | `/api/projects/:pid/generate/auto/start` | Launch a server-side Auto batch `{runId, …}`: immediate 202 response, followed by background analysis and steps, at most 3 concurrent steps per Mistral key; the batch continues if the page is reloaded. 409 `auto_busy` if a batch is already running for this course |
-| `POST` | `/api/projects/:pid/generate/auto/resume` | Resume an Auto batch interrupted by a server restart `{runId}`: its interrupted steps restart with the key from this request, without repeating the analysis (202 response) |
-| `GET` | `/api/projects/:pid/auto-runs/:runId` | Auto batch status: analysis, steps, and the outcome of each |
-| `POST` | `/api/projects/:pid/auto-runs/:runId/cancel` | Cancel an entire Auto batch (an individual step is canceled like a generation) |
+| `POST` | `/api/projects/:pid/generate/auto/start` | Launch a server-side Auto batch `{runId, …}`: immediate 202 response, then background analysis and steps, at most 3 concurrent steps per Mistral key; the batch continues if the page is reloaded. 409 `auto_busy` if a batch is already running for this course |
+| `POST` | `/api/projects/:pid/generate/auto/resume` | Resume an Auto batch interrupted by a server restart `{runId}`: its interrupted steps restart using this request's key, without re-running the analysis (202 response) |
+| `GET` | `/api/projects/:pid/auto-runs/:runId` | Status of an Auto batch: analysis, steps, and outcome of each |
+| `POST` | `/api/projects/:pid/auto-runs/:runId/cancel` | Cancel an entire Auto batch (a single step is canceled like a generation) |
 
-All generation routes accept `{sourceIds?, lang?, ageGroup?, count?, useConsigne?}`; an unknown `ageGroup` or a `lang` that is not a valid language code (expected: `fr`, `pt-BR`…) → 400 `invalid_input`, before any AI call. `quiz-review` and `remediation-summary` also require `{generationId, weakQuestions}` and operate on the original quiz's sources.
+All generation routes accept `{sourceIds?, lang?, ageGroup?, count?, useConsigne?}`; an unknown `ageGroup` or a `lang` that is not a valid language code (expected: `fr`, `pt-BR`…) → 400 `invalid_input`, before any AI call. `quiz-review` and `remediation-summary` additionally require `{generationId, weakQuestions}` and target the original quiz's sources.
 
 ### Generations CRUD
 | Method | Endpoint | Description |
 |---|---|---|
 | `POST` | `/api/projects/:pid/generations/:gid/quiz-attempt` | Submit quiz answers `{answers}` |
-| `POST` | `/api/projects/:pid/generations/:gid/fill-blank-attempt` | Submit fill-in-the-blank answers `{answers}` |
+| `POST` | `/api/projects/:pid/generations/:gid/fill-blank-attempt` | Submit fill-in-the-blanks answers `{answers}` |
 | `POST` | `/api/projects/:pid/generations/:gid/dictation-attempt` | Submit dictation answers `{answers}` (strict server-side scoring) |
-| `POST` | `/api/projects/:pid/generations/:gid/vocal-answer` | Check a spoken answer (audio + questionIndex); the spoken answer is moderated before being checked (rejection: 400 `quiz.answerBlocked`), cost returned in `costDelta` |
-| `POST` | `/api/projects/:pid/generations/:gid/read-aloud` | TTS read-aloud (sheets/flashcards) |
-| `POST` | `/api/projects/:pid/generations/:gid/cancel` | Cancel an ongoing generation (the only way to cancel a pending generation) |
+| `POST` | `/api/projects/:pid/generations/:gid/vocal-answer` | Verify a spoken answer (audio + questionIndex); the spoken answer is moderated before verification (rejected: 400 `quiz.answerBlocked`), cost returned in `costDelta` |
+| `POST` | `/api/projects/:pid/generations/:gid/read-aloud` | TTS read-aloud (study sheets/flashcards) |
+| `POST` | `/api/projects/:pid/generations/:gid/cancel` | Cancel an in-progress generation (only way to cancel a pending item) |
 | `PUT` | `/api/projects/:pid/generations/:gid` | Rename `{title}` |
 | `DELETE` | `/api/projects/:pid/generations/:gid` | Delete the generation and its media (audio, image) |
 
@@ -602,33 +605,33 @@ All generation routes accept `{sourceIds?, lang?, ageGroup?, count?, useConsigne
 
 ---
 
-## Architectural decisions
+## Architectural Decisions
 
 | Decision | Rationale |
 |---|---|
 | **Alpine.js over React/Vue** | Minimal footprint, lightweight reactivity with TypeScript compiled by Vite. Perfect for a hackathon where speed matters. |
 | **JSON file persistence** | Zero dependencies, instant startup. No database to configure — just start and go. |
-| **Vite + Handlebars** | The best of both worlds: fast HMR for development, HTML partials for code organization, Tailwind JIT. |
-| **Centralized prompts** | All AI prompts in `prompts.ts` — easy to iterate on, test, and adapt by language/age group. |
-| **Multiple-generation system** | Each generation is an independent object with its own ID — allows multiple sheets, quizzes, etc. per course. |
+| **Vite + Handlebars** | Best of both worlds: fast HMR for development, HTML partials for code organization, Tailwind JIT. |
+| **Centralized prompts** | All AI prompts in `prompts.ts` — easy to iterate, test, and adapt per language/age group. |
+| **Multi-generation system** | Each generation is an independent object with its own ID — allows multiple study sheets, quizzes, etc. per course. |
 | **Age-adapted prompts** | 4 age groups with different vocabulary, complexity, and tone — the same content teaches differently depending on the learner. |
-| **Agent-based features** | Image generation and web search use temporary Mistral Agents — a clean lifecycle with automatic cleanup. |
-| **Smart URL scraping** | A single field accepts a mix of URLs and keywords — URLs are scraped via Readability (static pages) with a Lightpanda fallback (JS/SPA pages), while keywords trigger a Mistral web_search Agent. Each result creates an independent source. |
-| **100% Mistral TTS** | Mistral Voxtral TTS (no additional key beyond `MISTRAL_API_KEY`) — speech synthesis integrated into cost tracking and voice selection by language. |
+| **Agent-based features** | Image generation and web search use temporary Mistral Agents — clean lifecycle with automatic cleanup. |
+| **Smart URL scraping** | A single field accepts mixed URLs and keywords — URLs are scraped via Readability (static pages) with Lightpanda fallback (JS/SPA pages), keywords trigger a Mistral web_search Agent. Each result creates an independent source. |
+| **100% Mistral TTS** | Mistral Voxtral TTS (no extra key beyond `MISTRAL_API_KEY`) — speech synthesis integrated into the cost pipeline and per-language voice resolution. |
 
 ---
 
-## Credits & acknowledgments
+## Credits & Acknowledgments
 
 - **[Mistral AI](https://mistral.ai)** — AI models (Large, OCR, Voxtral STT, Voxtral TTS, Moderation, Small) + Worldwide Hackathon
 - **[Alpine.js](https://alpinejs.dev)** — Lightweight reactive framework
-- **[TailwindCSS](https://tailwindcss.com)** — Utility CSS framework
+- **[TailwindCSS](https://tailwindcss.com)** — Utility-first CSS framework
 - **[Vite](https://vitejs.dev)** — Frontend build tool
 - **[Lucide](https://lucide.dev)** — Icon library
 - **[Marked](https://marked.js.org)** — Markdown parser
 - **[Readability](https://github.com/mozilla/readability)** — Web content extraction (Firefox Reader View technology)
 - **[Lightpanda](https://lightpanda.io)** — Ultra-lightweight headless browser for scraping JS/SPA pages
-- **[Luciole](https://luciole-vision.com)** — Font designed for visually impaired readers, © Laurent Bourcellier & Jonathan Perez, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (“Reading comfort” option in profiles)
+- **[Luciole](https://luciole-vision.com)** — Font designed for visually impaired readers, © Laurent Bourcellier & Jonathan Perez, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ("Reading Comfort" profile option)
 
 Started during the Mistral AI Worldwide Hackathon (March 2026), developed entirely by AI with [Claude Code](https://code.claude.com/), [Codex](https://openai.com/codex/), and [Gemini CLI](https://geminicli.com/).
 
@@ -642,4 +645,4 @@ Started during the Mistral AI Worldwide Hackathon (March 2026), developed entire
 
 [AGPL-3.0](LICENSE) — Copyright (C) 2026 Julien LS
 
-**Article translated from fr to en with gpt-6.1-sol.**
+**Article translated from fr to en with gemini-4-hydrogen-high.**

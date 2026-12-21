@@ -5,12 +5,12 @@
 <h1 align="center">EurekAI</h1>
 
 <p align="center">
-  <strong>Zet elke vorm van inhoud om in een interactieve leerervaring — aangedreven door <a href="https://mistral.ai">Mistral AI</a>.</strong>
+  <strong>Verander elke inhoud in een interactieve leerervaring — aangedreven door <a href="https://mistral.ai">Mistral AI</a>.</strong>
 </p>
 
 <p align="center">
-  <a href="README-en.md">🇬🇧 Engels</a> · <a href="README-es.md">🇪🇸 Spaans</a> · <a href="README-pt.md">🇧🇷 Portugees</a> · <a href="README-de.md">🇩🇪 Duits</a> · <a href="README-it.md">🇮🇹 Italiaans</a> · <a href="README-nl.md">🇳🇱 Nederlands</a> · <a href="README-ar.md">🇸🇦 Arabisch</a><br>
-  <a href="README-hi.md">🇮🇳 Hindi</a> · <a href="README-zh.md">🇨🇳 Chinees</a> · <a href="README-ja.md">🇯🇵 Japans</a> · <a href="README-ko.md">🇰🇷 Koreaans</a> · <a href="README-pl.md">🇵🇱 Pools</a> · <a href="README-ro.md">🇷🇴 Roemeens</a> · <a href="README-sv.md">🇸🇪 Zweeds</a>
+  <a href="README-en.md">🇬🇧 English</a> · <a href="README-es.md">🇪🇸 Español</a> · <a href="README-pt.md">🇧🇷 Português</a> · <a href="README-de.md">🇩🇪 Deutsch</a> · <a href="README-it.md">🇮🇹 Italiano</a> · <a href="README-nl.md">🇳🇱 Nederlands</a> · <a href="README-ar.md">🇸🇦 العربية</a><br>
+  <a href="README-hi.md">🇮🇳 हिन्दी</a> · <a href="README-zh.md">🇨🇳 中文</a> · <a href="README-ja.md">🇯🇵 日本語</a> · <a href="README-ko.md">🇰🇷 한국어</a> · <a href="README-pl.md">🇵🇱 Polski</a> · <a href="README-ro.md">🇷🇴 Română</a> · <a href="README-sv.md">🇸🇪 Svenska</a>
 </p>
 
 <p align="center">
@@ -20,19 +20,19 @@
 <h4 align="center">📊 Codekwaliteit</h4>
 
 <p align="center">
-  <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=alert_status" alt="Kwaliteitscontrole"></a>
-  <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=security_rating" alt="Beveiligingsbeoordeling"></a>
-  <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=reliability_rating" alt="Betrouwbaarheidsbeoordeling"></a>
-  <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=sqale_rating" alt="Onderhoudbaarheidsbeoordeling"></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=alert_status" alt="Quality Gate"></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=security_rating" alt="Security Rating"></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=reliability_rating" alt="Reliability Rating"></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=sqale_rating" alt="Maintainability Rating"></a>
 </p>
 <p align="center">
-  <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=coverage" alt="Testdekking"></a>
-  <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=vulnerabilities" alt="Kwetsbaarheden"></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=coverage" alt="Coverage"></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=vulnerabilities" alt="Vulnerabilities"></a>
   <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=code_smells" alt="Code Smells"></a>
-  <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=ncloc" alt="Regels code"></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=jls42_EurekAI"><img src="https://sonarcloud.io/api/project_badges/measure?project=jls42_EurekAI&metric=ncloc" alt="Lines of Code"></a>
 </p>
 <p align="center">
-  <a href="https://app.codacy.com/gh/jls42/EurekAI/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade"><img src="https://app.codacy.com/project/badge/Grade/e4e3a71712194157a90c2335f84ba7e4" alt="Codacy-badge"></a>
+  <a href="https://app.codacy.com/gh/jls42/EurekAI/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade"><img src="https://app.codacy.com/project/badge/Grade/e4e3a71712194157a90c2335f84ba7e4" alt="Codacy Badge"></a>
   <a href="https://www.codefactor.io/repository/github/jls42/eurekai"><img src="https://www.codefactor.io/repository/github/jls42/eurekai/badge" alt="CodeFactor"></a>
 </p>
 
@@ -40,69 +40,69 @@
 
 ## Het verhaal — Waarom EurekAI?
 
-**EurekAI** ontstond tijdens de [Mistral AI Worldwide Hackathon](https://luma.com/mistralhack-online) ([officiële website](https://worldwide-hackathon.mistral.ai/)) (maart 2026). Ik had een onderwerp nodig — en het idee kwam voort uit iets heel concreets: ik bereid regelmatig samen met mijn dochter haar toetsen voor, en ik bedacht dat het met AI mogelijk moest zijn om dat speelser en interactiever te maken.
+**EurekAI** ontstond tijdens de [Mistral AI Worldwide Hackathon](https://luma.com/mistralhack-online) ([officiële website](https://worldwide-hackathon.mistral.ai/)) (maart 2026). Ik had een onderwerp nodig — en het idee kwam voort uit iets heel concreets: ik bereid regelmatig toetsen voor met mijn dochter, en ik dacht dat het mogelijk moest zijn om dat speelser en interactiever te maken met behulp van AI.
 
-Het doel: **elke vorm van invoer** — een foto van de lesstof, gekopieerde tekst, een spraakopname, een zoekopdracht op het web — omzetten in **leeroverzichten, flashcards, quizzen, podcasts, invulteksten, illustraties en meer**. Dit alles wordt aangedreven door de modellen van het Franse bedrijf Mistral AI, waardoor EurekAI van nature goed aansluit bij Franstalige leerlingen.
+Het doel: **elke invoer** nemen — een foto van de les, geplakte tekst, een spraakopname, een zoekopdracht op het web — en deze omzetten in **samenvattingen, flashcards, quizzen, podcasts, invuloefeningen, illustraties en meer**. Allemaal aangedreven door de modellen van Mistral AI, een Frans bedrijf, wat EurekAI van nature geschikt maakt voor leerlingen in het Franstalig onderwijs.
 
-Het [eerste prototype](https://github.com/jls42/worldwide-hackathon.mistral.ai) werd tijdens de hackathon in 48h ontwikkeld als proof of concept op basis van de diensten van Mistral — al functioneel, maar beperkt. Sindsdien is EurekAI uitgegroeid tot een volwaardig project: invulteksten, navigatie door oefeningen, webscraping, configureerbare ouderlijke moderatie, grondige code review en nog veel meer. Alle code is gegenereerd door AI — voornamelijk [Claude Code](https://code.claude.com/), met enkele bijdragen via [Codex](https://openai.com/codex/) en [Gemini CLI](https://geminicli.com/).
+Het [oorspronkelijke prototype](https://github.com/jls42/worldwide-hackathon.mistral.ai) werd in 48 uur tijdens de hackathon gebouwd als proof of concept op basis van de diensten van Mistral — al functioneel, maar beperkt. Sindsdien is EurekAI uitgegroeid tot een volwaardig project: invuloefeningen, navigatie door oefeningen, webscraping, configureerbaar ouderlijk toezicht, grondige codereviews en nog veel meer. De volledige code is door AI gegenereerd — voornamelijk [Claude Code](https://code.claude.com/), met enkele bijdragen via [Codex](https://openai.com/codex/) en [Gemini CLI](https://geminicli.com/).
 
 ---
 
 ## Overzicht
 
 <p align="center">
-  <img src="docs/screenshots/eurekai-tour.gif" alt="Rondleiding door EurekAI: bronnen, leeroverzicht, quiz, flashcards, illustraties" width="820" />
+  <img src="docs/screenshots/eurekai-tour.gif" alt="Rondleiding door EurekAI: bronnen, samenvatting, quiz, flashcards, illustraties" width="820" />
 </p>
 
 | | |
 |---|---|
-| ![Dashboard](docs/screenshots/dashboard.webp)<br>**Dashboard** — recente generaties, geschatte kosten per kaart en projecttotaal, knop ‘Auto — Magie!’ | ![Bronnen](docs/screenshots/sources.webp)<br>**Bronnen** — import van foto's/PDF/tekst/spraak/web, genereren met één klik, detectie van leerinstructies |
+| ![Dashboard](docs/screenshots/dashboard.webp)<br>**Dashboard** — recente generaties, geschatte kosten per kaart en projecttotaal, knop "Auto — Magie!" | ![Bronnen](docs/screenshots/sources.webp)<br>**Bronnen** — importeren van foto/PDF/tekst/spraak/web, generatie met één klik, opdrachtdetectie |
 
-Elke geïmporteerde bron toont de bijbehorende [OCR-betrouwbaarheidsscore, moderatie en geschatte kosten](docs/screenshots/sources-list.webp).
+Elke geïmporteerde bron toont zijn [OCR-betrouwbaarheidsscore, moderatiestatus en geschatte kosten](docs/screenshots/sources-list.webp).
 
 ### De onderdelen in actie
 
 | | |
 |---|---|
-| ![Leeroverzicht](docs/screenshots/notes.gif)<br>**Leeroverzicht** — kernpunten, woordenschat, citaten met bronvermelding, voorlezen per onderdeel | ![Quiz](docs/screenshots/quiz.gif)<br>**Meerkeuzequiz** — één juist antwoord per vraag, directe feedback met uitleg, stapsgewijze navigatie |
-| ![Flashcards](docs/screenshots/flashcards.gif)<br>**Flashcards** — kaart omdraaien en vervolgens jezelf beoordelen met ‘ik wist het / ik wist het niet’ | ![Invulteksten](docs/screenshots/fillblank.gif)<br>**Invulteksten** — hint op verzoek, fouttolerante validatie |
-| ![Dictee](docs/screenshots/dictation.gif)<br>**Dictee** — woord via audio gedicteerd, strikte correctie letter voor letter | ![Spraakquiz](docs/screenshots/vocal-quiz.gif)<br>**Spraakquiz** — vraag wordt voorgelezen, antwoorden via de microfoon |
-| ![Podcast](docs/screenshots/podcast.gif)<br>**Podcast** — minipodcast met 2 stemmen, dialoogscript beschikbaar | ![Illustraties](docs/screenshots/illustrations.gif)<br>**Illustraties** — educatieve afbeeldingen gegenereerd door een Agent |
-| ![AI-tutor](docs/screenshots/chat.gif)<br>**AI-tutor** — chat op basis van de lesdocumenten, antwoorden met uitleg, kan quizzen en flashcards genereren | |
+| ![Samenvatting](docs/screenshots/notes.gif)<br>**Samenvatting** — kernpunten, woordenschat, geciteerde bronnen, audio-voorleesfunctie per sectie | ![Quiz](docs/screenshots/quiz.gif)<br>**Meerkeuzequiz** — één juist antwoord per vraag, directe feedback met uitleg, stapsgewijze navigatie |
+| ![Flashcards](docs/screenshots/flashcards.gif)<br>**Flashcards** — kaart omdraaien en zelfbeoordeling "wist ik / wist ik niet" | ![Invuloefeningen](docs/screenshots/fillblank.gif)<br>**Invuloefeningen** — hint op aanvraag, tolerante controle |
+| ![Dictee](docs/screenshots/dictation.gif)<br>**Dictee** — woord voorgelezen als audio, strikte letter-voor-letter-correctie | ![Spraakquiz](docs/screenshots/vocal-quiz.gif)<br>**Spraakquiz** — vraag hardop voorgelezen, antwoord via de microfoon |
+| ![Podcast](docs/screenshots/podcast.gif)<br>**Podcast** — minipodcast met 2 stemmen, meeleesbaar dialoogscript | ![Illustraties](docs/screenshots/illustrations.gif)<br>**Illustraties** — educatieve afbeeldingen gegenereerd door een Agent |
+| ![AI-tutor](docs/screenshots/chat.gif)<br>**AI-tutor** — chat verankerd in de lesdocumenten, uitgelegde antwoorden, kan quizzen en flashcards genereren | |
 
 ### Aan de slag
 
 | | |
 |---|---|
-| ![Profiel kiezen](docs/screenshots/login.gif)<br>**Profiel kiezen** — elk kind heeft een eigen omgeving, avatar en taal | ![Profiel aanmaken](docs/screenshots/profile-create.gif)<br>**Profiel aanmaken** — leeftijd, avatar, ouderlijke pincode voor kinderen onder de 15 jaar |
-| ![Les aanmaken](docs/screenshots/course.gif)<br>**Les aanmaken** — één project per les, klaar om bronnen toe te voegen | ![Instellingen](docs/screenshots/settings.gif)<br>**Instellingen** — API-status, keuze uit AI-modellen met zichtbare tarieven |
+| ![Profiel kiezen](docs/screenshots/login.gif)<br>**Profiel kiezen** — elk kind heeft zijn eigen ruimte, avatar en taal | ![Profiel aanmaken](docs/screenshots/profile-create.gif)<br>**Profiel aanmaken** — leeftijd, avatar, pincode voor ouders voor kinderen onder de 15 jaar |
+| ![Cursus aanmaken](docs/screenshots/course.gif)<br>**Cursus aanmaken** — één project per les, klaar om bronnen te ontvangen | ![Instellingen](docs/screenshots/settings.gif)<br>**Instellingen** — API-status, keuze van AI-modellen met weergegeven tarieven |
 
 ---
 
-## Functies
+## Functionaliteiten
 
-| | Functie | Beschrijving |
+| | Functionaliteit | Beschrijving |
 |---|---|---|
-| 📷 | **Bestanden importeren** | Importeer je lesstof — foto, PDF (via Mistral OCR met gemiddelde betrouwbaarheidsscore, niveaus `high`/`medium`/`low`) of tekstbestand (TXT, MD). Uploadsessies met opnieuw proberen per bestand en individuele voortgang |
-| 📝 | **Tekstinvoer** | Typ of plak rechtstreeks elke gewenste tekst |
-| 🎤 | **Spraakinvoer** | Neem jezelf op — Voxtral STT zet je spraak om in tekst |
-| 🌐 | **Web / URL** | Plak een URL (directe scraping via Readability + Lightpanda) of voer een zoekopdracht in (Mistral Agent web_search) |
-| 📄 | **Leeroverzichten** | Gestructureerde notities met kernpunten, woordenschat, citaten en anekdotes |
-| 🃏 | **Flashcards** | Interactieve vraag-en-antwoordkaarten, voorlezen als dialoog |
-| ❓ | **Meerkeuzequizzen** | Vragen met 4 antwoordopties waarvan één juist is, met adaptieve herhaling van fouten (aantal instelbaar) |
-| ✏️ | **Invulteksten** | Invuloefeningen met hints en fouttolerante validatie |
-| 🔤 | **Dictee** | Woorden uit een geïmporteerde lijst worden via audio gedicteerd (Voxtral TTS), invoer via het toetsenbord, strikte correctie letter voor letter met uitleg van de spellingregel |
-| 🎙️ | **Podcast** | Minipodcast met 2 stemmen als audio — standaardstemmen van Mistral of eigen stemmen (ouders!) |
+| 📷 | **Bestanden importeren** | Importeer je lessen — foto, PDF (via Mistral OCR met gemiddelde betrouwbaarheidsscore, tiers `high`/`medium`/`low`) of tekstbestand (TXT, MD). Uploadsessies met opnieuw proberen per bestand en individuele voortgang |
+| 📝 | **Tekstinvoer** | Typ of plak willekeurige tekst rechtstreeks |
+| 🎤 | **Spraakinvoer** | Neem jezelf op — Voxtral STT transcribeert je stem |
+| 🌐 | **Web / URL** | Plak een URL (directe scraping via Readability + Lightpanda) of typ een zoekopdracht (Mistral Agent web_search) |
+| 📄 | **Samenvattingen** | Gestructureerde notities met kernpunten, woordenschat, citaten en anekdotes |
+| 🃏 | **Flashcards** | Interactieve vraag-en-antwoordkaarten, gesproken dialoogweergave |
+| ❓ | **Meerkeuzequiz** | Vragen met 4 keuzes waarvan één juist antwoord, met adaptieve herhaling van fouten (configureerbaar aantal) |
+| ✏️ | **Invuloefeningen** | Zinnen om aan te vullen met hints en tolerante controle |
+| 🔤 | **Dictee** | Woorden voorgelezen als audio (Voxtral TTS) uit een geïmporteerde lijst, toetsenbordinvoer, strikte letter-voor-letter-correctie met uitgelegde spellingsregel |
+| 🎙️ | **Podcast** | Minipodcast met 2 stemmen in audio — standaard Mistral-stemmen of gepersonaliseerde stemmen (ouders!) |
 | 🖼️ | **Illustraties** | Educatieve afbeeldingen gegenereerd door een Mistral Agent |
-| 🗣️ | **Spraakquiz** | Voorgelezen vragen (eigen stem mogelijk), mondeling antwoord, AI-controle |
-| 💬 | **AI-tutor** | Contextuele chat met je lesdocumenten, met tool calling |
-| 🧠 | **Automatische router** | Een router op basis van `mistral-small-latest` analyseert de inhoud en stelt een combinatie van generators uit de 8 beschikbare typen voor |
-| 🔁 | **Continuïteit tussen lessen** | Importeren, automatisch genereren, microfoonopnamen, chat, zoeken op het web en voorlezen blijven doorlopen voor de bijbehorende les wanneer je een andere opent; een melding vermeldt de les wanneer een taak elders is voltooid |
-| 🔒 | **Ouderlijk toezicht** | Instelbare moderatie per profiel (aanpasbare categorieën), ouderlijke pincode, chatbeperkingen |
-| 🌍 | **Meertalig** | Interface beschikbaar in 9 talen; AI-generatie via prompts aan te sturen in 15 talen |
-| 🔊 | **Voorlezen** | Luister naar leeroverzichten en flashcards (vraag-en-antwoorddialoog) via Mistral Voxtral TTS |
-| 💶 | **API-kosten bijhouden** | Transparante schatting van de kosten in € van elke generatie en bron (tokens / tekens / pagina's / audioseconden). Badge per kaart + totaal per project, zichtbaar in het dashboard |
-| 🎨 | **Thema per profiel** | Elk profiel kiest het thema `dark` of `light` — opgeslagen bij het profiel en opnieuw toegepast bij elke profielwissel |
+| 🗣️ | **Spraakquiz** | Vragen hardop voorgelezen (aangepaste stem mogelijk), mondeling antwoord, AI-controle |
+| 💬 | **AI-tutor** | Contextuele chat met je lesdocumenten, met tool-aanroepen |
+| 🧠 | **Automatische router** | Een router op basis van `mistral-small-latest` analyseert de inhoud en stelt een combinatie van generatoren voor uit de 8 beschikbare types |
+| 🔁 | **Continuïteit tussen cursussen** | Imports, automatische generaties, microfoonopnames, chat, webzoekopdrachten en hardop voorlezen lopen door voor hun cursus wanneer je een andere opent; een melding noemt de cursus zodra iets elders is afgerond |
+| 🔒 | **Ouderlijk toezicht** | Configureerbare moderatie per profiel (aanpasbare categorieën), pincode voor ouders, chatbeperkingen |
+| 🌍 | **Meertalig** | Interface beschikbaar in 9 talen; AI-generatie aanstuurbaar in 15 talen via prompts |
+| 🔊 | **Hardop voorlezen** | Luister naar samenvattingen en flashcards (vraag/antwoord-dialoog) via Mistral Voxtral TTS |
+| 💶 | **API-kosten bijhouden** | Transparante schatting van de kosten in € voor elke generatie en bron (tokens / tekens / pagina's / seconden audio). Badge per kaart + totaal per project, zichtbaar op het dashboard |
+| 🎨 | **Thema per profiel** | Elk profiel kiest zijn thema `dark` of `light` — opgeslagen bij het profiel en opnieuw toegepast bij elke profielwissel |
 
 ---
 
@@ -114,15 +114,15 @@ Elke geïmporteerde bron toont de bijbehorende [OCR-betrouwbaarheidsscore, moder
 
 ---
 
-## Overzicht van het modelgebruik
+## Overzicht van modelgebruik
 
 <p align="center">
-  <img src="public/assets/model-map.webp" alt="Koppeling tussen AI-modellen en taken" width="800" />
+  <img src="public/assets/model-map.webp" alt="Koppeling van AI-modellen aan taken" width="800" />
 </p>
 
 ---
 
-## Gebruikerspad
+## Gebruikersreis
 
 <p align="center">
   <img src="public/assets/user-journey.webp" alt="Leertraject van de leerling" width="800" />
@@ -130,95 +130,96 @@ Elke geïmporteerde bron toont de bijbehorende [OCR-betrouwbaarheidsscore, moder
 
 ---
 
-## Uitgebreid bekeken — Functies
+## Diepgaand overzicht — Functionaliteiten
 
 ### Multimodale invoer
 
-EurekAI accepteert 4 typen bronnen, die worden gemodereerd volgens het profiel (moderatie staat standaard aan voor kinder- en tienerprofielen):
+EurekAI accepteert 4 soorten bronnen, gemodereerd afhankelijk van het profiel (moderatie staat standaard aan voor kinder- en tienerprofielen):
 
-- **Bestanden importeren** — JPG-, PNG- of PDF-bestanden verwerkt door Mistral OCR — standaard **OCR 4.1** (`mistral-ocr-4-1`), optioneel **OCR 3** (`mistral-ocr-2512`) in de Instellingen (goedkoper, ~½ van de kosten; leest handschrift beter) — voor gedrukte tekst, tabellen en handschrift; of rechtstreeks geïmporteerde tekstbestanden (TXT, MD). Uploads van meerdere bestanden gebruiken een systeem van **uploadsessies**: individuele voortgang per bestand, een mislukt bestand opnieuw proberen zonder de andere opnieuw in te dienen, de sessie sluiten zodra deze is voltooid. OCR levert een gemiddelde **betrouwbaarheidsscore** (`average`, begrensd tot `[0,1]`, berekend op basis van de door Mistral geretourneerde `averagePageConfidenceScore`), die in de UI wordt weergegeven als niveaubadge `high` / `medium` / `low` (drempels ~0.9 / ~0.7) — waarschuwt zonder te blokkeren als de scan van slechte kwaliteit is. De kopie van het document die voor OCR naar Mistral wordt verzonden, wordt direct na de verwerking verwijderd, ook als die mislukt.
-- **Vrije tekst** — Typ of plak elke gewenste inhoud. Wordt vóór opslag gemodereerd als moderatie actief is.
-- **Spraakinvoer** — Neem audio op in de browser. Standaard getranscribeerd door **Voxtral Mini Transcribe 2** (`voxtral-mini-2602`); **Voxtral Mini Transcribe 3** en **Voxtral Small Transcribe 3** (Mistral-preview) zijn optioneel beschikbaar in de Instellingen. De interfacetaal wordt doorgegeven aan het model (`language`) om de herkenning te optimaliseren.
-- **Web / URL** — Plak één of meer URL's om de inhoud rechtstreeks te scrapen (Readability + Lightpanda voor JS-pagina's), of typ trefwoorden voor een zoekopdracht op het web via een Mistral Agent. Hetzelfde veld accepteert beide — URL's en trefwoorden worden automatisch gescheiden, elk resultaat levert een afzonderlijke bron op.
+- **Bestanden importeren** — JPG-, PNG- of PDF-bestanden verwerkt door Mistral OCR — standaard **OCR 4.1** (`mistral-ocr-4-1`), en **OCR 3** (`mistral-ocr-2512`) als optie in de Instellingen (goedkoper, ~½ van de kosten; leest handschrift beter) — voor gedrukte tekst, tabellen en handschrift; of tekstbestanden (TXT, MD) die rechtstreeks worden geïmporteerd. Uploads van meerdere bestanden gebruiken een systeem van **uploadsessies**: individuele voortgang per bestand, het mislukte bestand opnieuw proberen zonder de andere opnieuw in te dienen, en de sessie sluiten wanneer deze klaar is. OCR levert een gemiddelde **betrouwbaarheidsscore** (`average`, begrensd binnen `[0,1]`, berekend op basis van `averagePageConfidenceScore` geretourneerd door Mistral), weergegeven in de UI als een tier-badge `high` / `medium` / `low` (drempels ~0,9 / ~0,7) — waarschuwt zonder te blokkeren bij een scan van slechte kwaliteit. De kopie van het document die voor OCR naar Mistral is verzonden, wordt direct na afloop van de verwerking verwijderd, zelfs bij een fout.
+- **Vrije tekst** — Typ of plak willekeurige inhoud. Gemodereerd vóór opslag als moderatie actief is.
+- **Spraakinvoer** — Neem audio op in de browser. Standaard getranscribeerd door **Voxtral Mini Transcribe 2** (`voxtral-mini-2602`); **Voxtral Mini Transcribe 3**, **Voxtral Small Transcribe 3** en **Voxtral Small Transcribe 3.1** (Mistral-previews) als optie in de Instellingen. De taal van de interface wordt meegegeven aan het model (`language`) om de herkenning te optimaliseren.
+- **Web / URL** — Plak een of meer URL's om de inhoud rechtstreeks te scrapen (Readability + Lightpanda voor JS-pagina's), of typ trefwoorden voor een webzoekopdracht via Mistral Agent. Het enkele invoerveld accepteert beide — URL's en trefwoorden worden automatisch gescheiden, en elk resultaat maakt een afzonderlijke bron aan.
 
-### Inhoud genereren met AI
+### AI-inhoudsgeneratie
 
-Acht typen gegenereerd leermateriaal:
+Acht soorten gegenereerd leermateriaal:
 
 | Generator | Model | Uitvoer |
 |---|---|---|
-| **Leeroverzicht** | `mistral-large-2512` | Titel, samenvatting, kernpunten, woordenschat, citaten, anekdote |
-| **Flashcards** | `mistral-large-2512` | Vraag-en-antwoordkaarten met bronverwijzingen (aantal instelbaar) |
-| **Meerkeuzequiz** | `mistral-large-2512` | Vragen met 4 antwoordopties waarvan één juist is, uitleg, adaptieve herhaling (aantal instelbaar) |
-| **Invulteksten** | `mistral-large-2512` | Invulzinnen met hints, fouttolerante validatie (Levenshtein) |
-| **Dictee** | `mistral-large-2512` + Voxtral TTS | Kernwoorden gedicteerd via audio (1 MP3/woord) → invoer via het toetsenbord → strikte correctie (een vergeten accent telt als fout) met uitleg van de regel |
+| **Samenvatting** | `mistral-large-2512` | Titel, korte samenvatting, kernpunten, woordenschat, citaten, anekdote |
+| **Flashcards** | `mistral-large-2512` | Vraag-en-antwoordkaarten met bronverwijzingen (configureerbaar aantal) |
+| **Meerkeuzequiz** | `mistral-large-2512` | Vragen met 4 keuzes waarvan één juist antwoord, uitleg, adaptieve herhaling (configureerbaar aantal) |
+| **Invuloefeningen** | `mistral-large-2512` | Zinnen om aan te vullen met hints, tolerante controle (Levenshtein) |
+| **Dictee** | `mistral-large-2512` + Voxtral TTS | Sleutelwoorden voorgelezen als audio (1 MP3/woord) → toetsenbordinvoer → strikte correctie (een vergeten accent telt als fout) met uitgelegde regel |
 | **Podcast** | `mistral-large-2512` + Voxtral TTS | Script met 2 stemmen → MP3-audio |
 | **Illustratie** | Agent `mistral-large-2512` | Educatieve afbeelding via de tool `image_generation` |
 | **Spraakquiz** | `mistral-large-2512` + Voxtral TTS + STT | TTS-vragen → STT-antwoord → AI-controle |
 
 ### AI-tutor via chat
 
-Een gesprekstutor met volledige toegang tot de lesdocumenten:
+Een conversatietutor met volledige toegang tot de lesdocumenten:
 
 - Gebruikt `mistral-large-2512`
-- **Tool calling**: kan tijdens het gesprek leeroverzichten, flashcards, quizzen of invulteksten genereren
-- Geschiedenis van 50 berichten per les
-- Moderatie indien ingeschakeld voor het profiel: het bericht wordt gecontroleerd, en gemarkeerde bronnen, bronnen waarvan de controle is mislukt en nog niet gecontroleerde bronnen worden uitgesloten van de context en de tools (de controle van bronnen waarvan de controle is mislukt of die nog niet zijn gecontroleerd, wordt eerst opnieuw gestart, maximaal 5 s)
+- **Tool-aanroepen**: kan tijdens het gesprek samenvattingen, flashcards, quizzen of invuloefeningen genereren
+- Geschiedenis van 50 berichten per cursus
+- Moderatie indien ingeschakeld voor het profiel: het bericht wordt gecontroleerd en gemarkeerde bronnen, bronnen waarvan de controle is mislukt en nog niet gecontroleerde bronnen worden uitgesloten van de context en de tools (de controle van mislukte of nog niet gecontroleerde bronnen wordt eerst opnieuw gestart, maximaal 5 s)
 
 ### Automatische router
 
-De router gebruikt `mistral-small-latest` om de inhoud van de bronnen te analyseren en de meest relevante generators uit de 8 beschikbare voor te stellen. De interface toont de voortgang in realtime: eerst een analysefase, daarna de afzonderlijke generaties, die kunnen worden geannuleerd.
+De router gebruikt `mistral-small-latest` om de inhoud van de bronnen te analyseren en de meest relevante generatoren uit de 8 beschikbare voor te stellen. De interface toont de voortgang in realtime: eerst een analysefase, daarna de afzonderlijke generaties die geannuleerd kunnen worden.
 
-Auto draait op de server: het proces gaat door als de pagina opnieuw wordt geladen, als je een andere les opent of als je van profiel wisselt, en per les draait maximaal één Auto tegelijk (een tweede tabblad sluit aan bij het lopende proces). De server start maximaal 3 generaties tegelijk per Mistral-sleutel. Elke voltooide generatie krijgt een eigen melding, waarna één keer een eindoverzicht verschijnt; als het proces eindigt terwijl een andere les wordt weergegeven, vermeldt de melding de bijbehorende les. Een afzonderlijk geannuleerde generatie telt in het overzicht niet als mislukt. ‘Alles annuleren’ stopt de volledige batch van de les, met één melding. Als de server tijdens een Auto opnieuw opstart, wordt het proces als onderbroken gemeld, met een knop ‘Hervatten’ die alleen de nog niet voltooide generaties opnieuw start, zonder de analyse opnieuw uit te voeren.
+Auto draait op de server: het gaat door als de pagina wordt herladen, als je een andere cursus opent of als je van profiel wisselt, en er draait maximaal één Auto tegelijk per cursus (een tweede tabblad sluit aan bij het lopende proces). De server start maximaal 3 generaties tegelijk per Mistral-sleutel. Elke voltooide generatie krijgt een eigen melding, waarna één keer een eindoverzicht wordt getoond; als dit eindigt terwijl een andere cursus wordt weergegeven, noemt de melding de betreffende cursus. Een afzonderlijk geannuleerde generatie telt in het overzicht niet als mislukt. "Alles annuleren" stopt de volledige batch van de cursus, met één melding. Als de server opnieuw opstart tijdens een Auto-sessie, wordt deze gemarkeerd als onderbroken, met een knop "Hervatten" die alleen de niet-voltooide generaties opnieuw start zonder de analyse opnieuw uit te voeren.
 
-Er draaien maximaal 3 langdurige generaties die vanuit het tabblad zijn gestart tegelijk (afzonderlijk gestarte generaties, herhalingskaarten): de volgende wachten op hun beurt, en een les wordt geopend zonder te wachten tot de lopende generaties klaar zijn.
+Er draaien maximaal 3 lange generaties die vanuit het tabblad zijn gestart tegelijk (generaties die één voor één zijn gestart, herhalingssamenvattingen): volgende generaties wachten op hun beurt en een cursus opent zonder te wachten tot lopende generaties klaar zijn.
 
 ### Adaptief leren
 
 - **Quizstatistieken**: bijhouden van pogingen en nauwkeurigheid per vraag
 - **Quizherhaling**: genereert 5-10 nieuwe vragen gericht op zwakke concepten, op basis van de bronnen van de oorspronkelijke quiz (de moderatiecontrole geldt voor diezelfde bronnen)
-- **Detectie van leerinstructies**: detecteert herhalingsinstructies ("Ik ken mijn les als ik weet...") en geeft ze voorrang in de compatibele tekstgenerators (leeroverzicht, flashcards, quiz, invulteksten). Als moderatie actief is, wacht de detectie op de broncontrole en leest ze alleen bronnen die veilig zijn bevonden; de instructie bewaart de lijst met oorspronkelijke bronnen: als een daarvan wordt gemarkeerd, wordt de instructie niet weergegeven of toegepast, en als een ervan wordt verwijderd, wordt de instructie gewist. De kosten ervan worden meegerekend
-### Veiligheid & ouderlijk toezicht
+- **Opdrachtdetectie**: detecteert leerinstructies ("Ik ken mijn les als ik weet...") en geeft deze prioriteit in de compatibele tekstgeneratoren (samenvatting, flashcards, quiz, invuloefeningen). Wanneer moderatie actief is, wacht de detectie op de controle van de bronnen en leest alleen de als veilig beoordeelde bronnen; de opdracht bewaart de lijst van haar oorspronkelijke bronnen: als een daarvan wordt gemarkeerd, wordt de opdracht niet weergegeven en niet toegepast, en als een daarvan wordt verwijderd, wordt de opdracht gewist. De kosten ervan worden meegerekend
+
+### Beveiliging & ouderlijk toezicht
 
 - **4 leeftijdsgroepen**: kind (≤10 jaar), tiener (11-15), student (16-25), volwassene (26+)
-- **Contentmoderatie**: `mistral-moderation-2603` (Mistral Moderation 2) met 11 beschikbare categorieën, waarvan er standaard 6 worden geblokkeerd voor nieuwe kinder-/tienerprofielen (`sexual`, `hate_and_discrimination`, `violence_and_threats`, `criminal`, `selfharm`, `jailbreaking`; `criminal` toegevoegd na een meting op 50 lessen, inclusief geschiedenis, zonder foutpositieven). Categorieën zijn per profiel aanpasbaar in de instellingen; Moderation 2 heeft de oude categorie ‘gevaarlijke content’ opgesplitst in `dangerous` + `criminal` (bestaande profielen worden automatisch gemigreerd en de geblokkeerde categorieën gelden ook voor al geïmporteerde bronnen). Standaard veilig: als het antwoord van het model niet toelaat een geblokkeerde categorie te controleren, wordt de content geweigerd (‘Moderatie niet beschikbaar’); bij actieve moderatie sluiten zowel generatie als chat gemarkeerde bronnen uit, evenals bronnen waarvan de controle is mislukt of nog loopt. Een bron die nooit is gecontroleerd (geïmporteerd toen moderatie uitgeschakeld was, of een oud project dat aan een profiel is gekoppeld), wordt vóór gebruik gecontroleerd. Moderatie die door een herstart is onderbroken, wordt bij het opstarten hervat als de serversleutel dit toestaat; anders wordt deze, net als mislukte moderatie, hervat bij het openen van het project of bij de volgende generatie. Met de knop ‘Opnieuw controleren’ kan de controle op verzoek opnieuw worden gestart. Bij actieve moderatie blijft de inhoud van een bron voor het kind verborgen zolang deze niet als veilig is beoordeeld (voorbeeld, tekst, origineel document); een ouder kan de inhoud met zijn of haar PIN voor één keer bekijken. Het mondelinge antwoord op de gesproken quiz wordt gemodereerd voordat het wordt gecontroleerd. Gedateerde ID vastgezet in `helpers/moderation-model.ts`: de verouderde alias `-latest` wordt niet meer door de API vermeld.
-- **Ouderlijke PIN**: SHA-256-hash, vereist voor profielen jonger dan 15 jaar; maximaal 10 foute codes per kwartier en per IP-adres (429 `rate_limited`). Gebruik voor een productiedeployment een trage hash met salt (Argon2id, bcrypt).
-- **Servergegevens**: `/output` publiceert alleen projectmedia (audio, afbeeldingen, geïmporteerde bestanden); `profiles.json`, `config.json`, `projects.json` en de `project.json` worden nooit aangeboden
-- **Chatbeperkingen**: AI-chat is standaard uitgeschakeld voor kinderen jonger dan 16 jaar en kan door ouders worden ingeschakeld
+- **Inhoudsmoderatie**: `mistral-moderation-2603` (Mistral Moderation 2) met 11 beschikbare categorieën, waarvan 6 standaard geblokkeerd voor nieuwe kind-/tienerprofielen (`sexual`, `hate_and_discrimination`, `violence_and_threats`, `criminal`, `selfharm`, `jailbreaking`; `criminal` toegevoegd na een meting op 50 lessen, inclusief geschiedenis, zonder enige vals-positieve melding). Categorieën zijn per profiel aanpasbaar in de instellingen; Moderation 2 heeft de oude categorie «gevaarlijke inhoud» opgesplitst in `dangerous` + `criminal` (bestaande profielen worden automatisch gemigreerd en de geblokkeerde categorieën zijn ook van toepassing op reeds geïmporteerde bronnen). Veiligheid als standaard: als het antwoord van het model het controleren van een geblokkeerde categorie niet toelaat, wordt de inhoud geweigerd («Moderatie niet beschikbaar»); wanneer moderatie actief is, sluiten zowel de generatie als de chat gemelde bronnen, bronnen waarvan de controle is mislukt en bronnen die nog worden gecontroleerd uit. Een bron die nog nooit is gecontroleerd (geïmporteerd toen moderatie was uitgeschakeld, of een oud project dat aan een profiel is gekoppeld) wordt vóór gebruik gecontroleerd. Een moderatie die door een herstart wordt onderbroken, wordt bij het opstarten hervat als de serversleutel dit toelaat; anders wordt deze, net als een mislukte moderatie, hervat bij het openen van het project of bij de volgende generatie. Een knop «Opnieuw controleren» start de controle op aanvraag opnieuw. Wanneer moderatie actief is, blijft de inhoud van een bron (voorbeeldweergave, tekst, origineel document) voor het kind verborgen zolang deze niet veilig is bevonden; een ouder kan deze met zijn pincode voor een eenmalige inzage weergeven. Het gesproken antwoord van de spraakquiz wordt gemodereerd voordat het wordt gecontroleerd. Gedateerde ID vastgepind in `helpers/moderation-model.ts`: de verouderde alias `-latest` wordt niet meer door de API vermeld.
+- **Ouderlijke pincode**: SHA-256-hash, vereist voor profielen jonger dan 15 jaar; maximaal 10 foute codes per kwartier en per IP-adres (429 `rate_limited`). Voorzie voor een productieomgeving een trage hash met salt (Argon2id, bcrypt).
+- **Servergegevens**: `/output` publiceert alleen de projectmedia (audio, afbeeldingen, geïmporteerde bestanden); `profiles.json`, `config.json`, `projects.json` en de `project.json` worden nooit geserveerd
+- **Chatbeperkingen**: AI-chat standaard uitgeschakeld voor jongeren onder de 16 jaar, inschakelbaar door ouders
 
-### Systeem met meerdere profielen
+### Multiprofielsysteem
 
-- Meerdere profielen met naam, leeftijd, avatar en taalvoorkeuren
-- **Stemmen per profiel** (`Profile.mistralVoices?: { host?, guest? }` — elke rol is optioneel) — elk kind kan een eigen stemmenpaar voor podcasts/gesproken quizzen hebben
-- **Thema per profiel** (`Profile.theme: 'dark' | 'light'`) — wordt automatisch omgeschakeld bij het wisselen van profiel en in de backend opgeslagen
-- Projecten worden via `profileId` aan profielen gekoppeld; een oud project zonder profiel wordt gekoppeld aan het eerste profiel dat het opent en vervolgens volgens dat profiel gemodereerd
-- Cascaderend verwijderen: als je een profiel verwijdert, worden alle bijbehorende projecten verwijderd
+- Meerdere profielen met naam, leeftijd, avatar, taalvoorkeuren
+- **Stemmen per profiel** (`Profile.mistralVoices?: { host?, guest? }` — elke rol is optioneel) — elk kind kan zijn eigen stemmenpaar voor podcasts/spraakquizzen hebben
+- **Thema per profiel** (`Profile.theme: 'dark' | 'light'`) — schakelt automatisch om bij het wisselen van profiel, opgeslagen aan de backendzijde
+- Projecten gekoppeld aan profielen via `profileId`; een oud project zonder profiel wordt gekoppeld aan het eerste profiel dat het opent en vervolgens gemodereerd volgens dat profiel
+- Cascadeverwijdering: het verwijderen van een profiel verwijdert al zijn projecten
 
-### API-kosten bijhouden
+### API-kostenregistratie
 
-Elke factureerbare Mistral-aanroep (chat, OCR, STT, TTS, agents), inclusief instructiedetectie en mondelinge antwoorden op de gesproken quiz, is geïnstrumenteerd om de gebruiker een **transparante** schatting in € te geven. De gratis moderatie wordt niet meegerekend. De toolkosten van agents zijn inbegrepen: 0,03 $ per webzoekopdracht en 0,10 $ per gegenereerde afbeelding (Mistral-tarieven), plus de tokens die deze tools produceren en die in de schatting worden meegerekend tegen het inputtarief van het model van de agent.
+Elke factureerbare Mistral-aanroep (chat, OCR, STT, TTS, agents), inclusief instructiedetectie en gesproken antwoorden van de spraakquiz, is geïnstrumenteerd om de gebruiker een **transparante** €-schatting te bieden. Moderatie is gratis en wordt niet meegeteld. De toolkosten van de agents zijn inbegrepen: 0,03 $ per zoekopdracht op het web en 0,10 $ per gegenereerde afbeelding (Mistral-tarieven), plus de door deze tools gegenereerde tokens, die in de schatting worden meegenomen tegen het invoertarief van het agentmodel.
 
-- **Gezaghebbende bron**: `helpers/pricing.ts` — `MODEL_PRICING` per modelprefix (bijv.: `mistral-large` → input 0.5 €/M tokens, output 1.5 €/M tokens), `PRICING_SOURCES` met URL's naar Mistral-documentatie voor periodieke re-scraping
+- **Bron van waarheid**: `helpers/pricing.ts` — `MODEL_PRICING` per modelprefix (bijv.: `mistral-large` → input 0,5 €/M tokens, output 1,5 €/M tokens), `PRICING_SOURCES` met URL's van de Mistral-documentatie voor periodiek opnieuw scrapen
 - **Ondersteunde eenheden**: `tokens`, `characters` (TTS), `pages` (OCR), `audio-seconds` (STT) — conversie aangestuurd door `helpers/cost-calc.ts`
-- **Instrumentatieketen**: `helpers/tracked-client.ts` (wrapper om de Mistral-client) → `helpers/usage-context.ts` (AsyncLocalStorage) → `helpers/cost-calc.ts` → `helpers/cost-persist.ts` → `helpers/cost-middleware.ts` (injectie in het HTTP-antwoord)
+- **Instrumentatieketen**: `helpers/tracked-client.ts` (omhult de Mistral-client) → `helpers/usage-context.ts` (AsyncLocalStorage) → `helpers/cost-calc.ts` → `helpers/cost-persist.ts` → `helpers/cost-middleware.ts` (injectie in het HTTP-antwoord)
 - **UI**: kostenbadge per generatie (`src/partials/cost-badge-gen.html`), per bron (`cost-badge-src.html`), cumulatief totaal in het dashboard (`Project.totalCost`)
-- **Endpoints**: de antwoorden van `/generate/*` en `/sources/*` vullen het geretourneerde object (`Generation` / `Source`) aan met `estimatedCost`, `usage` en `costBreakdown`. `POST /generate/route` voegt een veld `costDelta: number` toe voor uitsluitend de routeringskosten; `POST /detect-consigne` (`{consigne, costDelta}`) en de controle van een mondeling antwoord retourneren ook hun `costDelta`. `GET /projects/:pid` retourneert het project aangevuld met `totalCost` (som berekend op basis van `costLog[]`) + de volledige geschiedenis
+- **Endpoints**: de antwoorden `/generate/*` en `/sources/*` verrijken het geretourneerde object (`Generation` / `Source`) met `estimatedCost`, `usage` en `costBreakdown`. `POST /generate/route` voegt een veld `costDelta: number` toe voor alleen de routeringskosten; `POST /detect-consigne` (`{consigne, costDelta}`) en de controle van een gesproken antwoord sturen ook hun `costDelta` terug. `GET /projects/:pid` retourneert het project verrijkt met `totalCost` (som berekend vanuit `costLog[]`) + de volledige geschiedenis
 
 ### TTS (Mistral Voxtral) & aangepaste stemmen
 
-- **Mistral Voxtral TTS**: standaard **Voxtral TTS** (`voxtral-mini-tts-2603`), met **Voxtral TTS 3** (`voxtral-mini-tts-3-0`, preview van Mistral, native stemmen in meer talen) als optie in Instellingen; spraaksynthese volledig via Mistral, geen extra sleutel nodig. Alleen stemmen die het gekozen model accepteert worden aangeboden: Voxtral TTS weigert stemmen die met Voxtral 3 zijn toegevoegd
-- **Aangepaste stemmen**: ouders kunnen via de Mistral Voices API hun eigen stemmen maken (op basis van een audiofragment) en deze aan de rollen presentator/gast toewijzen — podcasts en gesproken quizzen worden dan voorgelezen met de stem van een ouder, waardoor de ervaring voor het kind nog meeslepender wordt
-- Twee instelbare stemrollen: **presentator** (hoofdverteller) en **gast** (tweede stem van de podcast)
-- Volledige catalogus met Mistral-stemmen beschikbaar in de instellingen, filterbaar op taal
-- Het afspelen (leerblad, podcast, dicteewoord) wordt gepauzeerd wanneer je de bijbehorende weergave verlaat en gaat verder waar het was gestopt
-- De audio voor het voorlezen van flashcards wordt bij de eerste luisterbeurt gemaakt en vervolgens bij de betreffende generatie bewaard: deze wordt bij terugkeer niet opnieuw gemaakt of in rekening gebracht
-- Bronmarkeringen (`[Source N]`) worden niet voorgelezen
+- **Mistral Voxtral TTS**: standaard **Voxtral TTS** (`voxtral-mini-tts-2603`), met **Voxtral TTS 3** (`voxtral-mini-tts-3-0`) en **Voxtral TTS 3.1** (`voxtral-mini-tts-3-1`), Mistral-previews met native stemmen in meer talen, als optie in de Instellingen; 100% Mistral-spraak­synthese, geen extra sleutel nodig. Alleen de stemmen die het gekozen model accepteert worden aangeboden: Voxtral TTS weigert stemmen die met Voxtral 3 zijn toegevoegd
+- **Aangepaste stemmen**: ouders kunnen hun eigen stemmen aanmaken via de Mistral Voices API (op basis van een audiofragment) en ze toewijzen aan de rollen gastheer/gast — de podcasts en spraakquizzen worden dan voorgelezen met de stem van een ouder, wat de ervaring voor het kind nog meeslepender maakt
+- Twee configureerbare stemrollen: **gastheer** (hoofdverteller) en **gast** (tweede stem van de podcast)
+- Volledige catalogus van Mistral-stemmen beschikbaar in de instellingen, filterbaar op taal
+- Een voorleessessie (samenvatting, podcast, dicteewoord) pauzeert wanneer je de weergave verlaat en hervat waar deze gebleven was
+- De audio voor het hardop voorlezen van de flashcards wordt bij het eerste beluisteren aangemaakt en daarna in hun generatie bewaard: deze wordt bij terugkeer niet opnieuw aangemaakt of gefactureerd
+- Bronmarkeringen (`[Source N]`) worden niet hardop voorgelezen
 
-### Internationalisering
+### Internationalisatie
 
 - Interface beschikbaar in 9 talen: fr, en, es, pt, it, nl, de, hi, ar
 - AI-prompts ondersteunen 15 talen (fr, en, es, de, it, pt, nl, ja, zh, ko, ar, hi, pl, ro, sv)
-- Taal instelbaar per profiel
+- Taal per profiel configureerbaar
 
 ---
 
@@ -230,16 +231,16 @@ Elke factureerbare Mistral-aanroep (chat, OCR, STT, TTS, agents), inclusief inst
 | **Backend** | Express 5.x | REST API |
 | **Ontwikkelserver** | Vite 8.x (Rolldown) + tsx | HMR, Handlebars-partials, proxy |
 | **Frontend** | HTML + TailwindCSS 4.x + Alpine.js 3.x | Reactieve interface, TypeScript gecompileerd door Vite |
-| **Templating** | vite-plugin-handlebars | HTML samenstellen met partials |
-| **AI** | Mistral AI SDK | Chat, OCR, STT, TTS, Agents, moderatie |
-| **TTS** | Mistral Voxtral TTS | `voxtral-mini-tts-2603` (Voxtral TTS 3 optioneel), geïntegreerde spraaksynthese |
-| **Pictogrammen** | Lucide 1.x | Bibliotheek met SVG-pictogrammen |
-| **Webscraping** | Readability + linkedom | Extractie van de hoofdinhoud van webpagina's (technologie van Firefox Reader View) |
+| **Templating** | vite-plugin-handlebars | HTML-compositie via partials |
+| **AI** | Mistral AI SDK | Chat, OCR, STT, TTS, Agents, Moderatie |
+| **TTS** | Mistral Voxtral TTS | `voxtral-mini-tts-2603` (Voxtral TTS 3 en 3.1 optioneel), geïntegreerde spraaksynthese |
+| **Pictogrammen** | Lucide 1.x | SVG-pictogrambibliotheek |
+| **Webscraping** | Readability + linkedom | Extractie van de hoofdinhoud van webpagina's (Firefox Reader View-technologie) |
 | **Headless browser** | Lightpanda | Ultralichte headless browser (Zig + V8) voor JS/SPA-pagina's — fallback voor scraping |
-| **Markdown** | Marked | Markdown-rendering in de chat |
-| **Bestandsuploads** | Multer 2.x | Verwerking van multipart-formulieren |
-| **Audio** | ffmpeg-static | Aaneenschakeling van audiosegmenten |
-| **Tests** | Vitest | Unit tests — dekking gemeten door SonarCloud |
+| **Markdown** | Marked | Markdown-weergave in de chat |
+| **Bestandsupload** | Multer 2.x | Verwerking van multipart-formulieren |
+| **Audio** | ffmpeg-static | Samenvoegen van audiosegmenten |
+| **Tests** | Vitest | Unit-tests — dekking gemeten door SonarCloud |
 | **Persistentie** | JSON-bestanden | Opslag zonder afhankelijkheden |
 
 ---
@@ -248,22 +249,23 @@ Elke factureerbare Mistral-aanroep (chat, OCR, STT, TTS, agents), inclusief inst
 
 | Model | Gebruik | Waarom |
 |---|---|---|
-| `mistral-large-2512` (Large 3, vastgezette standaard) | Leerblad, Flashcards, Podcast, Quiz, Invulteksten, Chat, Controle gesproken quiz, Agent Image, Agent Web Search, Instructiedetectie | Beste meertaligheid + opvolging van instructies; vastgezet omdat de alias `mistral-large-latest` sinds november 2026 Large 4 aanbiedt, dat te traag is voor onze generaties (uitfasering van Large 3 aangekondigd voor 30/04/2027) |
-| `mistral-5-0-flash` / `mistral-5-0-nano` (Mistral 5 Flash en Nano, optioneel, preview) | Alle generaties en de chat, te kiezen in Instellingen | Goedkoper ($0.21 / $0.60 en $0.105 / $0.30 per M tokens); redeneren altijd actief, gefactureerd als output; preview van Mistral, zonder mogelijkheid om gegevensverzameling te weigeren |
-| `mistral-ocr-4-1` (OCR 4.1, standaard) | OCR van documenten | Gedrukte tekst, tabellen, handschrift ($4 / 1000 pagina's) |
-| `mistral-ocr-2512` (OCR 3, optioneel) | OCR van documenten | Te kiezen in Instellingen, goedkoper ($2 / 1000 pagina's), leest handschrift beter |
-| `voxtral-mini-2602` (Voxtral Mini Transcribe 2, standaard) | Spraakherkenning (STT) | Spraakinvoer en mondelinge antwoorden op de gesproken quiz ($0.003 / min) |
-| `voxtral-mini-transcribe-3-0` / `voxtral-small-transcribe-3-0` (Transcribe 3, optioneel, preview) | Spraakherkenning (STT) | Te kiezen in Instellingen ($0.0035 / min en $0.004 / min) |
-| `voxtral-mini-tts-2603` (Voxtral TTS, standaard) | Spraaksynthese (TTS) | Podcasts, gesproken quiz, dictee, voorlezen ($16 / M tekens) |
-| `voxtral-mini-tts-3-0` (Voxtral TTS 3, optioneel, preview) | Spraaksynthese (TTS) | Te kiezen in Instellingen, native stemmen in meer talen ($13 / M tekens) |
-| `mistral-moderation-2603` | Contentmoderatie | 6 geblokkeerde categorieën voor kinderen/tieners (waaronder `jailbreaking`) |
+| `mistral-large-2512` (Large 3, standaard vastgepind) | Samenvatting, Flashcards, Podcast, Quiz, Invuloefeningen, Chat, Controle spraakquiz, Image Agent, Web Search Agent, Instructiedetectie | Beste meertaligheid + opvolgen van instructies; vastgepind omdat de alias `mistral-large-latest` sinds november 2026 Large 4 bedient, wat te traag is voor onze generaties (uitfasering van Large 3 aangekondigd voor 30/04/2027) |
+| `mistral-5-0-flash` / `mistral-5-0-nano` (Mistral 5 Flash en Nano, optie, preview) | Alle generaties en de chat, naar keuze in Instellingen | Goedkoper ($0,21 / $0,60 en $0,105 / $0,30 per M tokens); redeneren staat altijd aan en wordt gefactureerd als uitvoer; Mistral-preview, zonder mogelijkheid om gegevensverzameling te weigeren |
+| `mistral-ocr-4-1` (OCR 4.1, standaard) | Document-OCR | Gedrukte tekst, tabellen, handschrift ($4 / 1000 pagina's) |
+| `mistral-ocr-2512` (OCR 3, optie) | Document-OCR | Selecteerbaar in Instellingen, goedkoper ($2 / 1000 pagina's), leest handschrift beter |
+| `voxtral-mini-2602` (Voxtral Mini Transcribe 2, standaard) | Spraakherkenning (STT) | Spraakinvoer en gesproken antwoorden van de spraakquiz ($0,003 / min) |
+| `voxtral-mini-transcribe-3-0` / `voxtral-small-transcribe-3-0` (Transcribe 3, optie, preview) | Spraakherkenning (STT) | Selecteerbaar in Instellingen ($0,0035 / min en $0,004 / min) |
+| `voxtral-small-transcribe-3-1` (Small Transcribe 3.1, optie, preview) | Spraakherkenning (STT) | Selecteerbaar in Instellingen ($0,004 / min) |
+| `voxtral-mini-tts-2603` (Voxtral TTS, standaard) | Spraaksynthese (TTS) | Podcasts, spraakquiz, dictee, hardop voorlezen ($16 / M tekens) |
+| `voxtral-mini-tts-3-0` / `voxtral-mini-tts-3-1` (Voxtral TTS 3 en 3.1, optie, preview) | Spraaksynthese (TTS) | Selecteerbaar in Instellingen, native stemmen in meer talen ($13 / M tekens) |
+| `mistral-moderation-2603` | Inhoudsmoderatie | 6 geblokkeerde categorieën voor kind/tiener (waaronder `jailbreaking`) |
 | `mistral-small-latest` | Automatische router | Snelle inhoudsanalyse voor routeringsbeslissingen |
 
-Op telefoons tonen de Instellingen onder elke keuzelijst de volledige beschrijving van het gekozen model (prijs, ‘Aanbevolen’ of ‘Preview’), die in het gesloten menu werd afgekapt.
+Op een telefoon tonen de Instellingen onder elke keuzelijst de volledige omschrijving van het gekozen model (prijs, «Aanbevolen» of «Preview»), die in het gesloten menu werd afgekapt.
 
 ---
 
-## Snel aan de slag
+## Snelstart
 
 ```bash
 # Cloner le dépôt
@@ -287,9 +289,9 @@ npm run dev
 
 > **Opmerking**: Mistral Voxtral TTS is de enige TTS-provider — geen extra sleutel nodig naast `MISTRAL_API_KEY`.
 
-> **Door de gebruiker ingevoerde API-sleutel**: `MISTRAL_API_KEY` is nu **optioneel**. Als deze ontbreekt, start de app toch en wordt elke gebruiker gevraagd **een eigen Mistral-sleutel** in de interface in te voeren. De sleutel wordt **in de browser opgeslagen** (versleuteld via Web Crypto + IndexedDB in een beveiligde context) en per verzoek verzonden — **nooit op de server opgeslagen**. Voorrang: profielsleutel > globale browsersleutel > `MISTRAL_API_KEY` (env). Door `EUREKAI_REQUIRE_USER_KEY=true` in te stellen moet elke gebruiker een eigen sleutel opgeven (de env-sleutel wordt alleen nog voor het vooraf laden gebruikt).
+> **Door de gebruiker ingevoerde API-sleutel**: `MISTRAL_API_KEY` is voortaan **optioneel**. Als deze ontbreekt, start de app toch op en nodigt elke gebruiker uit om **zijn eigen Mistral-sleutel** in de interface in te voeren. De sleutel wordt **opgeslagen in de browser** (versleuteld via Web Crypto + IndexedDB in een beveiligde context) en per verzoek meegestuurd — **nooit opgeslagen op de server**. Voorrang: profielsleutel > algemene browsersleutel > `MISTRAL_API_KEY` (env). Het instellen van `EUREKAI_REQUIRE_USER_KEY=true` dwingt elke gebruiker om zijn eigen sleutel aan te leveren (de env-sleutel wordt dan alleen nog voor vooraf laden gebruikt).
 
-> **Lokale HTTPS (tablet/LAN)**: `localhost` is al een beveiligde context. Genereer voor LAN-toegang (tablet) een lokaal certificaat en schakel HTTPS in: de browser kan dan de opgeslagen sleutel versleutelen en de sleutel wordt tijdens het transport versleuteld:
+> **Lokale HTTPS (tablet/LAN)**: `localhost` is al een beveiligde context. Voor toegang via LAN (tablet) genereer je een lokaal certificaat en schakel je HTTPS in: de browser kan de opgeslagen sleutel dan versleutelen, en de sleutel wordt tijdens het transport versleuteld:
 > ```bash
 > ./scripts/gen-cert.sh 192.168.1.42   # mkcert si dispo, sinon openssl self-signed
 > export HTTPS_KEY=certs/key.pem HTTPS_CERT=certs/cert.pem
@@ -300,12 +302,12 @@ npm run dev
 
 | Variabele | Vereist | Standaard | Rol |
 |---|---|---|---|
-| `MISTRAL_API_KEY` | optioneel | — | Mistral API-sleutel (chat, OCR, STT, TTS Voxtral, agents, moderatie). Als deze ontbreekt, voert de gebruiker een eigen sleutel in de app in (opgeslagen in de browser, nooit op de server) |
-| `EUREKAI_REQUIRE_USER_KEY` | optioneel | `false` | `true` → schakelt de fallback naar `MISTRAL_API_KEY` voor AI-verzoeken uit (elke gebruiker MOET een eigen sleutel opgeven). Handig voor een publiek toegankelijke instantie |
-| `HTTPS_KEY` / `HTTPS_CERT` | optioneel | — | Paden naar TLS-sleutel/certificaat (zie `scripts/gen-cert.sh`) → Express en Vite bieden HTTPS aan (beveiligde context voor LAN/tablet) |
+| `MISTRAL_API_KEY` | optioneel | — | Mistral API-sleutel (chat, OCR, STT, Voxtral TTS, agents, moderatie). Indien afwezig voert de gebruiker zijn sleutel in de app in (opgeslagen in de browser, nooit op de server) |
+| `EUREKAI_REQUIRE_USER_KEY` | optioneel | `false` | `true` → schakelt de fallback naar `MISTRAL_API_KEY` uit voor AI-verzoeken (elke gebruiker MOET zijn eigen sleutel aanleveren). Nuttig op een openbaar toegankelijke instantie |
+| `HTTPS_KEY` / `HTTPS_CERT` | optioneel | — | Paden naar TLS-sleutel/-certificaat (zie `scripts/gen-cert.sh`) → Express en Vite serveren via HTTPS (beveiligde context voor LAN/tablet) |
 | `PORT` | optioneel | `3000` | HTTP-poort van de Express-backend |
-| `NODE_ENV` | optioneel | `development` | Als `production` → Express serveert de frontend vanuit `dist/` (anders `public/`) |
-| `SONAR_TOKEN` | optioneel CI | — | Alleen gebruikt door de GitHub Actions-workflow voor SonarCloud |
+| `NODE_ENV` | optioneel | `development` | Indien `production` → Express serveert de frontend vanuit `dist/` (anders `public/`) |
+| `SONAR_TOKEN` | optioneel CI | — | Alleen gebruikt door de GitHub Actions SonarCloud-workflow |
 
 ### Tests, codekwaliteit en bijdragen
 
@@ -318,9 +320,9 @@ npm run format          # prettier
 npm run security        # Opengrep (SAST local) — bloque sur finding ERROR
 ```
 
-**Git-hooks (Husky)**: `pre-commit` voert achtereenvolgens `scripts/pre-commit-fast.sh` (conflicten, grote bestanden, shellcheck), `lint-staged` en `npm test` uit; `pre-push` voert eerst een blokkerende controle `npm audit` uit (blokkeert zodra een afhankelijkheid, ook een transitieve, een kwetsbaarheid van niveau `critical` heeft, zie `scripts/audit-verdict.mjs`) en daarna `npm run security`. Elke hook blokkeert de commit/push zodra een van de stappen mislukt.
+**Git-hooks (Husky)**: `pre-commit` voert achtereenvolgens `scripts/pre-commit-fast.sh` (conflicten, grote bestanden, shellcheck), `lint-staged` en daarna `npm test` uit; `pre-push` voert eerst een blokkerende controle `npm audit` uit (blokkeert zodra een afhankelijkheid, ook transitief, een kwetsbaarheid van niveau `critical` heeft, zie `scripts/audit-verdict.mjs`) en daarna `npm run security`. Elke hook blokkeert de commit/push zodra een van de stappen mislukt.
 
-**Externe tools (optioneel om de applicatie te starten, noodzakelijk voor `pretest` en `npm run security`)**:
+**Externe tools (optioneel om de applicatie te starten, onmisbaar voor `pretest` en `npm run security`)**:
 
 ```bash
 # Lizard (Python) pour lint:complexity (CCN > 8 sur l'allowlist)
@@ -330,11 +332,11 @@ pipx install lizard          # ou : pipx run lizard
 ./scripts/install-opengrep.sh   # installe dans ~/.local/bin/
 ```
 
-Zonder deze tools mislukt `npm test` bij `pretest` (lizard ontbreekt) en mislukt `npm run security` (opengrep ontbreekt). De Husky-hooks blokkeren dan de commit/push.
+Zonder deze tools mislukt `npm test` bij `pretest` (lizard ontbreekt) en mislukt `npm run security` (opengrep ontbreekt). De husky-hooks blokkeren dan de commit/push.
 
 ---
 
-## Deployment met container
+## Implementatie met container
 
 De image wordt gepubliceerd op **GitHub Container Registry**:
 
@@ -352,7 +354,7 @@ podman run -d --name eurekai \
 # → http://localhost:3000
 ```
 
-> **`:U`**: rootless Podman-flag die automatisch de volumerechten aanpast.
+> **`:U`**: rootless Podman-vlag die automatisch de machtigingen van het volume aanpast.
 
 ```bash
 # Build local
@@ -424,8 +426,8 @@ helpers/
   reading-comfort.ts      — Option « Confort de lecture » par profil (police Luciole, espacements) — partagé serveur/client
   ocr-models.ts           — Source de vérité sélection OCR (OCR 4 défaut / OCR 3 option) + normalizeOcrModel
   moderation-model.ts     — Modèle de modération épinglé + ses 11 catégories + migration des catégories legacy
-  stt-models.ts           — Source de vérité sélection transcription (Mini Transcribe 2 défaut / Transcribe 3 option) + normalizeSttModel
-  tts-models.ts           — Source de vérité sélection synthèse vocale (Voxtral TTS défaut / TTS 3 option) + compatibilité des voix
+  stt-models.ts           — Source de vérité sélection transcription (Mini Transcribe 2 défaut / Transcribe 3 et 3.1 option) + normalizeSttModel
+  tts-models.ts           — Source de vérité sélection synthèse vocale (Voxtral TTS défaut / TTS 3 et 3.1 option) + compatibilité des voix
   tts-text.ts             — Texte envoyé au TTS : marqueurs de sources et crochets retirés (Voxtral les lit ou avale le mot)
   source-markers.ts       — Regex des marqueurs `[Source N]` des fiches (pastilles côté navigateur, texte lu côté serveur)
   moderation-http.ts      — Statut de modération → réponse HTTP (400 signalé / 503 indisponible / 409 en cours), statut effectif, garde de la consigne
@@ -514,7 +516,7 @@ scripts/                  — Tooling : check-deps, check-models, check-security
 output/                   — Données d'exécution (projets, config, fichiers audio) ; en mode prod (`NODE_ENV=production`), Express sert le frontend depuis `dist/` au lieu de `public/`
 ```
 
-> **Voor AI-agents die aan de code bijdragen**: raadpleeg [`CLAUDE.md`](CLAUDE.md) (algemene regels, index) en de gedetailleerde regels in [`.claude/rules/`](.claude/rules/), die op verzoek worden geladen afhankelijk van de gelezen of gewijzigde bestanden, voor gedetailleerde architectuurcontext, verplichte regels (foutcodes, cost tracking en prompts zonder metawoorden, dat wil zeggen zonder kenmerken van het document zoals het type, omdat het model deze woorden anders in de output zou overnemen) en bekende valkuilen (Lizard CCN, Opengrep, migratie van Codacy/Semgrep).
+> **Voor AI-agents die bijdragen aan de code**: raadpleeg [`CLAUDE.md`](CLAUDE.md) (overkoepelende regels, index) en de gedetailleerde regels in [`.claude/rules/`](.claude/rules/), die op aanvraag worden geladen op basis van de gelezen of gewijzigde bestanden, voor de gedetailleerde architectuurcontext, de verplichte regels (foutcodes, cost tracking, en prompts zonder metawoorden — dat wil zeggen zonder kwalificaties van het document zoals het type ervan, omdat het model die woorden in zijn uitvoer zou overnemen) en de bekende valkuilen (Lizard CCN, Opengrep, Codacy/Semgrep-migratie).
 
 ---
 
@@ -524,81 +526,82 @@ output/                   — Données d'exécution (projets, config, fichiers a
 | Methode | Endpoint | Beschrijving |
 |---|---|---|
 | `GET` | `/api/config` | Huidige configuratie |
-| `PUT` | `/api/config` | Config aanpassen (modellen, stemmen, TTS-model) |
+| `PUT` | `/api/config` | Configuratie wijzigen (modellen, stemmen, TTS-model) |
 | `GET` | `/api/config/status` | Status van de API's: `mistral` (Mistral-sleutel ingesteld), `ttsAvailable` (alias van `mistral`, Mistral Voxtral is de enige TTS-provider) |
-| `POST` | `/api/config/reset` | Standaardconfig herstellen |
+| `POST` | `/api/config/reset` | Standaardconfiguratie herstellen |
 | `GET` | `/api/config/voices` | Mistral TTS-stemmen weergeven (optioneel `?lang=fr`) |
-| `GET` | `/api/moderation-categories` | Beschikbare moderatiecategorieën + standaardinstellingen per leeftijd |
+| `GET` | `/api/moderation-categories` | Beschikbare moderatiecategorieën + standaardwaarden per leeftijd |
 | `POST` | `/api/providers/mistral/validate` | Een door de gebruiker ingevoerde Mistral-sleutel valideren — altijd 200 `{status}` (`ok`/`invalid`/`quota`/`network`/`missing`), geen env-fallback |
 
 ### Profielen
 | Methode | Endpoint | Beschrijving |
 |---|---|---|
 | `GET` | `/api/profiles` | Alle profielen weergeven |
-| `POST` | `/api/profiles` | Een profiel maken |
-| `PUT` | `/api/profiles/:id` | Een profiel aanpassen (PIN vereist voor < 15 jaar; 10 foute PIN-codes / 15 min → 429 `rate_limited`) |
-| `DELETE` | `/api/profiles/:id` | Een profiel verwijderen + cascaderend projecten verwijderen `{pin?}` → `{ok, deletedProjects}` |
+| `POST` | `/api/profiles` | Een profiel aanmaken |
+| `PUT` | `/api/profiles/:id` | Een profiel bewerken (pincode vereist voor < 15 jaar; 10 foute pincodes / 15 min → 429 `rate_limited`) |
+| `DELETE` | `/api/profiles/:id` | Een profiel verwijderen + cascade projecten `{pin?}` → `{ok, deletedProjects}` |
 
 ### Projecten
 | Methode | Endpoint | Beschrijving |
 |---|---|---|
 | `GET` | `/api/projects` | Projecten weergeven (`?profileId=` optioneel) |
-| `POST` | `/api/projects` | Een project maken `{name, profileId}` |
+| `POST` | `/api/projects` | Een project aanmaken `{name, profileId}` |
 | `GET` | `/api/projects/:pid` | Projectdetails; `?profileId=` koppelt een project zonder profiel aan het profiel dat het opent |
 | `PUT` | `/api/projects/:pid` | Hernoemen `{name}` |
 | `DELETE` | `/api/projects/:pid` | Het project verwijderen |
-| `GET` | `/api/projects/:pid/events` | Realtime SSE-stream (`event: generation`) van generatieovergangen (`completed`/`failed`/`cancelled`) + heartbeat keep-alive |
+| `GET` | `/api/projects/:pid/events` | Realtime SSE-stream (`event: generation`) van generatie-overgangen (`completed`/`failed`/`cancelled`) + keep-alive heartbeat |
+
 ### Bronnen
 | Methode | Endpoint | Beschrijving |
 |---|---|---|
 | `POST` | `/api/projects/:pid/sources/upload` | Multipart-bestandsimport (OCR voor JPG/PNG/PDF, direct uitlezen voor TXT/MD) |
 | `POST` | `/api/projects/:pid/sources/text` | Vrije tekst `{text}` |
-| `POST` | `/api/projects/:pid/sources/voice` | Spraak STT (multipart-audio) |
-| `POST` | `/api/projects/:pid/sources/websearch` | URL-scraping of webzoekopdracht `{query}` — retourneert een array met bronnen; 422 `url_blocked` als alle adressen worden geweigerd (intern netwerk), 502 `all_sources_failed` als er geen bron kon worden aangemaakt |
-| `POST` | `/api/projects/:pid/sources/moderate` | Moderaties hervatten die in behandeling zijn of een fout hebben `{sourceIds?}` (maximaal 10 per aanroep, wachttijd ≤ 10 s) → `{sources: [{id, moderation}]}` |
-| `DELETE` | `/api/projects/:pid/sources/:sid` | Een bron, het geïmporteerde bestand en de bijbehorende instructie verwijderen → `{ok, consigne}` |
+| `POST` | `/api/projects/:pid/sources/voice` | Spraak-STT (multipart-audio) |
+| `POST` | `/api/projects/:pid/sources/websearch` | URL-scraping of webzoekopdracht `{query}` — retourneert een array van bronnen; 422 `url_blocked` als alle adressen worden geweigerd (intern netwerk), 502 `all_sources_failed` als er geen enkele bron kon worden aangemaakt |
+| `POST` | `/api/projects/:pid/sources/moderate` | Wachtende of mislukte moderaties hervatten `{sourceIds?}` (maximaal 10 per aanroep, wachttijd ≤ 10 s) → `{sources: [{id, moderation}]}` |
+| `DELETE` | `/api/projects/:pid/sources/:sid` | Een bron, het bijbehorende geïmporteerde bestand en de afhankelijke instructie verwijderen → `{ok, consigne}` |
 | `POST` | `/api/projects/:pid/moderate` | Modereren `{text}` |
-| `POST` | `/api/projects/:pid/detect-consigne` | Herhalingsinstructies detecteren (alleen geverifieerde bronnen) → `{consigne, costDelta}` |
+| `POST` | `/api/projects/:pid/detect-consigne` | Herzieningsinstructies detecteren (alleen geverifieerde bronnen) → `{consigne, costDelta}` |
 
 ### Generatie
 | Methode | Endpoint | Beschrijving |
 |---|---|---|
-| `POST` | `/api/projects/:pid/generate/summary` | Herhalingsblad |
+| `POST` | `/api/projects/:pid/generate/summary` | Herhalingsfiche |
 | `POST` | `/api/projects/:pid/generate/flashcards` | Flashcards |
-| `POST` | `/api/projects/:pid/generate/quiz` | Meerkeuzequiz (4 opties, slechts één juist antwoord) |
+| `POST` | `/api/projects/:pid/generate/quiz` | Meerkeuzequiz (4 keuzes, slechts één juist antwoord) |
 | `POST` | `/api/projects/:pid/generate/fill-blank` | Invulteksten |
-| `POST` | `/api/projects/:pid/generate/dictation` | Dictee (woorden + voorbeeldzinnen + regels, 1 TTS-audio per woord; ook aangeboden door de auto-router) |
+| `POST` | `/api/projects/:pid/generate/dictation` | Dictee (woorden + voorbeeldzinnen + regels, 1 TTS-audio per woord; ook voorgesteld door de auto-router) |
 | `POST` | `/api/projects/:pid/generate/podcast` | Podcast |
 | `POST` | `/api/projects/:pid/generate/image` | Illustratie |
 | `POST` | `/api/projects/:pid/generate/quiz-vocal` | Spraakquiz |
 | `POST` | `/api/projects/:pid/generate/quiz-review` | Adaptieve herhaling `{generationId, weakQuestions}` |
-| `POST` | `/api/projects/:pid/generate/remediation-summary` | Herinneringsblad gericht op fout beantwoorde quizvragen `{generationId, weakQuestions}` — parallel met `quiz-review` aangeroepen via de remediëringsknop in de quizweergave |
-| `POST` | `/api/projects/:pid/generate/route` | Routinganalyse (plan van de te starten generators) — retourneert `{plan, costDelta}` (kosten van alleen de routing) |
-| `POST` | `/api/projects/:pid/generate/auto/start` | Een Auto-batch starten op de server `{runId, …}`: direct een 202-respons, daarna analyse en stappen op de achtergrond, maximaal 3 stappen tegelijk per Mistral-sleutel; de batch gaat door als de pagina opnieuw wordt geladen. 409 `auto_busy` als er al een batch draait voor deze cursus |
-| `POST` | `/api/projects/:pid/generate/auto/resume` | Een Auto-batch hervatten die door een serverherstart is onderbroken `{runId}`: de onderbroken stappen starten opnieuw met de sleutel van dit verzoek, zonder de analyse opnieuw uit te voeren (202-respons) |
+| `POST` | `/api/projects/:pid/generate/remediation-summary` | Opfrisfiche gericht op de fout beantwoorde vragen van een quiz `{generationId, weakQuestions}` — parallel aangeroepen met `quiz-review` via de remedieringsknop in de quizweergave |
+| `POST` | `/api/projects/:pid/generate/route` | Routeringsanalyse (plan van uit te voeren generators) — retourneert `{plan, costDelta}` (alleen de kosten van de routering) |
+| `POST` | `/api/projects/:pid/generate/auto/start` | Een server-side Auto-batch starten `{runId, …}`: directe 202-respons, daarna analyse en stappen op de achtergrond, maximaal 3 stappen tegelijk per Mistral-sleutel; de batch loopt door als de pagina wordt herladen. 409 `auto_busy` als er al een batch voor deze cursus draait |
+| `POST` | `/api/projects/:pid/generate/auto/resume` | Een door een serverherstart onderbroken Auto-batch hervatten `{runId}`: de onderbroken stappen gaan verder met de sleutel van dit verzoek, zonder de analyse opnieuw uit te voeren (202-respons) |
 | `GET` | `/api/projects/:pid/auto-runs/:runId` | Status van een Auto-batch: analyse, stappen en de uitkomst van elke stap |
-| `POST` | `/api/projects/:pid/auto-runs/:runId/cancel` | Een volledige Auto-batch annuleren (een afzonderlijke stap wordt op dezelfde manier geannuleerd als een generatie) |
+| `POST` | `/api/projects/:pid/auto-runs/:runId/cancel` | Een volledige Auto-batch annuleren (een afzonderlijke stap wordt geannuleerd zoals een generatie) |
 
-Alle generatieroutes accepteren `{sourceIds?, lang?, ageGroup?, count?, useConsigne?}`; een onbekende `ageGroup` of een `lang` die geen geldige taalcode is (verwacht: `fr`, `pt-BR`…) → 400 `invalid_input`, vóór elke AI-aanroep. `quiz-review` en `remediation-summary` vereisen daarnaast `{generationId, weakQuestions}` en hebben betrekking op de bronnen van de oorspronkelijke quiz.
+Alle generatieroutes accepteren `{sourceIds?, lang?, ageGroup?, count?, useConsigne?}`; een onbekende `ageGroup` of een `lang` die geen geldige taalcode is (verwacht: `fr`, `pt-BR`…) → 400 `invalid_input`, vóór elke AI-aanroep. `quiz-review` en `remediation-summary` vereisen bovendien `{generationId, weakQuestions}` en hebben betrekking op de bronnen van de oorspronkelijke quiz.
 
 ### CRUD Generaties
 | Methode | Endpoint | Beschrijving |
 |---|---|---|
 | `POST` | `/api/projects/:pid/generations/:gid/quiz-attempt` | Quizantwoorden indienen `{answers}` |
-| `POST` | `/api/projects/:pid/generations/:gid/fill-blank-attempt` | Antwoorden op invulteksten indienen `{answers}` |
-| `POST` | `/api/projects/:pid/generations/:gid/dictation-attempt` | Dicteeantwoorden indienen `{answers}` (strikte scoreberekening op de server) |
-| `POST` | `/api/projects/:pid/generations/:gid/vocal-answer` | Een mondeling antwoord controleren (audio + questionIndex); het mondelinge antwoord wordt gemodereerd voordat het wordt gecontroleerd (weigering: 400 `quiz.answerBlocked`), kosten worden geretourneerd in `costDelta` |
-| `POST` | `/api/projects/:pid/generations/:gid/read-aloud` | Hardop voorlezen met TTS (herhalingsbladen/flashcards) |
-| `POST` | `/api/projects/:pid/generations/:gid/cancel` | Een lopende generatie annuleren (enige manier om een pending te annuleren) |
+| `POST` | `/api/projects/:pid/generations/:gid/fill-blank-attempt` | Antwoorden voor invulteksten indienen `{answers}` |
+| `POST` | `/api/projects/:pid/generations/:gid/dictation-attempt` | Dictee-antwoorden indienen `{answers}` (strikte serverscore) |
+| `POST` | `/api/projects/:pid/generations/:gid/vocal-answer` | Een gesproken antwoord controleren (audio + questionIndex); het gesproken antwoord wordt gemodereerd voordat het wordt gecontroleerd (weigering: 400 `quiz.answerBlocked`), kosten geretourneerd in `costDelta` |
+| `POST` | `/api/projects/:pid/generations/:gid/read-aloud` | TTS-voorlezen (fiches/flashcards) |
+| `POST` | `/api/projects/:pid/generations/:gid/cancel` | Een lopende generatie annuleren (enige manier om een pending-generatie te annuleren) |
 | `PUT` | `/api/projects/:pid/generations/:gid` | Hernoemen `{title}` |
 | `DELETE` | `/api/projects/:pid/generations/:gid` | De generatie en bijbehorende media (audio, afbeelding) verwijderen |
 
 ### Chat
 | Methode | Endpoint | Beschrijving |
 |---|---|---|
-| `GET` | `/api/projects/:pid/chat` | De chatgeschiedenis ophalen |
+| `GET` | `/api/projects/:pid/chat` | Chatgeschiedenis ophalen |
 | `POST` | `/api/projects/:pid/chat` | Een bericht verzenden `{message, lang, ageGroup, useConsigne?}` |
-| `DELETE` | `/api/projects/:pid/chat` | De chatgeschiedenis wissen |
+| `DELETE` | `/api/projects/:pid/chat` | Chatgeschiedenis wissen |
 
 ---
 
@@ -606,31 +609,31 @@ Alle generatieroutes accepteren `{sourceIds?, lang?, ageGroup?, count?, useConsi
 
 | Beslissing | Onderbouwing |
 |---|---|
-| **Alpine.js in plaats van React/Vue** | Minimale footprint, lichte reactiviteit met TypeScript gecompileerd door Vite. Perfect voor een hackathon waar snelheid telt. |
-| **Opslag in JSON-bestanden** | Geen afhankelijkheden, direct opstarten. Geen database om te configureren — opstarten en aan de slag. |
-| **Vite + Handlebars** | Het beste van twee werelden: snelle HMR voor ontwikkeling, HTML-partials voor de codeorganisatie, Tailwind JIT. |
-| **Gecentraliseerde prompts** | Alle AI-prompts in `prompts.ts` — eenvoudig te itereren, te testen en aan te passen per taal/leeftijdsgroep. |
-| **Systeem met meerdere generaties** | Elke generatie is een onafhankelijk object met een eigen ID — maakt meerdere herhalingsbladen, quizzen enz. per cursus mogelijk. |
-| **Prompts aangepast aan de leeftijd** | 4 leeftijdsgroepen met verschillende woordenschat, complexiteit en toon — dezelfde inhoud wordt anders onderwezen afhankelijk van de leerling. |
-| **Functies op basis van Agents** | Afbeeldingsgeneratie en webzoekopdrachten gebruiken tijdelijke Mistral Agents — een nette levenscyclus met automatische opruiming. |
-| **Intelligente URL-scraping** | Eén veld accepteert een combinatie van URLs en trefwoorden — URLs worden gescrapet via Readability (statische pagina's) met Lightpanda als fallback (JS/SPA-pagina's), trefwoorden activeren een Mistral Agent web_search. Elk resultaat maakt een onafhankelijke bron aan. |
-| **TTS 100% Mistral** | Mistral Voxtral TTS (geen extra sleutel naast `MISTRAL_API_KEY`) — spraaksynthese geïntegreerd in de kostenverwerking en stemselectie per taal. |
+| **Alpine.js in plaats van React/Vue** | Minimale voetafdruk, lichte reactiviteit met TypeScript gecompileerd door Vite. Perfect voor een hackathon waarbij snelheid telt. |
+| **Persistentie in JSON-bestanden** | Geen afhankelijkheden, directe start. Geen database om te configureren — starten en meteen aan de slag. |
+| **Vite + Handlebars** | Het beste van twee werelden: snelle HMR voor ontwikkeling, HTML-partials voor codeorganisatie, Tailwind JIT. |
+| **Gecentraliseerde prompts** | Alle AI-prompts in `prompts.ts` — eenvoudig te itereren, testen en aan te passen per taal/leeftijdsgroep. |
+| **Multi-generatiesysteem** | Elke generatie is een onafhankelijk object met een eigen ID — maakt meerdere fiches, quizzen, enz. per cursus mogelijk. |
+| **Prompts aangepast aan de leeftijd** | 4 leeftijdsgroepen met verschillende woordenschat, complexiteit en toon — dezelfde inhoud onderwijst anders afhankelijk van de lerende. |
+| **Functies op basis van Agents** | Het genereren van afbeeldingen en zoeken op het web maken gebruik van tijdelijke Mistral Agents — schone levenscyclus met automatische opschoning. |
+| **Slimme URL-scraping** | Eén enkel veld accepteert door elkaar geplaatste URL's en trefwoorden — URL's worden gescraped via Readability (statische pagina's) met Lightpanda als fallback (JS/SPA-pagina's), trefwoorden activeren een Mistral web_search-agent. Elk resultaat maakt een onafhankelijke bron aan. |
+| **100% Mistral TTS** | Mistral Voxtral TTS (geen extra sleutel nodig naast `MISTRAL_API_KEY`) — spraaksynthese geïntegreerd in de kostenketen en stemselectie per taal. |
 
 ---
 
-## Credits & dankbetuigingen
+## Credits & dankwoord
 
 - **[Mistral AI](https://mistral.ai)** — AI-modellen (Large, OCR, Voxtral STT, Voxtral TTS, Moderation, Small) + Worldwide Hackathon
-- **[Alpine.js](https://alpinejs.dev)** — Licht reactief framework
-- **[TailwindCSS](https://tailwindcss.com)** — CSS-utilityframework
-- **[Vite](https://vitejs.dev)** — Frontend-buildtool
-- **[Lucide](https://lucide.dev)** — Iconenbibliotheek
+- **[Alpine.js](https://alpinejs.dev)** — Lichtgewicht reactief framework
+- **[TailwindCSS](https://tailwindcss.com)** — Utility-first CSS-framework
+- **[Vite](https://vitejs.dev)** — Frontend build-tool
+- **[Lucide](https://lucide.dev)** — Icoonbibliotheek
 - **[Marked](https://marked.js.org)** — Markdown-parser
-- **[Readability](https://github.com/mozilla/readability)** — Extractie van webinhoud (technologie van Firefox Reader View)
+- **[Readability](https://github.com/mozilla/readability)** — Extractie van webinhoud (Firefox Reader View-technologie)
 - **[Lightpanda](https://lightpanda.io)** — Ultralichte headless browser voor het scrapen van JS/SPA-pagina's
-- **[Luciole](https://luciole-vision.com)** — Lettertype ontworpen voor slechtziende lezers, © Laurent Bourcellier & Jonathan Perez, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (optie ‘Leescomfort’ in de profielen)
+- **[Luciole](https://luciole-vision.com)** — Lettertype ontworpen voor slechtziende lezers, © Laurent Bourcellier & Jonathan Perez, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (optie 'Leescomfort' in profielen)
 
-Gestart tijdens de Mistral AI Worldwide Hackathon (maart 2026), volledig ontwikkeld door AI met [Claude Code](https://code.claude.com/), [Codex](https://openai.com/codex/) en [Gemini CLI](https://geminicli.com/).
+Geïnitieerd tijdens de Mistral AI Worldwide Hackathon (maart 2026), volledig door AI ontwikkeld met [Claude Code](https://code.claude.com/), [Codex](https://openai.com/codex/) en [Gemini CLI](https://geminicli.com/).
 
 ---
 
@@ -642,4 +645,4 @@ Gestart tijdens de Mistral AI Worldwide Hackathon (maart 2026), volledig ontwikk
 
 [AGPL-3.0](LICENSE) — Copyright (C) 2026 Julien LS
 
-**Artikel vertaald van het Frans naar het Nederlands met gpt-6.1-sol.**
+**Artikel vertaald van fr naar nl met gemini-4-hydrogen-high.**

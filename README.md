@@ -138,7 +138,7 @@ EurekAI accepte 4 types de sources, modérées selon le profil (modération acti
 
 - **Import de fichiers** — Fichiers JPG, PNG ou PDF traités par OCR Mistral — **OCR 4.1** (`mistral-ocr-4-1`) par défaut, **OCR 3** (`mistral-ocr-2512`) en option dans les Réglages (moins cher, ~½ du coût ; lit mieux l'écriture manuscrite) — pour texte imprimé, tableaux et écriture manuscrite ; ou fichiers texte (TXT, MD) importés directement. Les uploads multi-fichiers utilisent un système de **sessions d'upload** : progress individuel par fichier, retry du fichier en échec sans re-soumettre les autres, dismiss de la session quand terminée. L'OCR expose un **score de confiance** moyenné (`average`, clampé dans `[0,1]`, calculé à partir de `averagePageConfidenceScore` retournés par Mistral), affiché dans l'UI sous forme de badge tier `high` / `medium` / `low` (seuils ~0.9 / ~0.7) — avertit sans bloquer si le scan est de mauvaise qualité. La copie du document envoyée à Mistral pour l'OCR est supprimée dès la fin du traitement, même en cas d'échec.
 - **Texte libre** — Tapez ou collez n'importe quel contenu. Modéré avant stockage si la modération est active.
-- **Entrée vocale** — Enregistrez de l'audio dans le navigateur. Transcrit par **Voxtral Mini Transcribe 2** (`voxtral-mini-2602`) par défaut ; **Voxtral Mini Transcribe 3** et **Voxtral Small Transcribe 3** (préversion Mistral) en option dans les Réglages. La langue de l'interface est transmise au modèle (`language`) pour optimiser la reconnaissance.
+- **Entrée vocale** — Enregistrez de l'audio dans le navigateur. Transcrit par **Voxtral Mini Transcribe 2** (`voxtral-mini-2602`) par défaut ; **Voxtral Mini Transcribe 3**, **Voxtral Small Transcribe 3** et **Voxtral Small Transcribe 3.1** (préversions Mistral) en option dans les Réglages. La langue de l'interface est transmise au modèle (`language`) pour optimiser la reconnaissance.
 - **Web / URL** — Collez une ou plusieurs URLs pour scraper le contenu directement (Readability + Lightpanda pour les pages JS), ou tapez des mots-clés pour une recherche web via Agent Mistral. Le champ unique accepte les deux — URLs et mots-clés sont séparés automatiquement, chaque résultat crée une source indépendante.
 
 ### Génération de contenu IA
@@ -207,7 +207,7 @@ Chaque appel Mistral facturable (chat, OCR, STT, TTS, agents), détection de con
 
 ### TTS (Mistral Voxtral) & voix personnalisées
 
-- **Mistral Voxtral TTS** : **Voxtral TTS** (`voxtral-mini-tts-2603`) par défaut, **Voxtral TTS 3** (`voxtral-mini-tts-3-0`, préversion Mistral, voix natives dans plus de langues) en option dans les Réglages ; synthèse vocale 100% Mistral, pas de clé supplémentaire nécessaire. Seules les voix que le modèle choisi accepte sont proposées : Voxtral TTS refuse les voix ajoutées avec Voxtral 3
+- **Mistral Voxtral TTS** : **Voxtral TTS** (`voxtral-mini-tts-2603`) par défaut, **Voxtral TTS 3** (`voxtral-mini-tts-3-0`) et **Voxtral TTS 3.1** (`voxtral-mini-tts-3-1`), préversions Mistral aux voix natives dans plus de langues, en option dans les Réglages ; synthèse vocale 100% Mistral, pas de clé supplémentaire nécessaire. Seules les voix que le modèle choisi accepte sont proposées : Voxtral TTS refuse les voix ajoutées avec Voxtral 3
 - **Voix personnalisées** : les parents peuvent créer leurs propres voix via l'API Mistral Voices (à partir d'un échantillon audio) et les assigner aux rôles hôte/invité — les podcasts et quiz vocaux sont alors lus avec la voix d'un parent, rendant l'expérience encore plus immersive pour l'enfant
 - Deux rôles vocaux configurables : **hôte** (narrateur principal) et **invité** (deuxième voix du podcast)
 - Catalogue complet des voix Mistral disponible dans les paramètres, filtrable par langue
@@ -233,7 +233,7 @@ Chaque appel Mistral facturable (chat, OCR, STT, TTS, agents), détection de con
 | **Frontend** | HTML + TailwindCSS 4.x + Alpine.js 3.x | Interface réactive, TypeScript compilé par Vite |
 | **Templating** | vite-plugin-handlebars | Composition HTML par partials |
 | **IA** | Mistral AI SDK | Chat, OCR, STT, TTS, Agents, Modération |
-| **TTS** | Mistral Voxtral TTS | `voxtral-mini-tts-2603` (Voxtral TTS 3 en option), synthèse vocale intégrée |
+| **TTS** | Mistral Voxtral TTS | `voxtral-mini-tts-2603` (Voxtral TTS 3 et 3.1 en option), synthèse vocale intégrée |
 | **Icônes** | Lucide 1.x | Bibliothèque d'icônes SVG |
 | **Scraping web** | Readability + linkedom | Extraction du contenu principal des pages web (techno Firefox Reader View) |
 | **Headless browser** | Lightpanda | Navigateur headless ultra-léger (Zig + V8) pour les pages JS/SPA — fallback scraping |
@@ -255,8 +255,9 @@ Chaque appel Mistral facturable (chat, OCR, STT, TTS, agents), détection de con
 | `mistral-ocr-2512` (OCR 3, option) | OCR de documents | Sélectionnable dans Réglages, moins cher ($2 / 1000 pages), lit mieux l'écriture manuscrite |
 | `voxtral-mini-2602` (Voxtral Mini Transcribe 2, défaut) | Reconnaissance vocale (STT) | Entrée vocale et réponses orales du quiz vocal ($0.003 / min) |
 | `voxtral-mini-transcribe-3-0` / `voxtral-small-transcribe-3-0` (Transcribe 3, option, préversion) | Reconnaissance vocale (STT) | Sélectionnables dans Réglages ($0.0035 / min et $0.004 / min) |
+| `voxtral-small-transcribe-3-1` (Small Transcribe 3.1, option, préversion) | Reconnaissance vocale (STT) | Sélectionnable dans Réglages ($0.004 / min) |
 | `voxtral-mini-tts-2603` (Voxtral TTS, défaut) | Synthèse vocale (TTS) | Podcasts, quiz vocal, dictée, lecture à voix haute ($16 / M caractères) |
-| `voxtral-mini-tts-3-0` (Voxtral TTS 3, option, préversion) | Synthèse vocale (TTS) | Sélectionnable dans Réglages, voix natives dans plus de langues ($13 / M caractères) |
+| `voxtral-mini-tts-3-0` / `voxtral-mini-tts-3-1` (Voxtral TTS 3 et 3.1, option, préversion) | Synthèse vocale (TTS) | Sélectionnables dans Réglages, voix natives dans plus de langues ($13 / M caractères) |
 | `mistral-moderation-2603` | Modération de contenu | 6 catégories bloquées pour enfant/ado (dont `jailbreaking`) |
 | `mistral-small-latest` | Routeur automatique | Analyse rapide du contenu pour décisions de routage |
 
@@ -425,8 +426,8 @@ helpers/
   reading-comfort.ts      — Option « Confort de lecture » par profil (police Luciole, espacements) — partagé serveur/client
   ocr-models.ts           — Source de vérité sélection OCR (OCR 4 défaut / OCR 3 option) + normalizeOcrModel
   moderation-model.ts     — Modèle de modération épinglé + ses 11 catégories + migration des catégories legacy
-  stt-models.ts           — Source de vérité sélection transcription (Mini Transcribe 2 défaut / Transcribe 3 option) + normalizeSttModel
-  tts-models.ts           — Source de vérité sélection synthèse vocale (Voxtral TTS défaut / TTS 3 option) + compatibilité des voix
+  stt-models.ts           — Source de vérité sélection transcription (Mini Transcribe 2 défaut / Transcribe 3 et 3.1 option) + normalizeSttModel
+  tts-models.ts           — Source de vérité sélection synthèse vocale (Voxtral TTS défaut / TTS 3 et 3.1 option) + compatibilité des voix
   tts-text.ts             — Texte envoyé au TTS : marqueurs de sources et crochets retirés (Voxtral les lit ou avale le mot)
   source-markers.ts       — Regex des marqueurs `[Source N]` des fiches (pastilles côté navigateur, texte lu côté serveur)
   moderation-http.ts      — Statut de modération → réponse HTTP (400 signalé / 503 indisponible / 409 en cours), statut effectif, garde de la consigne
