@@ -29,7 +29,7 @@
     "*.{ts,js}": "eslint --fix --max-warnings 0 --no-warn-ignored"
   },
   "dependencies": {
-    "@lightpanda/browser": "^1.6.0",
+    "@lightpanda/browser": "^2.0.5",
     "@mistralai/mistralai": "^4.3.0",
     "@mozilla/readability": "^0.6.0",
     "alpinejs": "^3.17.5",
