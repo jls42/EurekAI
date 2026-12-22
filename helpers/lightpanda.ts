@@ -1,8 +1,12 @@
 import { dump } from '@lightpanda/browser';
 
-// Une page bloquée (boucle JavaScript infinie) n'est arrêtée par rien d'autre : l'attente de
-// Lightpanda (5 s par défaut) ne borne que le réseau et les minuteries.
-const RENDER_TIMEOUT_MS = 20_000;
+// Page aux scripts sans fin : Lightpanda les coupe et rend le texte déjà affiché. Le délai du
+// processus, plus long, ne sert que s'il ne répond plus lui-même.
+const SCRIPT_DEADLINE_MS = 15_000;
+const PROCESS_TIMEOUT_MS = 20_000;
+// Sans plafond, une page hostile renvoyait 80 Mo de texte (serveur de 60 à 304 Mo, mesuré le
+// 2026-12-22). Au-delà, Lightpanda coupe et ajoute « [truncated] ».
+const MAX_MARKDOWN_BYTES = 2_000_000;
 
 /**
  * Rend une page en markdown dans Lightpanda (navigateur sans écran), JavaScript exécuté.
@@ -22,9 +26,16 @@ export async function renderPageMarkdown(url: string): Promise<string> {
   const markdown = await dump(url, {
     format: 'markdown',
     blockPrivateNetworks: true,
-    timeout: RENDER_TIMEOUT_MS,
+    timeout: PROCESS_TIMEOUT_MS,
     env: { LIGHTPANDA_DISABLE_TELEMETRY: 'true' },
-    args: ['--wait-until', 'done'],
+    args: [
+      '--wait-until',
+      'done',
+      '--terminate-ms',
+      String(SCRIPT_DEADLINE_MS),
+      '--dump-max-bytes',
+      String(MAX_MARKDOWN_BYTES),
+    ],
   });
   const text = markdown.trim();
   if (!text) throw new Error('Lightpanda could not extract content');

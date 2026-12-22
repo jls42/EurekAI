@@ -33,6 +33,13 @@ describe('renderPageMarkdown', () => {
     expect(lines[lines.indexOf('--wait-until') + 1]).toBe('done');
   });
 
+  it('borne la durée des scripts et la taille du texte', async () => {
+    useProgram(REPORT_CALL);
+    const lines = (await renderPageMarkdown('https://example.com/')).split('\n');
+    expect(lines[lines.indexOf('--terminate-ms') + 1]).toBe('15000');
+    expect(lines[lines.indexOf('--dump-max-bytes') + 1]).toBe('2000000');
+  });
+
   // La 1.6.0 collait l'adresse dans une ligne de commande : le shell l'interprétait.
   it('transmet l’adresse telle quelle, sans interprétation par un shell', async () => {
     useProgram(REPORT_CALL);
