@@ -372,6 +372,14 @@ Creer un projet sans `profileId` (serveur arrete : retirer `profileId` de l'entr
 
 (Unit deja couvert : registre des moderations en vol, delais, reprise au boot conditionnee a la cle, `gateModerationStatus`, `consigneUsable`, `pinLimiter`, 422/502 de la recherche web, `legacyTableProblem`, SIGHUP de check-deps — ne pas redupliquer ici.)
 
+## Phase 2octies — Import de pages web, DANS L'IMAGE (v1.7.21)
+
+Le serveur de dev ne suffit pas : le 2026-12-22, l'image n'avait ni le programme Lightpanda (tout le serveur s'arretait) ni les certificats racine (tout https refuse), alors que le dev marchait. Construire l'image de la branche (`podman build`), la lancer sur un port libre avec les options du conteneur reel (`.claude/rules/release-deploiement.md`) et un `output/` a part, puis `POST /sources/websearch` :
+
+- `https://example.com/` en `auto` (peu de texte, donc relais) et une page dont le texte vient du JavaScript (`https://quotes.toscrape.com/js-delayed/?delay=2000`) : 200, `scrapeEngine: "lightpanda"`, texte de la page present ;
+- `https://example.com/` en `auto`, conteneur lance avec `-e LIGHTPANDA_EXECUTABLE_PATH=/nonexistent` : 200, `scrapeEngine: "readability"` ;
+- apres chaque cas : conteneur toujours `running`, `RestartCount` a 0, aucun processus `lightpanda` restant (`podman top`).
+
 ## Phase 3 — Audit securite
 
 Lancer le script securite dedie :
