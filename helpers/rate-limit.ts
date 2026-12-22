@@ -1,5 +1,5 @@
 import type { RequestHandler } from 'express';
-import rateLimit, { type Options, type RateLimitRequestHandler } from 'express-rate-limit';
+import { rateLimit, type Options, type RateLimitRequestHandler } from 'express-rate-limit';
 
 // Corps de TOUT refus d'un limiteur (429) : code stable, traduit par le front
 // (`errorCode.rate_limited`, `profile.pinRateLimited` pour le PIN), jamais de texte libre (cf.
