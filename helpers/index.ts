@@ -2,6 +2,7 @@ import { Readability } from '@mozilla/readability';
 import { parseHTML } from 'linkedom';
 import { isIPv4, isIPv6 } from 'node:net';
 import { promises as dns } from 'node:dns';
+import { renderPageMarkdown } from './lightpanda.js';
 import { logger } from './logger.js';
 
 /** Parse web input: separate URLs from search keywords. */
@@ -181,11 +182,11 @@ async function autoFallbackToLightpanda(
   readabilityText: string,
 ): Promise<{ text: string; engine: ScrapeEngine }> {
   try {
-    const lpText = await fetchWithLightpanda(safeUrlStr);
-    return { text: lpText, engine: 'lightpanda' };
-  } catch {
+    return { text: await renderPageMarkdown(safeUrlStr), engine: 'lightpanda' };
+  } catch (err) {
+    logger.warn('sources', `Lightpanda failed for "${safeUrlStr}":`, err);
     if (readabilityText.length > 0) return { text: readabilityText, engine: 'readability' };
-    throw new Error('Could not extract content from page');
+    throw new Error('Could not extract content from page', { cause: err });
   }
 }
 
@@ -198,8 +199,7 @@ export async function fetchPageContent(
   const safeUrlStr = buildSafeFetchUrl(safeUrl);
 
   if (mode === 'lightpanda') {
-    const text = await fetchWithLightpanda(safeUrlStr);
-    return { text, engine: 'lightpanda' };
+    return { text: await renderPageMarkdown(safeUrlStr), engine: 'lightpanda' };
   }
   const text = await fetchWithReadability(safeUrlStr);
   if (mode === 'readability' || text.length >= MIN_CONTENT_LENGTH) {
@@ -207,14 +207,6 @@ export async function fetchPageContent(
     throw new Error('Readability could not extract content');
   }
   return autoFallbackToLightpanda(safeUrlStr, text);
-}
-
-/** Fallback: use Lightpanda headless browser for JS-rendered content. */
-async function fetchWithLightpanda(url: string): Promise<string> {
-  const { lightpanda } = await import('@lightpanda/browser');
-  const result = await lightpanda.fetch(url, { dump: true, dumpOptions: { type: 'markdown' } });
-  const text = typeof result === 'string' ? result : result.toString('utf-8');
-  return text.trim();
 }
 
 // Texte d'un morceau de réponse : seuls les morceaux texte comptent (`type` est optionnel dans le

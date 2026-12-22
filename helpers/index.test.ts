@@ -13,6 +13,9 @@ import {
   assertSafeFetchUrl,
   getContent,
 } from './index.js';
+import { renderPageMarkdown } from './lightpanda.js';
+
+vi.mock('./lightpanda.js', () => ({ renderPageMarkdown: vi.fn() }));
 
 // IPs fixtures pour mock DNS — pas de vrai trafic.
 /* eslint-disable sonarjs/no-hardcoded-ip */
@@ -295,6 +298,67 @@ describe('fetchPageContent', () => {
     expect(result.engine).toBe('readability');
     expect(result.text).toContain('Short');
     vi.unstubAllGlobals();
+  });
+
+  describe('relais par Lightpanda', () => {
+    const SHORT_PAGE = '<html><body><article><p>Short.</p></article></body></html>';
+    const EMPTY_PAGE = '<html><body><script>app.init()</script></body></html>';
+    const stubPage = (html: string): void => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn().mockResolvedValue({ ok: true, text: () => Promise.resolve(html) }),
+      );
+    };
+    const missingBinary = new Error('Lightpanda binary not found');
+
+    beforeEach(() => {
+      vi.mocked(renderPageMarkdown).mockReset();
+      vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    });
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it('prend le relais en mode auto quand la page a peu de texte', async () => {
+      stubPage(SHORT_PAGE);
+      vi.mocked(renderPageMarkdown).mockResolvedValue('Contenu rendu');
+      const result = await fetchPageContent('https://spa.example.com/a?b=1', 'auto');
+      expect(result).toEqual({ text: 'Contenu rendu', engine: 'lightpanda' });
+      expect(renderPageMarkdown).toHaveBeenCalledWith('https://spa.example.com/a?b=1');
+    });
+
+    it('garde le texte court, et journalise, quand Lightpanda échoue', async () => {
+      stubPage(SHORT_PAGE);
+      vi.mocked(renderPageMarkdown).mockRejectedValue(missingBinary);
+      const result = await fetchPageContent('https://spa.example.com', 'auto');
+      expect(result.engine).toBe('readability');
+      expect(result.text).toContain('Short');
+      expect(console.warn).toHaveBeenCalledOnce();
+    });
+
+    it('échoue quand aucun des deux n’a de texte', async () => {
+      stubPage(EMPTY_PAGE);
+      vi.mocked(renderPageMarkdown).mockRejectedValue(missingBinary);
+      await expect(fetchPageContent('https://spa.example.com', 'auto')).rejects.toThrow(
+        'Could not extract content from page',
+      );
+    });
+
+    it('remonte l’échec en mode lightpanda, sans passer par Readability', async () => {
+      stubPage(SHORT_PAGE);
+      vi.mocked(renderPageMarkdown).mockRejectedValue(missingBinary);
+      await expect(fetchPageContent('https://spa.example.com', 'lightpanda')).rejects.toThrow(
+        missingBinary,
+      );
+      expect(fetch).not.toHaveBeenCalled();
+    });
+
+    it('n’appelle jamais Lightpanda pour une adresse privée', async () => {
+      await expect(fetchPageContent('http://127.0.0.1/x', 'lightpanda')).rejects.toThrow(
+        'IP privee',
+      );
+      expect(renderPageMarkdown).not.toHaveBeenCalled();
+    });
   });
 });
 

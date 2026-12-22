@@ -4,9 +4,8 @@
  *
  * Les prix figurent dans le HTML SSR des pages (vérifié le 2026-09-26 : `$ 4 /1000 Pages`, payload
  * `"pricing":{…}`), mais valeur et unité y sont dispersées : on rend donc chaque page en markdown via
- * **Lightpanda** (`@lightpanda/browser`, le même moteur headless que le scraping de sources de
- * l'app, cf. `helpers/index.ts` `fetchWithLightpanda`) et on extrait les `$prix` (ou « Free » = $0)
- * avec leurs lignes voisines.
+ * **Lightpanda** (le même rendu que l'import de pages web de l'app, cf. `helpers/lightpanda.ts`)
+ * et on extrait les `$prix` (ou « Free » = $0) avec leurs lignes voisines.
  *
  * Informatif (mise à jour manuelle) : affiche `Current` (configuré) vs `Found` (rendu, avec son
  * contexte d'unité). Lightpanda lance un navigateur par page → exécution **séquentielle**.
@@ -15,14 +14,8 @@
  *   ex. `npx tsx scripts/update-pricing.ts mistral-ocr` (un seul modèle, rapide).
  */
 import { pathToFileURL } from 'node:url';
-import { lightpanda } from '@lightpanda/browser';
+import { renderPageMarkdown } from '../helpers/lightpanda.js';
 import { PRICING_SOURCES, MODEL_PRICING, usdPerMinute } from '../helpers/pricing.js';
-
-async function renderMarkdown(url: string): Promise<string> {
-  const r = await lightpanda.fetch(url, { dump: true, dumpOptions: { type: 'markdown' } });
-  const text = typeof r === 'string' ? r : r.toString('utf-8');
-  return text.trim();
-}
 
 // Un vrai prix `$N` a une unité tarifaire adjacente — exclut les `$0` parasites (sections
 // Speed/Features des model-cards) qui empêcheraient le fallback page-tarifs.
@@ -96,10 +89,10 @@ export const PAGE_FALLBACK: Record<string, RegExp> = {
 
 async function reportModel(prefix: string, url: string): Promise<string> {
   try {
-    let snippets = extractPriceSnippets(await renderMarkdown(url));
+    let snippets = extractPriceSnippets(await renderPageMarkdown(url));
     const fallback = PAGE_FALLBACK[prefix];
     if (!snippets.length && fallback) {
-      snippets = extractPriceSnippets(await renderMarkdown(PRICING_PAGE), fallback);
+      snippets = extractPriceSnippets(await renderPageMarkdown(PRICING_PAGE), fallback);
     }
     const found = snippets.length ? snippets.slice(0, 8).join('  •  ') : 'aucun prix rendu';
     return `  ${prefix}:\n    Current: ${formatCurrent(prefix)}\n    Found:   ${found}`;
