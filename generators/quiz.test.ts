@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { quizRetryUser } from '../prompts.js';
 import { generateQuiz, generateQuizVocal, generateQuizReview } from './quiz.js';
 
@@ -15,6 +15,47 @@ function mockClient(responseData: any) {
     },
   } as any;
 }
+
+// Tirage neutre (chaque choix reste à sa place) : ces tests portent sur les réessais et le filtrage.
+beforeEach(() => {
+  vi.spyOn(Math, 'random').mockReturnValue(0.999);
+});
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe('ordre des choix', () => {
+  const biased = Array.from({ length: 12 }, (_, i) => ({
+    question: `Q${i + 1} ?`,
+    choices: ['A) non', 'B) oui', 'C) jamais', 'D) parfois'],
+    correct: 1,
+    explanation: 'Parce que.',
+  }));
+
+  it.each([
+    ['quiz', (c: any) => generateQuiz(c, 'contenu', undefined, 'fr', 'enfant', 12)],
+    ['quiz vocal', (c: any) => generateQuizVocal(c, 'contenu', undefined, 'fr', 'enfant', 12)],
+    ['révision', (c: any) => generateQuizReview(c, 'contenu', biased)],
+  ])('%s : la bonne réponse ne reste pas toujours en B', async (_, generate) => {
+    vi.mocked(Math.random).mockReturnValue(0);
+    const result = await generate(mockClient(biased));
+    expect(result).toHaveLength(12);
+    for (const q of result) {
+      expect(q.correct).toBe(0);
+      expect(q.choices).toEqual(['A) oui', 'B) jamais', 'C) parfois', 'D) non']);
+    }
+  });
+
+  it.each([4, -1, 1.5])(
+    'écarte une question dont la bonne réponse n’existe pas (%s)',
+    async (n) => {
+      vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const client = mockClient([...validQuiz, { ...validQuiz[0], correct: n }]);
+      const result = await generateQuiz(client, 'contenu', undefined, 'fr', 'enfant', 2);
+      expect(result).toEqual(validQuiz);
+    },
+  );
+});
 
 describe('generateQuiz', () => {
   it('returns valid quiz on first attempt', async () => {

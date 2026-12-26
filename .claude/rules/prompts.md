@@ -6,6 +6,7 @@ paths:
   - "helpers/fill-blank-validate*.ts"
   - "helpers/auto-title.ts"
   - "helpers/choice-labels*.ts"
+  - "helpers/shuffle-choices*.ts"
   - "routes/generate*.ts"
   - "routes/chat*.ts"
   - "docs/prompts.md"
@@ -68,6 +69,7 @@ Tous les messages de retry (2e appel après réponse invalide) sont **factorisé
   - **clé `"quiz"` répétée pour chaque question** (`{"quiz":[q1], "quiz":[q2], …}`) : `JSON.parse` ne garde que la dernière. `parseQuizItems` renomme chaque occurrence (`"quiz#n"`) puis met les tableaux bout à bout (hors d'une chaîne, `"quiz":` ne peut être qu'une clé). Verrou : instantané réel, `generators/quiz.test.ts` ;
   - **réponse courte ou cassée** (231 à 346 tokens) : quiz et quiz vocal redemandent sous **la moitié des questions demandées au modèle** (`incompleteBelow`), la révision seulement sans aucune question. Un seul nouvel essai (`retryTurns`, `quizRetryUser`), **jamais pire que le 1er** : le plus fourni gagne, un nouvel essai en échec rend le 1er. Pas de seuil plein : pour 20 questions demandées, le modèle en rend 19 à 24 (50 réponses brutes) et la route n'en garde que 10 ; un seuil à 20 relancerait les réponses à 19 (3 sur 50). Limite : au-delà de 10 questions avec historique, le plancher est sous le nombre affiché (15 pour 20, 30 pour 50).
   - Nouvel essai seul : 33 quiz avec historique, 0 incomplet, 2 nouveaux essais réussis. Code final : 18 sur 18 complets, aucun nouvel essai. Cas des 50 questions non remesuré avec le correctif.
+- **Ordre des choix d'un quiz** : tiré au sort par le code (`helpers/shuffle-choices.ts`, mesure en tête de fichier), jamais confié au prompt : le modèle rendait « B » 38 fois sur 45.
 - **Chat, mêmes contraintes d'API** (`generators/chat.ts`, mesuré le 2026-09-27) : le modèle enchaîne ses appels d'outils, un par tour (« d'abord un quiz, puis des flashcards »), et rappelle parfois l'outil qu'il vient de lancer. Boucle bornée : `MAX_TOOL_CALLS` (3 générations) et `MAX_TOOL_ROUNDS` (3 tours), soit 4 appels LLM au plus ; le tour assistant renvoyé ne garde que les appels traités, chacun avec sa réponse (sinon 400 « Not the same number of function calls and responses ») ; un outil lancé à un tour précédent n'est pas relancé ; un nom d'outil inconnu (mesuré : « ### 3. **Quiz… » comme nom) reçoit sa réponse `unknown_tool` sans être compté ni lancé ; le dernier appel possible passe `toolChoice: 'none'` (texte garanti, mais parfois en tableau de morceaux, que `getContent` concatène) ; la réponse est le dernier texte non vide. `routes/chat.ts` n'envoie jamais un tour vide de l'historique (une réponse vide enregistrée bloquait le chat du projet) et n'enregistre pas une réponse vide qui n'a rien lancé ; le front affiche alors `chat.emptyReply`.
 
 ## Emphases MAJUSCULES
