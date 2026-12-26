@@ -7,6 +7,7 @@ import {
   unwrapJsonArray,
 } from '../helpers/index.js';
 import { diversityParams } from '../helpers/diversity.js';
+import { shuffleChoices } from '../helpers/shuffle-choices.js';
 import {
   quizSystem,
   quizUser,
@@ -20,7 +21,8 @@ import type { QuizQuestion, AgeGroup } from '../types.js';
 import { DEFAULT_CHAT_MODEL } from '../helpers/chat-models.js';
 
 // Type guard : le JSON du LLM peut contenir null ou des objets incomplets (champ
-// manquant, mauvais type) — safeParseJson ne répare rien, il parse ou lève.
+// manquant, mauvais type) — safeParseJson ne répare rien, il parse ou lève. `correct` désigne un
+// choix existant : sinon aucune réponse de l'élève ne serait juste.
 const isValidQuizItem = (q: unknown): q is QuizQuestion => {
   if (typeof q !== 'object' || q === null) return false;
   const it = q as Partial<QuizQuestion>;
@@ -29,7 +31,8 @@ const isValidQuizItem = (q: unknown): q is QuizQuestion => {
     it.question.length > 0 &&
     Array.isArray(it.choices) &&
     it.choices.length > 1 &&
-    typeof it.correct === 'number'
+    typeof it.correct === 'number' &&
+    it.correct in it.choices
   );
 };
 
@@ -138,7 +141,7 @@ const retryKeepingFuller = async (
 
 const errorText = (e: unknown): string => (e instanceof Error ? e.message : String(e));
 
-const generateQuizWithRetry = async (client: Mistral, call: QuizCall): Promise<QuizQuestion[]> => {
+const askValidQuestions = async (client: Mistral, call: QuizCall): Promise<QuizQuestion[]> => {
   const messages: QuizMessage[] = [
     { role: 'system', content: call.systemPrompt },
     { role: 'user', content: call.userPrompt },
@@ -157,6 +160,13 @@ const generateQuizWithRetry = async (client: Mistral, call: QuizCall): Promise<Q
   messages.push(...retryTurns(raw, call.retryMsg));
   if (valid.length === 0) return retryFromNothing(client, call, messages);
   return retryKeepingFuller(client, call, messages, valid);
+};
+
+// Ordre des choix tiré au sort ici, pour les trois quiz : le modèle met presque toujours la bonne
+// réponse à la même place (cf. helpers/shuffle-choices.ts).
+const generateQuizWithRetry = async (client: Mistral, call: QuizCall): Promise<QuizQuestion[]> => {
+  const questions = await askValidQuestions(client, call);
+  return questions.map((question) => shuffleChoices(question));
 };
 
 // Nombre de questions quand l'appelant n'en demande pas (repris par la route pour en ajouter).
