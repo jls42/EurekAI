@@ -466,6 +466,17 @@ describe('getOriginalFileUrl', () => {
     expect(helpers.getOriginalFileUrl(src)).toBe('/output/projects/p1/photo.jpg');
   });
 
+  it('encode chaque segment : # ? % dans un nom de fichier ne coupent pas l’adresse', () => {
+    const src = { filePath: 'projects/p1/uploads/id-Leçon #3 à 100 % ?.jpg' };
+    const url = helpers.getOriginalFileUrl(src);
+    expect(url).toBe(
+      '/output/projects/p1/uploads/id-Le%C3%A7on%20%233%20%C3%A0%20100%20%25%20%3F.jpg',
+    );
+    expect(decodeURIComponent(new URL(url!, 'http://localhost').pathname)).toBe(
+      `/output/${src.filePath}`,
+    );
+  });
+
   it('returns null when filePath is absent', () => {
     expect(helpers.getOriginalFileUrl({})).toBeNull();
     expect(helpers.getOriginalFileUrl({ filePath: '' })).toBeNull();

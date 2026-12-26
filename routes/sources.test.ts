@@ -2239,10 +2239,10 @@ describe('POST /:pid/sources/upload — garde pré-multer', () => {
   };
 
   // Vraie requête multipart (un fichier) : multer diskStorage écrit réellement sur le disque.
-  const multipartRequest = (pid: string) => {
+  const multipartRequest = (pid: string, filename = 'photo.jpg') => {
     const boundary = 'eurekai-upload-boundary';
     const body = Buffer.from(
-      `--${boundary}\r\nContent-Disposition: form-data; name="files"; filename="photo.jpg"\r\n` +
+      `--${boundary}\r\nContent-Disposition: form-data; name="files"; filename="${filename}"\r\n` +
         `Content-Type: image/jpeg\r\n\r\nimage-bytes\r\n--${boundary}--\r\n`,
     );
     const headers = {
@@ -2253,10 +2253,10 @@ describe('POST /:pid/sources/upload — garde pré-multer', () => {
   };
 
   // Exécute les middlewares à partir de `from` jusqu'à la réponse JSON.
-  const runFrom = (from: number, pid: string) =>
+  const runFrom = (from: number, pid: string, filename?: string) =>
     new Promise<any>((resolve, reject) => {
       const stack = uploadStack();
-      const req = multipartRequest(pid);
+      const req = multipartRequest(pid, filename);
       const res: any = {};
       res.status = vi.fn(() => res);
       res.json = vi.fn(() => {
@@ -2301,6 +2301,22 @@ describe('POST /:pid/sources/upload — garde pré-multer', () => {
     expect(source.filename).toBe('photo.jpg');
     expect(readdirSync(join(tempDir, 'projects', pid, 'uploads'))).toHaveLength(1);
   });
+
+  // Les navigateurs envoient le nom en UTF-8 ; multer le lit en latin1 par défaut (« LeÃ§on »).
+  it.each(['Leçon 1 – été.jpg', 'درس.jpg', 'पाठ.jpg'])(
+    'nom accentué ou non latin gardé tel quel : %s',
+    async (filename) => {
+      const pid = store.createProject('P1').meta.id;
+
+      const res = await runFrom(0, pid, filename);
+
+      const [source] = res.json.mock.calls[0][0];
+      expect(source.filename).toBe(filename);
+      const [stored] = readdirSync(join(tempDir, 'projects', pid, 'uploads'));
+      expect(stored.endsWith(`-${filename}`)).toBe(true);
+      expect(source.filePath).toBe(`projects/${pid}/uploads/${stored}`);
+    },
+  );
 
   it('projet disparu après la garde (course) : multer répond 500 sans recréer le dossier', async () => {
     const pid = store.createProject('P1').meta.id;

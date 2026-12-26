@@ -11,3 +11,10 @@
  * tableau. Option absente de `@types/multer` : l'étalement évite l'erreur de propriété excédentaire.
  */
 export const MULTIPART_FIELD_LIMITS = { fieldArrayIndexLimit: 0 } as const;
+
+/**
+ * Nom des fichiers importés lu en UTF-8, comme les navigateurs l'envoient. Sans cette option, multer
+ * le lit en latin1 : « Leçon 1.jpg » s'affichait « LeÃ§on 1.jpg ». Option absente de
+ * `@types/multer`, à étaler elle aussi : `multer({ ...UTF8_FILENAMES, storage, limits })`.
+ */
+export const UTF8_FILENAMES = { defParamCharset: 'utf8' } as const;
