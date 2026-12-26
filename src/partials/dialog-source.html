@@ -333,13 +333,13 @@
         <p
           id="source-edit-hint"
           x-show="viewSourceDraft !== null && !viewSourceError"
-          class="flex-1 basis-60 text-sm text-text-secondary"
+          class="grow basis-full sm:flex-1 sm:basis-60 text-sm text-text-secondary"
           x-text="t('sourceDialog.editHint')"
         ></p>
         <p
           x-show="viewSourceDraft !== null && viewSourceError"
           role="alert"
-          class="flex-1 basis-60 text-sm font-semibold text-danger-dark"
+          class="grow basis-full sm:flex-1 sm:basis-60 text-sm font-semibold text-danger-dark"
           x-text="viewSourceError"
         ></p>
         <button

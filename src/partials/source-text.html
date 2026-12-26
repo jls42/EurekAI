@@ -1,12 +1,15 @@
 <!-- Texte d'une source dans son dialogue : lecture, ou correction (viewSourceDraft non nul). -->
 <!-- Params: boxClass (hauteur du texte), areaClass (hauteur du champ) -->
+<!-- dir="auto" : le sens suit la langue du cours, pas celle de l'interface (cours en français, menus en arabe). -->
 <div x-show="viewSourceDraft === null" class="bg-gray-50 rounded-card p-4 {{boxClass}}">
   <div
+    dir="auto"
     class="prose prose-sm max-w-none text-body-sm text-text-primary whitespace-pre-wrap leading-relaxed"
     x-text="viewSource.markdown"
   ></div>
 </div>
 <textarea
+  dir="auto"
   x-show="viewSourceDraft !== null"
   x-model="viewSourceDraft"
   :disabled="viewSourceSaving"
