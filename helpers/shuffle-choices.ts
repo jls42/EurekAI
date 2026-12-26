@@ -10,8 +10,8 @@ import { parseChoiceLabel } from './choice-labels.js';
 
 type Rng = () => number;
 
-const FIRST_LABEL = 'A'.charCodeAt(0);
-const labelAt = (index: number): string => String.fromCharCode(FIRST_LABEL + index);
+const CODE_A = 65;
+const labelAt = (index: number): string => String.fromCodePoint(CODE_A + index);
 
 // Texte qui désigne un choix par sa lettre (« la réponse B », « A) et C) ») : mélanger le rendrait
 // faux. « A » seul n'est pas retenu (mot courant en français et en anglais), ni une lettre suivie
