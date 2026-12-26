@@ -293,6 +293,10 @@ export const nl: Record<string, string> = {
   'sourceDialog.legacyNotAvailable': 'Origineel document niet beschikbaar voor deze oude bron.',
   'sourceDialog.legacyHint': 'Nieuwe OCR-bronnen ondersteunen vergelijking.',
   'sourceDialog.layoutHorizontal': 'Naast elkaar weergeven',
+  'sourceDialog.editText': 'Tekst verbeteren',
+  'sourceDialog.edited': 'Verbeterd',
+  'sourceDialog.editHint':
+    'Verbeter verkeerd gelezen woorden: de volgende samenvattingen en quizzen gebruiken deze tekst.',
   'sourceDialog.layoutVertical': 'Gestapelde weergave',
 
   'sourceBadge.ocr': 'OCR',

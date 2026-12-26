@@ -1004,6 +1004,59 @@ const registerTextRoute = (
   });
 };
 
+const ERR_SOURCE_NOT_FOUND = 'source_not_found';
+
+type TextEdit = { source: Source; text: string; lang: string };
+
+// Source visée et texte valides, ou refus déjà envoyé (404, 400) et null.
+const readTextEdit = (store: ProjectStore, req: Request, res: Response): TextEdit | null => {
+  const project = store.getProject(String(req.params.pid));
+  const source = project?.sources.find((s) => s.id === req.params.sid);
+  if (!source) {
+    res.status(404).json({ error: ERR_SOURCE_NOT_FOUND });
+    return null;
+  }
+  const text: unknown = req.body?.text;
+  if (typeof text !== 'string' || isBlankString(text)) {
+    res.status(400).json({ error: INVALID_INPUT });
+    return null;
+  }
+  const lang = readBodyLang(req, res);
+  return lang === null ? null : { source, text: text.trim(), lang };
+};
+
+// Texte d'une source corrigé à la main (mot mal lu par l'OCR). Même régime que le texte libre :
+// modéré AVANT l'écriture, donc un refus laisse l'ancien texte en place ; puis consigne redétectée.
+const registerEditTextRoute = (
+  router: Router,
+  store: ProjectStore,
+  profileStore: ProfileStore,
+): void => {
+  router.put('/:pid/sources/:sid', async (req, res) => {
+    const resolved = resolveOr4xx(req, res);
+    if (!resolved) return;
+    const { client, fingerprint } = resolved;
+    const { pid, sid } = req.params;
+    const edit = readTextEdit(store, req, res);
+    if (!edit) return;
+    if (edit.text === edit.source.markdown.trim()) {
+      res.json(edit.source);
+      return;
+    }
+    const modCats = getModerationCategories(store, profileStore, pid);
+    const checked = await moderateUserInput(client, res, edit.text, modCats);
+    if (!checked.ok) return;
+    const updated = store.updateSourceText(pid, sid, edit.text, checked.moderation);
+    if (!updated) {
+      res.status(404).json({ error: ERR_SOURCE_NOT_FOUND });
+      return;
+    }
+    logger.info('sources', `Texte corrige: ${updated.markdown.length} chars`);
+    triggerConsigneDetection({ store, profileStore, client }, fingerprint, pid, edit.lang);
+    res.json(updated);
+  });
+};
+
 const registerVoiceRoute = (
   router: Router,
   store: ProjectStore,
@@ -1084,7 +1137,7 @@ const registerDeleteRoute = (router: Router, store: ProjectStore): void => {
   router.delete('/:pid/sources/:sid', (req, res) => {
     const result = store.deleteSource(req.params.pid, req.params.sid);
     if (!result) {
-      res.status(404).json({ error: 'source_not_found' });
+      res.status(404).json({ error: ERR_SOURCE_NOT_FOUND });
       return;
     }
     res.json({ ok: true, consigne: result.consigne ?? null });
@@ -1234,6 +1287,7 @@ export function sourceRoutes(store: ProjectStore, profileStore: ProfileStore): R
   const router = Router();
   registerUploadRoute(router, store, profileStore, createDynamicUpload(store));
   registerTextRoute(router, store, profileStore);
+  registerEditTextRoute(router, store, profileStore);
   registerVoiceRoute(router, store, profileStore, createMemoryUpload());
   registerWebsearchRoute(router, store, profileStore);
   registerSourceModerationRoute(router, store, profileStore);

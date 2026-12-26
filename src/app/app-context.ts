@@ -127,6 +127,10 @@ export interface AppContext extends AppState {
   toggleTheme(): void;
   openSourceDialog(src: Source): void;
   revealSourceContent(src: Source): void;
+  startSourceEdit(): void;
+  cancelSourceEdit(): void;
+  canSaveSourceEdit(): boolean;
+  saveSourceEdit(): Promise<void>;
 
   loadProfiles(): Promise<void>;
   loadConfig(): Promise<void>;

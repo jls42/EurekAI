@@ -290,6 +290,10 @@ export const it: Record<string, string> = {
   'sourceDialog.legacyNotAvailable': 'Documento originale non disponibile per questa fonte legacy.',
   'sourceDialog.legacyHint': 'Le nuove fonti OCR supportano il confronto.',
   'sourceDialog.layoutHorizontal': 'Vista affiancata',
+  'sourceDialog.editText': 'Correggi il testo',
+  'sourceDialog.edited': 'Corretto',
+  'sourceDialog.editHint':
+    'Correggi le parole lette male: le prossime schede e i prossimi quiz useranno questo testo.',
   'sourceDialog.layoutVertical': 'Vista sovrapposta',
 
   'sourceBadge.ocr': 'OCR',

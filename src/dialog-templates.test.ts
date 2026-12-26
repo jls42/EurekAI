@@ -32,4 +32,11 @@ describe('dialogues : Entrée qui valide un champ', () => {
     const html = readFileSync(new URL('dialog-pin.html', partials), 'utf-8');
     expect(html).toContain('@keydown.enter.prevent="submitPinVerify()"');
   });
+
+  // Annuler `cancel` ne suffit pas : Chrome ferme au 2e Échap (vu dans le navigateur, 2026-12-26).
+  it('correction du texte d une source : ni Échap ni le geste retour ne ferment', () => {
+    const html = readFileSync(new URL('dialog-source.html', partials), 'utf-8');
+    expect(html).toContain(`:closedby="viewSourceDraft === null ? 'closerequest' : 'none'"`);
+    expect(html).toContain('@keydown.escape="viewSourceDraft !== null && $event.preventDefault()"');
+  });
 });

@@ -496,6 +496,25 @@ export class ProjectStore {
     return source;
   }
 
+  // Texte corrigé à la main. `moderation` = vérification de CE texte ; absente (profil non modéré),
+  // l'ancienne est effacée : elle portait sur le texte remplacé.
+  updateSourceText(
+    projectId: string,
+    sourceId: string,
+    markdown: string,
+    moderation: Source['moderation'],
+  ): Source | null {
+    const data = this.getProject(projectId);
+    const source = data?.sources.find((s) => s.id === sourceId);
+    if (!data || !source) return null;
+    source.markdown = markdown;
+    source.editedAt = new Date().toISOString();
+    if (moderation) source.moderation = moderation;
+    else delete source.moderation;
+    this.saveProject(projectId, data);
+    return source;
+  }
+
   deleteGeneration(projectId: string, generationId: string): Generation | null {
     // Retourne la génération effectivement retirée, null sinon : la route delete
     // renvoie 404 sur null (cf. CLAUDE.md : double-delete entre 2 onglets ne doit

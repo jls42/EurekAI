@@ -190,6 +190,35 @@ describe('moderateSourceOnce', () => {
   });
 });
 
+describe('texte corrigé pendant sa vérification', () => {
+  it('le résultat de l ancien texte n écrase pas celui du texte corrigé', async () => {
+    const pid = createModeratedProject();
+    addSource(pid, 's1', 'pending');
+    const gate = deferred<ModerationResult>();
+    vi.mocked(moderateContent).mockReturnValueOnce(gate.promise);
+    const run = moderateSourceOnce(store, client, pid, { id: 's1', markdown: 'MD-s1' }, []);
+
+    store.updateSourceText(pid, 's1', 'Texte corrigé', SAFE);
+    gate.resolve({ status: 'unsafe', categories: {} });
+    await run;
+
+    expect(statusOf(pid, 's1')).toBe('safe');
+  });
+
+  it('panne de la vérification de l ancien texte : même règle', async () => {
+    const pid = createModeratedProject();
+    addSource(pid, 's1', 'pending');
+    vi.mocked(moderateContent).mockImplementationOnce(async () => {
+      store.updateSourceText(pid, 's1', 'Texte corrigé', SAFE);
+      throw new Error('API down');
+    });
+
+    await moderateSourceOnce(store, client, pid, { id: 's1', markdown: 'MD-s1' }, []);
+
+    expect(statusOf(pid, 's1')).toBe('safe');
+  });
+});
+
 describe('startSourceModeration', () => {
   it("une génération arrivée pendant l'import attend la même modération", async () => {
     const pid = createModeratedProject();

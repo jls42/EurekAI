@@ -166,6 +166,10 @@ const initSourceState = () => ({
   viewSourcePanY: 0,
   viewSourcePanStart: { x: 0, y: 0 },
   viewSourceCompareVertical: true,
+  // Correction du texte (source-edit.ts) : null = lecture.
+  viewSourceDraft: null as string | null,
+  viewSourceSaving: false,
+  viewSourceError: '',
   // Sources dont un parent a révélé le contenu masqué (profil modéré, source non sûre), pour
   // l'ouverture en cours du dialogue source seulement : vidé à sa fermeture et par resetSession,
   // jamais persisté.

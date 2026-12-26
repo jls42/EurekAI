@@ -302,6 +302,10 @@ export const fr: Record<string, string> = {
   'sourceDialog.legacyNotAvailable': 'Document original non disponible pour cette source legacy.',
   'sourceDialog.legacyHint': 'Les nouvelles sources OCR supportent la comparaison.',
   'sourceDialog.layoutHorizontal': 'Vue côte à côte',
+  'sourceDialog.editText': 'Corriger le texte',
+  'sourceDialog.edited': 'Corrigé',
+  'sourceDialog.editHint':
+    'Corrige les mots mal lus : les prochaines fiches et les prochains quiz utiliseront ce texte.',
   'sourceDialog.layoutVertical': 'Vue empilée',
 
   // Source badges

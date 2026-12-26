@@ -61,6 +61,8 @@ export interface Source {
   usage?: GenerationUsage;
   costBreakdown?: string[];
   ocrConfidence?: OcrConfidence;
+  /** Texte corrigé à la main (ISO) : le score de confiance OCR ne le décrit plus. */
+  editedAt?: string;
   /** sha256 hex du fichier source brut (image/pdf/txt) — détecte les ré-imports (dédup). */
   contentHash?: string;
 }

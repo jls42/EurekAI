@@ -295,6 +295,10 @@ export const pt: Record<string, string> = {
     'Documento original n\u00e3o dispon\u00edvel para esta fonte legada.',
   'sourceDialog.legacyHint': 'As novas fontes OCR suportam compara\u00e7\u00e3o.',
   'sourceDialog.layoutHorizontal': 'Visualiza\u00e7\u00e3o lado a lado',
+  'sourceDialog.editText': 'Corrigir o texto',
+  'sourceDialog.edited': 'Corrigido',
+  'sourceDialog.editHint':
+    'Corrige as palavras mal lidas: as próximas fichas e os próximos quiz usarão este texto.',
   'sourceDialog.layoutVertical': 'Visualiza\u00e7\u00e3o empilhada',
 
   'sourceBadge.ocr': 'OCR',

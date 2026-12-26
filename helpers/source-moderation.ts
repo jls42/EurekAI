@@ -47,17 +47,20 @@ const errorModeration = (): ModerationResult => ({ status: 'error', categories: 
 const shortId = (sourceId: string): string => sourceId.slice(0, 8);
 
 // Écrit le résultat. Une écriture qui lève (disque, identifiant invalide) est journalisée, jamais
-// propagée. false = source ou projet disparus, ou écriture impossible.
+// propagée. false = source ou projet disparus, texte corrigé entre-temps (PUT /sources/:sid, déjà
+// vérifié : ce résultat porte sur l'ancien), ou écriture impossible.
 const persistModeration = (
   store: SourceModerationStore,
   pid: string,
-  sourceId: string,
+  source: ModeratedSource,
   result: ModerationResult,
 ): boolean => {
   try {
-    return store.setSourceModeration(pid, sourceId, result) !== null;
+    const current = store.getProject(pid)?.sources.find((s) => s.id === source.id);
+    if (current && current.markdown !== source.markdown) return false;
+    return store.setSourceModeration(pid, source.id, result) !== null;
   } catch (e) {
-    logger.error('moderation', `persist failed (source ${shortId(sourceId)})`, e);
+    logger.error('moderation', `persist failed (source ${shortId(source.id)})`, e);
     return false;
   }
 };
@@ -71,12 +74,12 @@ const runModeration = async (
 ): Promise<void> => {
   try {
     const result = await moderateContent(client, source.markdown, [...categories]);
-    if (persistModeration(store, pid, source.id, result)) {
+    if (persistModeration(store, pid, source, result)) {
       logger.info('moderation', `${result.status.toUpperCase()} (source ${shortId(source.id)})`);
     }
   } catch (e) {
     logger.error('moderation', `error (source ${shortId(source.id)}):`, e);
-    persistModeration(store, pid, source.id, errorModeration());
+    persistModeration(store, pid, source, errorModeration());
   }
 };
 

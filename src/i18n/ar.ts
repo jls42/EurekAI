@@ -342,6 +342,10 @@ export const ar: Record<string, string> = {
     '\u0627\u0644\u0645\u0635\u0627\u062f\u0631 \u0627\u0644\u062c\u062f\u064a\u062f\u0629 \u0628\u0640 OCR \u062a\u062f\u0639\u0645 \u0627\u0644\u0645\u0642\u0627\u0631\u0646\u0629.',
   'sourceDialog.layoutHorizontal':
     '\u0639\u0631\u0636 \u062c\u0646\u0628\u0627\u064b \u0625\u0644\u0649 \u062c\u0646\u0628',
+  'sourceDialog.editText': 'تصحيح النص',
+  'sourceDialog.edited': 'مُصحَّح',
+  'sourceDialog.editHint':
+    'صحّح الكلمات المقروءة خطأً: ستستخدم الملخّصات والاختبارات القادمة هذا النص.',
   'sourceDialog.layoutVertical': '\u0639\u0631\u0636 \u0645\u062a\u0631\u0627\u0635\u0641',
 
   'sourceBadge.ocr': 'OCR',

@@ -394,6 +394,117 @@ describe('POST /:pid/sources/text', () => {
 });
 
 // =============================================================================
+// PUT /:pid/sources/:sid — texte corrigé à la main
+// =============================================================================
+
+describe('PUT /:pid/sources/:sid', () => {
+  const put = async (pid: string, sid: string, body: unknown) => {
+    const res = mockRes();
+    await getHandler(
+      router,
+      'put',
+      '/:pid/sources/:sid',
+    )(mockReq({ params: { pid, sid }, body }), res);
+    return res;
+  };
+  const textOf = (pid: string) => store.getProject(pid)!.sources[0].markdown;
+
+  it('texte corrigé : enregistré sans les espaces autour, consigne redétectée', async () => {
+    const pid = store.createProject('P1').meta.id;
+    addStatusSource(pid, 's1');
+
+    const res = await put(pid, 's1', { text: '  Les fêtes de mai  ', lang: 'en' });
+
+    expect(res.status).not.toHaveBeenCalled();
+    expect(res.json.mock.calls[0][0]).toMatchObject({ id: 's1', markdown: 'Les fêtes de mai' });
+    expect(textOf(pid)).toBe('Les fêtes de mai');
+    expect(moderateContent).not.toHaveBeenCalled();
+    await vi.waitFor(() =>
+      expect(detectConsigne).toHaveBeenCalledWith(client, '# Combined markdown', undefined, 'en'),
+    );
+  });
+
+  it('texte identique : ni écriture, ni modération, ni détection', async () => {
+    const { project } = createProjectWithProfile({ useModeration: true });
+    addStatusSource(project.meta.id, 's1', 'safe');
+
+    const res = await put(project.meta.id, 's1', { text: ' MD-s1 ' });
+
+    expect(res.json.mock.calls[0][0]).not.toHaveProperty('editedAt');
+    expect(moderateContent).not.toHaveBeenCalled();
+    expect(detectConsigne).not.toHaveBeenCalled();
+  });
+
+  it('profil modéré : le nouveau texte est vérifié, son résultat enregistré', async () => {
+    const { project } = createProjectWithProfile({ useModeration: true });
+    addStatusSource(project.meta.id, 's1', 'error');
+    vi.mocked(moderateContent).mockResolvedValueOnce({ status: 'safe', categories: {} });
+
+    const res = await put(project.meta.id, 's1', { text: 'Texte juste' });
+
+    expect(vi.mocked(moderateContent).mock.calls[0][1]).toBe('Texte juste');
+    expect(res.json.mock.calls[0][0].moderation).toEqual({ status: 'safe', categories: {} });
+  });
+
+  it.each([
+    ['unsafe', 400, 'moderation.blocked'],
+    ['error', 503, 'moderation.error'],
+  ] as const)('modération %s : refus %i, ancien texte gardé', async (status, http, error) => {
+    const { project } = createProjectWithProfile({ useModeration: true });
+    addStatusSource(project.meta.id, 's1', 'safe');
+    vi.mocked(moderateContent).mockResolvedValueOnce({ status, categories: {} });
+
+    const res = await put(project.meta.id, 's1', { text: 'Autre texte' });
+
+    expect(res.status).toHaveBeenCalledWith(http);
+    expect(res.json).toHaveBeenCalledWith({ error });
+    expect(textOf(project.meta.id)).toBe('MD-s1');
+    expect(detectConsigne).not.toHaveBeenCalled();
+  });
+
+  it.each([[{}], [{ text: '   ' }], [{ text: 42 }], [{ text: 'ok', lang: 'fr; ignore' }]])(
+    'corps invalide %j : 400, ancien texte gardé',
+    async (body) => {
+      const pid = store.createProject('P1').meta.id;
+      addStatusSource(pid, 's1');
+
+      const res = await put(pid, 's1', body);
+
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({ error: 'invalid_input' });
+      expect(textOf(pid)).toBe('MD-s1');
+    },
+  );
+
+  it('projet ou source inconnus : 404', async () => {
+    const pid = store.createProject('P1').meta.id;
+    for (const [p, s] of [
+      [pid, 'inconnue'],
+      ['inconnu', 's1'],
+    ]) {
+      const res = await put(p, s, { text: 'x' });
+      expect(res.status).toHaveBeenCalledWith(404);
+      expect(res.json).toHaveBeenCalledWith({ error: 'source_not_found' });
+    }
+  });
+
+  it('source supprimée pendant la vérification : 404, rien de recréé', async () => {
+    const { project } = createProjectWithProfile({ useModeration: true });
+    const pid = project.meta.id;
+    addStatusSource(pid, 's1', 'safe');
+    vi.mocked(moderateContent).mockImplementationOnce(async () => {
+      store.deleteSource(pid, 's1');
+      return { status: 'safe', categories: {} };
+    });
+
+    const res = await put(pid, 's1', { text: 'Texte juste' });
+
+    expect(res.status).toHaveBeenCalledWith(404);
+    expect(store.getProject(pid)!.sources).toHaveLength(0);
+  });
+});
+
+// =============================================================================
 // DELETE /:pid/sources/:sid
 // =============================================================================
 

@@ -228,6 +228,48 @@ describe('getProjectDir', () => {
   });
 });
 
+describe('updateSourceText', () => {
+  const addScan = (moderation?: Source['moderation']) => {
+    const pid = store.createProject('Correction').meta.id;
+    store.addSource(pid, {
+      id: 's1',
+      filename: 'photo.jpg',
+      markdown: 'Les citations de Mai',
+      uploadedAt: '2026-01-01T00:00:00.000Z',
+      sourceType: 'ocr',
+      contentHash: 'abc',
+      ...(moderation && { moderation }),
+    });
+    return pid;
+  };
+
+  it('remplace le texte, date la correction et garde le reste de la source', () => {
+    const pid = addScan();
+    const updated = store.updateSourceText(pid, 's1', 'Les fêtes de mai', undefined);
+
+    expect(updated).toMatchObject({ id: 's1', markdown: 'Les fêtes de mai', contentHash: 'abc' });
+    expect(Date.parse(updated!.editedAt!)).not.toBeNaN();
+    expect(store.getProject(pid)!.sources[0]).toEqual(updated);
+  });
+
+  it('vérification du nouveau texte enregistrée', () => {
+    const pid = addScan({ status: 'error', categories: {} });
+    const updated = store.updateSourceText(pid, 's1', 'x', { status: 'safe', categories: {} });
+    expect(updated!.moderation).toEqual({ status: 'safe', categories: {} });
+  });
+
+  it('sans vérification : celle de l ancien texte est effacée', () => {
+    const pid = addScan({ status: 'safe', categories: {} });
+    expect(store.updateSourceText(pid, 's1', 'x', undefined)).not.toHaveProperty('moderation');
+  });
+
+  it('projet ou source inconnus : null', () => {
+    const pid = addScan();
+    expect(store.updateSourceText(pid, 'inconnue', 'x', undefined)).toBeNull();
+    expect(store.updateSourceText('inconnu', 's1', 'x', undefined)).toBeNull();
+  });
+});
+
 describe('deleteSource : fichier importe', () => {
   const addUploadSource = (pid: string, id: string, filePath: string) =>
     store.addSource(pid, {

@@ -147,8 +147,10 @@ describe('gabarits : contenu conditionné par le masquage', () => {
   it('dialogue source : texte OCR, original (image, PDF) et comparaison conditionnés', () => {
     const html = partial('dialog-source');
     const unmasked = '!sourceContentMasked(viewSource)';
-    // Texte OCR + colonne texte de la comparaison.
-    expectAllInside(html, 'viewSource.markdown', unmasked, 2);
+    // Texte OCR + colonne texte de la comparaison : lecture et correction, dans source-text.html.
+    expectAllInside(html, '{{> source-text', unmasked, 2);
+    expect(html).not.toContain('viewSource.markdown');
+    expect(partial('source-text')).toContain('x-text="viewSource.markdown"');
     // <img> et <iframe> du mode original ET de la comparaison : l'URL n'est jamais demandée.
     expectAllInside(html, ':src="getOriginalFileUrl(viewSource)"', unmasked, 4);
     expect(templateBlocks(html, unmasked)).toHaveLength(1);

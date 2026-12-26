@@ -301,6 +301,10 @@ export const de: Record<string, string> = {
     'Originaldokument f\u00fcr diese alte Quelle nicht verf\u00fcgbar.',
   'sourceDialog.legacyHint': 'Neue OCR-Quellen unterst\u00fctzen den Vergleich.',
   'sourceDialog.layoutHorizontal': 'Nebeneinander-Ansicht',
+  'sourceDialog.editText': 'Text korrigieren',
+  'sourceDialog.edited': 'Korrigiert',
+  'sourceDialog.editHint':
+    'Korrigiere falsch gelesene Wörter: Die nächsten Zusammenfassungen und Quiz verwenden diesen Text.',
   'sourceDialog.layoutVertical': 'Gestapelte Ansicht',
 
   'sourceBadge.ocr': 'OCR',
