@@ -57,7 +57,7 @@ import {
   settleSourceModeration,
   startSourceModeration,
 } from '../helpers/source-moderation.js';
-import { MULTIPART_FIELD_LIMITS } from '../helpers/multipart-limits.js';
+import { MULTIPART_FIELD_LIMITS, UTF8_FILENAMES } from '../helpers/multipart-limits.js';
 import { withUploadErrors } from '../helpers/upload-errors.js';
 import {
   INVALID_INPUT,
@@ -426,6 +426,7 @@ const resolveOr4xx = (req: Request, res: Response): ResolvedClient | null => {
 
 const createDynamicUpload = (store: ProjectStore) =>
   multer({
+    ...UTF8_FILENAMES,
     storage: multer.diskStorage({
       // getUploadDir lève si le projet a disparu depuis la garde pré-multer (ENOENT, jamais de
       // dossier recréé) : l'erreur passe par le callback (withUploadErrors → 500 JSON).

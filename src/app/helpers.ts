@@ -257,8 +257,9 @@ const isOcrSource = function (this: AppContext, src: Source) {
   return this.inferSourceType(src) === 'ocr';
 };
 
+// Segments encodés : le nom vient de l'utilisateur, un « # » ou un « % » coupait l'adresse.
 const getOriginalFileUrl = function (src: Source) {
-  if (src.filePath) return '/output/' + src.filePath;
+  if (src.filePath) return '/output/' + src.filePath.split('/').map(encodeURIComponent).join('/');
   return null;
 };
 
