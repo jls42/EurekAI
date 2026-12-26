@@ -486,6 +486,8 @@ export function createSources() {
 
     openSourceDialog(this: AppContext, src: Source) {
       this.viewSource = src;
+      this.viewSourceDraft = null;
+      this.viewSourceError = '';
       // Chaque ouverture repart masquée (profil modéré, source non sûre) : révélation à refaire.
       this.revealedSourceIds = [];
       this.viewSourceMode = 'ocr';
@@ -556,6 +558,8 @@ export function createSources() {
     closeSourceDialog(this: AppContext) {
       (this.$refs.sourceDialog as HTMLDialogElement | undefined)?.close();
       this.viewSource = null;
+      this.viewSourceDraft = null;
+      this.viewSourceError = '';
       this.revealedSourceIds = [];
     },
 

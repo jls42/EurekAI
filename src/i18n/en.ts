@@ -286,6 +286,9 @@ export const en: Record<string, string> = {
   'sourceDialog.legacyNotAvailable': 'Original document not available for this legacy source.',
   'sourceDialog.legacyHint': 'New OCR sources support comparison.',
   'sourceDialog.layoutHorizontal': 'Side by side view',
+  'sourceDialog.editText': 'Correct the text',
+  'sourceDialog.edited': 'Corrected',
+  'sourceDialog.editHint': 'Fix the misread words: the next notes and quizzes will use this text.',
   'sourceDialog.layoutVertical': 'Stacked view',
 
   'sourceBadge.ocr': 'OCR',

@@ -345,6 +345,9 @@ export const hi: Record<string, string> = {
     '\u0928\u090F OCR \u0938\u094D\u0930\u094B\u0924 \u0924\u0941\u0932\u0928\u093E \u0915\u093E \u0938\u092E\u0930\u094D\u0925\u0928 \u0915\u0930\u0924\u0947 \u0939\u0948\u0902\u0964',
   'sourceDialog.layoutHorizontal':
     '\u0905\u0917\u0932-\u0905\u0917\u0932 \u0926\u0943\u0936\u094D\u092F',
+  'sourceDialog.editText': 'पाठ सुधारें',
+  'sourceDialog.edited': 'सुधारा गया',
+  'sourceDialog.editHint': 'गलत पढ़े गए शब्द ठीक करें: अगले नोट्स और Quiz इसी पाठ का उपयोग करेंगे।',
   'sourceDialog.layoutVertical':
     '\u090A\u092A\u0930-\u0928\u0940\u091A\u0947 \u0926\u0943\u0936\u094D\u092F',
 

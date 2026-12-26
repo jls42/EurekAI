@@ -2,10 +2,14 @@
 <!-- DIALOG: Source viewer -->
 <!-- ================================================================ -->
 <!-- @close : toute fermeture (bouton, Échap) passe par closeSourceDialog, qui remasque le contenu
-     révélé par le PIN parental (revealedSourceIds). -->
+     révélé par le PIN parental (revealedSourceIds).
+     Pendant une correction, ni Échap ni le geste retour ne ferment, pour ne pas perdre le texte
+     saisi. Annuler l'événement cancel ne suffit pas : Chrome ferme quand même au 2e appui. -->
 <dialog
   x-ref="sourceDialog"
   @close="closeSourceDialog()"
+  :closedby="viewSourceDraft === null ? 'closerequest' : 'none'"
+  @keydown.escape="viewSourceDraft !== null && $event.preventDefault()"
   class="rounded-dialog p-0 w-full max-h-[85vh] shadow-float bg-surface"
   :class="(viewSourceMode === 'compare' && !viewSourceCompareVertical) || viewSourceZoom > 1 ? 'max-w-5xl' : 'max-w-2xl'"
 >
@@ -43,6 +47,7 @@
           </div>
         </div>
         <button
+          x-show="viewSourceDraft === null"
           @click="closeSourceDialog()"
           class="min-w-[44px] min-h-[44px] flex items-center justify-center text-text-secondary hover:text-text-primary focus-ring rounded-button"
           :aria-label="t('common.close')"
@@ -194,12 +199,7 @@
           <div>
             <!-- Mode: OCR text (default for all types) -->
             <div x-show="viewSourceMode === 'ocr' || !isOcrSource(viewSource)">
-              <div class="bg-gray-50 rounded-card p-4">
-                <div
-                  class="prose prose-sm max-w-none text-body-sm text-text-primary whitespace-pre-wrap leading-relaxed"
-                  x-text="viewSource.markdown"
-                ></div>
-              </div>
+              {{> source-text boxClass="" areaClass="min-h-[45vh]" }}
             </div>
 
             <!-- Mode: Original document -->
@@ -290,12 +290,8 @@
                     <i data-lucide="file-text" class="w-4 h-4"></i>
                     <span x-text="t('sourceDialog.extractedText')">Extracted text</span>
                   </h4>
-                  <div class="bg-gray-50 rounded-card p-4 overflow-y-auto max-h-[40vh]">
-                    <div
-                      class="prose prose-sm max-w-none text-body-sm text-text-primary whitespace-pre-wrap leading-relaxed"
-                      x-text="viewSource.markdown"
-                    ></div>
-                  </div>
+                  {{> source-text boxClass="overflow-y-auto max-h-[40vh]" areaClass="min-h-[40vh]"
+                  }}
                 </div>
               </div>
             </div>
@@ -318,6 +314,51 @@
             </div>
           </div>
         </template>
+      </div>
+
+      <!-- Correction du texte : hors de la zone qui défile, toujours à portée -->
+      <div
+        x-show="!sourceContentMasked(viewSource)"
+        class="flex flex-wrap items-center justify-end gap-2 px-5 py-3 border-t border-border-default shrink-0"
+      >
+        <button
+          type="button"
+          x-show="viewSourceDraft === null"
+          @click="startSourceEdit()"
+          class="inline-flex items-center gap-2 min-h-touch px-4 rounded-button bg-surface border border-border-default text-sm font-semibold text-primary-dark hover:bg-primary-light transition-colors focus-ring btn-press"
+        >
+          <i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i>
+          <span x-text="t('sourceDialog.editText')">Corriger le texte</span>
+        </button>
+        <p
+          id="source-edit-hint"
+          x-show="viewSourceDraft !== null && !viewSourceError"
+          class="flex-1 basis-60 text-sm text-text-secondary"
+          x-text="t('sourceDialog.editHint')"
+        ></p>
+        <p
+          x-show="viewSourceDraft !== null && viewSourceError"
+          role="alert"
+          class="flex-1 basis-60 text-sm font-semibold text-danger-dark"
+          x-text="viewSourceError"
+        ></p>
+        <button
+          type="button"
+          x-show="viewSourceDraft !== null"
+          @click="cancelSourceEdit()"
+          :disabled="viewSourceSaving"
+          class="min-h-touch px-4 rounded-button bg-surface border border-border-default text-sm font-semibold text-text-secondary hover:bg-surface-hover transition-colors focus-ring btn-press disabled:opacity-60"
+          x-text="t('common.cancel')"
+        ></button>
+        <button
+          type="button"
+          x-show="viewSourceDraft !== null"
+          @click="saveSourceEdit()"
+          :disabled="!canSaveSourceEdit()"
+          :aria-busy="viewSourceSaving ? 'true' : 'false'"
+          class="min-h-touch px-4 rounded-button bg-primary-dark text-text-inverted text-sm font-semibold transition-colors focus-ring btn-press disabled:opacity-60"
+          x-text="t('common.save')"
+        ></button>
       </div>
     </div>
   </template>

@@ -16,6 +16,7 @@ import { createProfiles } from './profiles';
 import { createProjects } from './projects';
 import { createConfig } from './config';
 import { createSources } from './sources';
+import { createSourceEdit } from './source-edit';
 import { createRecorder } from './recorder';
 import { createWebsearch } from './websearch';
 import { createConsigne } from './consigne';
@@ -40,6 +41,7 @@ export function app() {
     ...createProjects(),
     ...createConfig(),
     ...createSources(),
+    ...createSourceEdit(),
     ...createRecorder(),
     ...createWebsearch(),
     ...createConsigne(),
